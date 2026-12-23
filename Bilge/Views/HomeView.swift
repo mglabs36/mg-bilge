@@ -123,7 +123,7 @@ private struct TitleTiles: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { timeline in
+        TimelineView(.animation(minimumInterval: FrameRate.interval(30), paused: reduceMotion)) { timeline in
             let time = timeline.date.timeIntervalSinceReferenceDate
             HStack(spacing: 7) {
                 ForEach(Array("BİLGE".enumerated()), id: \.offset) { i, letter in

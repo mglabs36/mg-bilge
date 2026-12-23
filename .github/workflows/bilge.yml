@@ -41,12 +41,15 @@ jobs:
         if: ${{ !cancelled() }}
         run: |
           xcrun xcresulttool export attachments --path build/arayuz.xcresult --output-path build/ekran || true
+          rm -f build/ekran/*.mp4
           python3 - <<'PY'
           import json, os, re
           d = "build/ekran"
           if os.path.exists(d + "/manifest.json"):
               for t in json.load(open(d + "/manifest.json")):
                   for a in t["attachments"]:
+                      if not a["exportedFileName"].endswith(".png"):
+                          continue
                       name = re.sub(r"_\d+_[0-9A-F-]{36}", "", a["suggestedHumanReadableName"])
                       os.rename(f"{d}/{a['exportedFileName']}", f"{d}/{name}")
           PY

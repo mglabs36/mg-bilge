@@ -106,7 +106,7 @@ final class BilgeUITests: XCTestCase {
     }
 
     func testChain() {
-        launch()
+        launch(extra: ["-sureli", "NO"])
         open(.chain, start: true)
         let field = app.textFields["kelime-alani"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))

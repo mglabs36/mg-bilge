@@ -6,11 +6,13 @@ struct OwlView: View {
 
     var mood: Mood = .calm
     let size: CGFloat
+    /// Küçük ve çok yinelenen baykuşlar durağan çizilir; pil harcamaz.
+    var isStill = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { timeline in
-            let pose = Pose(mood: mood, time: reduceMotion ? 0.5 : timeline.date.timeIntervalSinceReferenceDate)
+        TimelineView(.animation(minimumInterval: FrameRate.interval(30), paused: reduceMotion || isStill)) { timeline in
+            let pose = Pose(mood: mood, time: reduceMotion || isStill ? 0.5 : timeline.date.timeIntervalSinceReferenceDate)
             Canvas { context, canvas in
                 var c = context
                 c.scaleBy(x: canvas.width / 1024, y: canvas.height / 1060)

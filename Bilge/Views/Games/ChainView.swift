@@ -57,7 +57,7 @@ struct ChainView: View {
             + Text(Turkish.upper(link.word[next])).foregroundColor(link.byPlayer ? Color(hex: 0xB3230C) : .mercan)
             + Text(Turkish.upper(String(link.word[link.word.index(after: next)...])))
         return HStack(alignment: .bottom, spacing: 8) {
-            if link.byPlayer { Spacer(minLength: 40) } else { OwlView(size: 40) }
+            if link.byPlayer { Spacer(minLength: 40) } else { OwlView(size: 40, isStill: true) }
             word.font(.karo(.title3))
                 .foregroundColor(link.byPlayer ? .kehribarUstu : .murekkep)
                 .padding(.horizontal, 18).padding(.vertical, 12)
@@ -105,7 +105,7 @@ struct ChainView: View {
 /// Bilge düşünürken zıplayan üç nokta.
 private struct TypingDots: View {
     var body: some View {
-        TimelineView(.animation(minimumInterval: 1.0 / 24)) { timeline in
+        TimelineView(.animation(minimumInterval: FrameRate.interval(24))) { timeline in
             let time = timeline.date.timeIntervalSinceReferenceDate
             HStack(spacing: 6) {
                 ForEach(0..<3, id: \.self) { i in

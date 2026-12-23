@@ -1,5 +1,11 @@
 import SwiftUI
 
+/// Sürekli çizilen sahnelerin kare hızı. Arayüz testlerinde makineyi yormamak için düşürülür.
+enum FrameRate {
+    private static let isUITest = ProcessInfo.processInfo.arguments.contains("-uitest")
+    static func interval(_ framesPerSecond: Double) -> Double { isUITest ? 0.5 : 1 / framesPerSecond }
+}
+
 /// Yanlış denemede sallanma.
 struct Shake: GeometryEffect {
     var animatableData: CGFloat
@@ -67,7 +73,7 @@ struct Backdrop: View {
         ZStack {
             palette.gradient
             RadialGradient(colors: [.white.opacity(0.2), .clear], center: UnitPoint(x: 0.5, y: 0.08), startRadius: 0, endRadius: 420)
-            TimelineView(.animation(minimumInterval: 1.0 / 20, paused: reduceMotion)) { timeline in
+            TimelineView(.animation(minimumInterval: FrameRate.interval(20), paused: reduceMotion)) { timeline in
                 Canvas { context, size in
                     draw(in: context, size: size, time: timeline.date.timeIntervalSinceReferenceDate)
                 }
@@ -107,7 +113,7 @@ struct Confetti: View {
 
     var body: some View {
         if !reduceMotion {
-            TimelineView(.animation(minimumInterval: 1.0 / 40)) { timeline in
+            TimelineView(.animation(minimumInterval: FrameRate.interval(40))) { timeline in
                 let time = timeline.date.timeIntervalSince(start)
                 Canvas { context, size in
                     if time < Self.duration { draw(in: context, size: size, time: time) }
