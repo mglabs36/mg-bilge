@@ -58,6 +58,8 @@ public struct BattleGame: Equatable, Sendable {
         public var counter = 0
         public var burn = 0
         public var trick: Foe.Trick?
+
+        public init(word: String = "", damage: Int = 0) { self.word = word; self.damage = damage }
     }
 
     public enum Refusal: LocalizedError, Equatable {
