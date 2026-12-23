@@ -79,14 +79,15 @@ jobs:
           DEVICE_UDID: ${{ secrets.DEVICE_UDID }}
           BUILD_NUMBER: ${{ github.run_number }}
         run: scripts/adhoc.sh
-      # IPA telefonun UDID'sini içerir. Depo herkese açık olduğu için dosya yalnızca sahibinin gördüğü taslak sürüme konur.
-      - name: Taslak sürüme koy
+      # Kurulum sayfası çalışsın diye IPA herkese açıktır; içindeki profilde kayıtlı telefonların UDID'si görünür.
+      - name: Yayınla ve kurulum sayfasını güncelle
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="adhoc-${{ github.run_number }}-${{ github.run_attempt }}"
-          gh release create "$TAG" build/Bilge.ipa --draft \
-            --title "Bilge Ad Hoc 1.0.${{ github.run_number }}" --notes "Kişisel sürüm: dosyanın içinde telefonun UDID'si var."
-          # Eski taslaklar ancak yenisi yüklendikten sonra silinir.
-          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.draft and (.tag_name | startswith(\"adhoc-\")) and .tag_name != \"$TAG\") | .id" \
-            | while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done
+          VERSION=$(sed -n 's/^ *MARKETING_VERSION: *"\([0-9]*\.[0-9]*\).*/\1/p' project.yml).${{ github.run_number }}
+          gh release view "v$VERSION" > /dev/null 2>&1 && gh release upload "v$VERSION" build/Bilge.ipa --clobber \
+            || gh release create "v$VERSION" build/Bilge.ipa --title "Bilge $VERSION" --notes "Kurulum: https://mglabs36.github.io/mg-bilge/"
+          python3 scripts/kurulum_sayfasi.py "$VERSION" build/sayfa
+          cd build/sayfa && git init -q -b gh-pages && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Kurulum sayfası $VERSION"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" gh-pages

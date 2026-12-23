@@ -60,8 +60,9 @@ GitHub → Settings → Secrets and variables → Actions altında şunlar olmal
 `scripts/adhoc.sh` sırayla telefonları ve `com.mglabs.bilge` kimliğini Apple hesabına kaydeder, arşivler, `ExportOptions.plist`
 ile Ad Hoc profilini oluşturup imzalar ve sonucu denetler. Çıktı: `build/Bilge.ipa`. Mac'te aynı değişkenlerle elle de çalışır.
 
-GitHub'da üretilen IPA, **Releases** bölümünde taslak olarak durur ve yalnızca depo sahibine görünür; çünkü dosyanın içinde
-telefonun UDID'si vardır. Yeni telefon eklemek için `DEVICE_UDID` değerini güncelleyip iş akışını yeniden çalıştır.
+Kurulum: iPhone'da Safari ile https://mglabs36.github.io/mg-bilge/ sayfasını aç ve **Yükle**'ye dokun. Sayfa ve
+**Releases** bölümündeki IPA her derlemede güncellenir. IPA herkese açıktır ve içinde kayıtlı telefonların UDID'si bulunur, ama
+yalnızca o telefonlara kurulur. Yeni telefon eklemek için `DEVICE_UDID` değerini güncelleyip iş akışını yeniden çalıştır.
 
 ## Kelime paketi yayınlama
 
