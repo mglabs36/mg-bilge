@@ -11,6 +11,10 @@ on:
         type: choice
         default: macos-latest
         options: [macos-latest, macos-15-intel]
+      yayinla:
+        description: "Testler geçince yayınla"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -69,7 +73,7 @@ jobs:
   yayin:
     needs: test
     # Mesajında [deneme] geçen gönderim yalnızca sınanır, yayınlanmaz.
-    if: github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message || '', '[deneme]')
+    if: github.ref == 'refs/heads/main' && inputs.yayinla != false && !contains(github.event.head_commit.message || '', '[deneme]')
     runs-on: ${{ inputs.makine || 'macos-15-intel' }} # arm64 makineler sık sık dolu
     timeout-minutes: 40
     steps:
