@@ -84,7 +84,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[] | select(.draft and (.tag_name | startswith("adhoc-"))) | .id' \
-            | while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done
-          gh release create "adhoc-${{ github.run_number }}" build/Bilge.ipa --draft --target "$GITHUB_SHA" \
+          TAG="adhoc-${{ github.run_number }}-${{ github.run_attempt }}"
+          gh release create "$TAG" build/Bilge.ipa --draft \
             --title "Bilge Ad Hoc 1.0.${{ github.run_number }}" --notes "Kişisel sürüm: dosyanın içinde telefonun UDID'si var."
+          # Eski taslaklar ancak yenisi yüklendikten sonra silinir.
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq ".[] | select(.draft and (.tag_name | startswith(\"adhoc-\")) and .tag_name != \"$TAG\") | .id" \
+            | while read -r id; do gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"; done
