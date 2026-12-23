@@ -35,10 +35,7 @@ struct HomeView: View {
             .padding(.bottom, 24)
             .readableWidth()
         }
-        .background(alignment: .top) {
-            // Yukarı çekince de sahnenin rengi sürsün.
-            VStack(spacing: 0) { GameMode.wheel.palette.top.frame(height: 300); Color.zemin }.ignoresSafeArea()
-        }
+        .background(Color.zemin.ignoresSafeArea())
         .sheet(item: $shownRelease) { AppUpdateSheet(release: $0) }
         .fullScreenCover(item: $active) { launch in
             GameHost(mode: launch.mode, topicID: launch.topicID, app: app).preferredColorScheme(app.settings.theme.colorScheme)
@@ -96,7 +93,7 @@ struct HomeView: View {
         .background {
             Backdrop(palette: GameMode.wheel.palette)
                 .clipShape(Layout.shape(36))
-                .padding(.top, -200)
+                .padding(.top, -400) // yukarı çekince de sahnenin rengi sürsün
                 .ignoresSafeArea(edges: .top)
         }
     }

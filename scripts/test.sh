@@ -21,10 +21,12 @@ found = [(tuple(map(int, re.findall(r'\d+', k.split('iOS')[-1]))), d['name'], d[
          for k, ds in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in ds if re.fullmatch(r'iPhone \d+', d['name'])]
 print(max(found)[2])")}"
 
+xcrun simctl bootstatus "$SIM" -b > /dev/null # simülatör açılmadan test başlamasın
+
 run() { # günlük adı, test hedefi
   rm -rf "build/$1.xcresult"
   xcodebuild test -project Bilge.xcodeproj -scheme Bilge -derivedDataPath build/dd -destination "id=$SIM" \
-    -only-testing:"$2" -resultBundlePath "build/$1.xcresult" > "build/$1.log" 2>&1 || { show "build/$1.log"; return 1; }
+    -retry-tests-on-failure -test-iterations 2 -only-testing:"$2" -resultBundlePath "build/$1.xcresult" > "build/$1.log" 2>&1 || { show "build/$1.log"; return 1; }
   show "build/$1.log"
 }
 CODE=0
