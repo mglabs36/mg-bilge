@@ -59,7 +59,7 @@ private struct Pose {
             lift = -abs(wave(4.5, 0)) * 70
             tilt = wave(4.5, 0) * 4
         case .sad:
-            blink = max(0.42, quick)
+            blink = max(0.3, quick)
             gazeX = 0
             gazeY = 22
             wing = 0

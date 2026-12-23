@@ -90,7 +90,7 @@ struct Backdrop: View {
             let speed = 0.008 + (seed * 0.37).truncatingRemainder(dividingBy: 1) * 0.012
             let travel = (seed * 0.618 + time * speed).truncatingRemainder(dividingBy: 1)
             let sway: Double = Foundation.sin(time * 0.4 + seed) * 12
-            let x = (seed * 0.381).truncatingRemainder(dividingBy: 1) * Double(size.width) + sway
+            let x = (seed * 0.7549 + 0.1).truncatingRemainder(dividingBy: 1) * Double(size.width) + sway
             let y = (1.1 - travel * 1.2) * Double(size.height)
             var layer = context
             layer.opacity = 0.09

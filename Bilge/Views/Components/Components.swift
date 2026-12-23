@@ -158,7 +158,7 @@ struct StartPanel<Options: View>: View {
                     RulesList(mode: mode)
                     options
                 }
-                .panel(padding: 22)
+                .panel(padding: 22, color: mode.palette.surface)
                 .entrance(1)
             }
             .padding(20)
@@ -183,7 +183,7 @@ struct RulesList: View {
         VStack(alignment: .leading, spacing: 14) {
             ForEach(mode.rules, id: \.self) { rule in
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Image(systemName: "sparkle").font(.footnote.weight(.black)).foregroundColor(mode.palette.top).accessibilityHidden(true)
+                    Image(systemName: "sparkle").font(.footnote.weight(.black)).foregroundColor(.kehribarAlt).accessibilityHidden(true)
                     Text(rule).font(.body).foregroundColor(.murekkep).fixedSize(horizontal: false, vertical: true)
                 }
             }

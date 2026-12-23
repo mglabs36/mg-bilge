@@ -27,7 +27,14 @@ struct Palette {
     let top: Color
     let bottom: Color
     let depth: Color
+    /// Oyun içi kartlar: açık temada beyaz, koyu temada sahnenin kendi koyu tonu.
+    var surface: Color { Self.adaptive(light: UIColor(Color(hex: 0xFFFFFF)), dark: UIColor(depth)) }
+    var surfaceEdge: Color { Self.adaptive(light: UIColor(Color(hex: 0xD9D3C7)), dark: UIColor(Color(hex: 0x000000).opacity(0.45))) }
     var gradient: LinearGradient { LinearGradient(colors: [top, bottom], startPoint: .top, endPoint: .bottom) }
+
+    private static func adaptive(light: UIColor, dark: UIColor) -> Color {
+        Color(UIColor { $0.userInterfaceStyle == .dark ? dark : light })
+    }
 }
 
 extension GameMode {
@@ -68,10 +75,10 @@ enum Layout {
 }
 
 extension View {
-    func panel(padding: CGFloat = 18) -> some View {
+    func panel(padding: CGFloat = 18, color: Color = .yuzey) -> some View {
         self.padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.yuzey, in: Layout.shape())
+            .background(color, in: Layout.shape())
     }
 
     /// iPad'de satırların aşırı uzamasını önler.

@@ -62,8 +62,8 @@ struct HomeView: View {
             }
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
 
-            TitleTiles().padding(.top, 22)
-            OwlView(size: 200).padding(.top, 6).padding(.bottom, -22).zIndex(1)
+            TitleTiles().padding(.top, 16)
+            OwlView(size: 156).padding(.top, 8).padding(.bottom, -7).zIndex(1)
             Button { active = .wheel } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 1) {
@@ -81,7 +81,7 @@ struct HomeView: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)
-        .padding(.bottom, 26)
+        .padding(.bottom, 20)
         .background {
             Backdrop(palette: GameMode.wheel.palette)
                 .clipShape(Layout.shape(36))
@@ -96,15 +96,15 @@ struct HomeView: View {
         let shape = Layout.shape(26)
         return Button { active = mode } label: {
             VStack(alignment: .leading, spacing: 10) {
-                motif().frame(maxWidth: .infinity, minHeight: 74, maxHeight: 74)
+                motif().frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(mode.title).font(.karo(.headline)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7)
                     Text(status).font(.footnote.weight(.semibold)).foregroundColor(.white.opacity(0.9)).lineLimit(2)
                         .multilineTextAlignment(.leading)
                 }
             }
-            .padding(16)
-            .frame(maxWidth: .infinity, minHeight: 160, alignment: .topLeading)
+            .padding(14)
+            .frame(maxWidth: .infinity, minHeight: 134, alignment: .topLeading)
             .background(mode.palette.gradient, in: shape)
             .background(shape.fill(mode.palette.depth).offset(y: 6))
             .padding(.bottom, 6)
