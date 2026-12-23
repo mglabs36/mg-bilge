@@ -67,7 +67,7 @@ struct BattleView: View {
                 HealthBar(name: game.stage.foe.name, value: model.shownFoeHealth, total: game.stage.health, tint: Color(hex: 0xFF6A4D))
             }
             GeometryReader { geo in
-                let size = min(geo.size.width * 0.5, geo.size.height * 0.95)
+                let size = min(geo.size.width * 0.6, geo.size.height * 0.9)
                 let isLost = model.shownHealth <= 0
                 HStack(alignment: .bottom, spacing: 0) {
                     MascotView(mood: isLost ? .sad : model.shownFoeHealth <= 0 ? .happy : .calm, size: size * 0.9, swings: model.heroSwings)
@@ -78,7 +78,13 @@ struct BattleView: View {
                         .overlay(alignment: .top) { BlowText(blow: model.blow?.onFoe == true ? model.blow : nil) }
                         .frame(maxWidth: .infinity)
                 }
+                .frame(width: geo.size.width)
                 .frame(maxHeight: .infinity, alignment: .bottom)
+                .background(alignment: .bottom) {
+                    // Üstünde durdukları toprak
+                    Ellipse().fill(GameMode.battle.palette.depth.opacity(0.7)).overlay(Ellipse().strokeBorder(Color.cini, lineWidth: 2.5))
+                        .frame(width: geo.size.width, height: 46).offset(y: 14)
+                }
             }
             .shake(on: model.foeStrikes)
         }

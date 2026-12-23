@@ -67,7 +67,7 @@ struct HomeView: View {
                     LevelRing(level: app.progress.level, size: 42)
                     VStack(alignment: .leading, spacing: 0) {
                         Text(app.progress.level.title).font(.karo(.subheadline)).foregroundColor(.white).lineLimit(1)
-                        Text("Seviyeye \(app.progress.level.xpForNext - app.progress.level.xpInLevel) puan")
+                        Text("\(app.progress.level.xpForNext - app.progress.level.xpInLevel) puan kaldı")
                             .font(.caption.weight(.semibold)).foregroundColor(.white.opacity(0.9)).lineLimit(1).minimumScaleFactor(0.7)
                     }
                 }
@@ -95,7 +95,7 @@ struct HomeView: View {
                 .frame(maxWidth: .infinity)
                 .overlay(alignment: .bottomTrailing) {
                     Button { showsWardrobe = true } label: {
-                        Image(systemName: "tshirt.fill").font(.title3.weight(.black)).foregroundColor(.kehribarUstu)
+                        Image(systemName: "tshirt.fill").font(.system(size: 20, weight: .black)).foregroundColor(.kehribarUstu)
                             .frame(width: 50, height: 50).background(Color.kehribar, in: Circle())
                             .overlay(Circle().strokeBorder(Color.cini, lineWidth: 2.5))
                     }

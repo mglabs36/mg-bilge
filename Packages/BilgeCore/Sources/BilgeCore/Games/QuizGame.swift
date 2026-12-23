@@ -124,7 +124,14 @@ public struct QuizGenerator {
         let pool = (near.shuffled(using: &rng) + bank.synonyms.shuffled(using: &rng) + bank.antonyms.shuffled(using: &rng))
             .flatMap { [$0.b, $0.a] }.filter { !related.contains($0) }
         let wanted = wordClass(p.b)
-        return pool.filter { wordClass($0) == wanted } + pool.filter { wordClass($0) != wanted }
+        // Birbirinin eşi ya da zıttı olan iki şık yan yana gelirse ikisi de elenir; bu yüzden her aileden tek kelime alınır.
+        var result: [String] = [], used = Set<String>()
+        for word in pool.filter({ wordClass($0) == wanted }) + pool.filter({ wordClass($0) != wanted }) where !used.contains(word) {
+            result.append(word)
+            used.formUnion(relatives(of: word))
+            if result.count == 3 { break }
+        }
+        return result
     }
 
     private func wordClass(_ word: String) -> WordCategory {

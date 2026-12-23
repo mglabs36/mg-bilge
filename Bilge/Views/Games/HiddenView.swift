@@ -19,7 +19,7 @@ struct HiddenView: View {
     }
 
     /// Tur bitince gizli kelimeyi söyler.
-    private var note: String? { model.game.map { "\($0.isWon ? "Bildin" : "Kelime şuydu"): \(Turkish.upper($0.answer))" } }
+    private var note: String? { model.game.map { "\($0.isWon ? "Bildin" : "Kelime şuydu"): \(Turkish.upper(Spelling.display($0.answer)))" } }
 
     private func board(_ game: HiddenGame) -> some View {
         VStack(spacing: 16) {

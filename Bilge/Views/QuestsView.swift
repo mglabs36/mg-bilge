@@ -94,7 +94,7 @@ struct QuestsView: View {
         }
         .frame(maxWidth: .infinity, minHeight: 178)
         .padding(14)
-        .background(Color.yuzey, in: Layout.shape(22))
+        .background(Color.yuzey, in: Layout.shape(22)).ink(22)
         .accessibilityElement(children: .combine)
     }
 }

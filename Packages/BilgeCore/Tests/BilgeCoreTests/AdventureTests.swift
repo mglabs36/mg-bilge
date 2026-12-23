@@ -203,6 +203,17 @@ final class AdventureTests: XCTestCase {
         XCTAssertFalse(text.lowercased().contains("kitap"))
     }
 
+    func testPairOptionsNeverGiveEachOtherAway() {
+        var rng = SystemRandomNumberGenerator()
+        let pairs = Fixture.bank.synonyms + Fixture.bank.antonyms
+        for _ in 0..<12 {
+            for q in QuizGenerator(bank: Fixture.bank).questions(level: .easy, using: &rng) where q.kind == .synonym || q.kind == .antonym {
+                XCTAssertEqual(q.options.count, 4)
+                XCTAssertFalse(pairs.contains { q.options.contains($0.a) && q.options.contains($0.b) }, "\(q.options)")
+            }
+        }
+    }
+
     func testAddedWordIsAskedNextDay() throws {
         let day = DayKey(Date(timeIntervalSince1970: 1_798_000_000)), next = DayKey(Date(timeIntervalSince1970: 1_798_086_400))
         let meaning = Meaning(word: "kalem", category: .noun, level: .easy, text: "Yazı yazma aracı")
