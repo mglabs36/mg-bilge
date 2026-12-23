@@ -51,6 +51,13 @@ struct SecondaryButtonStyle: ButtonStyle {
     }
 }
 
+/// Oyun karoları için: devre dışıyken soluklaşmaz, çünkü rengi zaten sonucu (doğru, eşleşti) anlatır.
+struct TileButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.opacity(configuration.isPressed ? 0.7 : 1)
+    }
+}
+
 struct Shake: GeometryEffect {
     var animatableData: CGFloat
     init(count: Int) { animatableData = CGFloat(count) }

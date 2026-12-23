@@ -81,7 +81,7 @@ struct QuizView: View {
             .overlay(shape.strokeBorder(isMistake ? Color.mercan : isAnswer ? Color.clear : Color.cizgi, lineWidth: isMistake ? 2.5 : 1.5))
             .opacity(isRemoved ? 0.3 : 1)
         }
-        .buttonStyle(.plain)
+        .buttonStyle(TileButtonStyle())
         .disabled(game.isAnswered || isRemoved)
         .accessibilityIdentifier("sik-\(index)")
     }

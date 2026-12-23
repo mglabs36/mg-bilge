@@ -41,6 +41,7 @@ struct ChainView: View {
                     .padding(20)
                     .readableWidth()
                 }
+                .clipped()
                 .onChange(of: game.links.count) { count in withAnimation { proxy.scrollTo(count - 1, anchor: .bottom) } }
                 .onChange(of: isTyping) { _ in if let last = game.links.last { proxy.scrollTo(last.id, anchor: .bottom) } }
             }

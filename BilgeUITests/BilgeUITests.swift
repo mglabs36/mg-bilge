@@ -56,8 +56,9 @@ final class BilgeUITests: XCTestCase {
             var left = Array(puzzle.letters.enumerated())
             let path = try word.map { letter -> Int in left.remove(at: try XCTUnwrap(left.firstIndex { $0.element == letter })).offset }
             if n == 0 {
-                // İlk kelime parmak kaydırarak: iki harf arası sürükleme, eksik kalanı dokunarak
+                // Parmak kaydırma: iki harf seçilip bırakılınca gönderilir ve kısa olduğu için uyarı verir.
                 element("harf-\(path[0])").press(forDuration: 0.05, thenDragTo: element("harf-\(path[1])"))
+                XCTAssertTrue(app.staticTexts["En az üç harf birleştir."].waitForExistence(timeout: 3))
             }
             for i in path { element("harf-\(i)").tap() }
             if n == puzzle.targets.count - 1 { shot("02-harf-cemberi") }
@@ -104,6 +105,8 @@ final class BilgeUITests: XCTestCase {
         open(.chain, start: true)
         let field = app.textFields["kelime-alani"]
         XCTAssertTrue(field.waitForExistence(timeout: 5))
+        let keyboardTip = app.buttons["Continue"]
+        if keyboardTip.waitForExistence(timeout: 2) { keyboardTip.tap() }
         for _ in 0..<3 {
             app.buttons["ipucu"].tap()
             app.buttons["zincir-gonder"].tap()

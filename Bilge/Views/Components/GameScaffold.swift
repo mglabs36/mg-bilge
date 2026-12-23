@@ -44,7 +44,11 @@ struct GameScaffold<Content: View>: View {
         HStack(spacing: 4) {
             iconButton("xmark", "Kapat", "kapat") { hasProgress ? (isAskingToLeave = true) : dismiss() }
             iconButton("questionmark", "Nasıl oynanır?", "kurallar") { showsRules = true }
-            Spacer(minLength: 0)
+            Text(title)
+                .font(.karo(.headline)).foregroundColor(.murekkep)
+                .lineLimit(1).minimumScaleFactor(0.6)
+                .frame(maxWidth: .infinity)
+                .accessibilityAddTraits(.isHeader)
             if let hint, reward == nil {
                 Button(action: hint.action) {
                     Label("\(hint.cost)", systemImage: "lightbulb.fill")
@@ -58,10 +62,8 @@ struct GameScaffold<Content: View>: View {
             }
             FeatherBadge(count: app.progress.feathers)
         }
-        .overlay {
-            Text(title).font(.karo(.headline)).foregroundColor(.murekkep).lineLimit(1).minimumScaleFactor(0.7)
-                .padding(.horizontal, 130).accessibilityAddTraits(.isHeader)
-        }
+        // Dar başlıkta her şey sığsın diye yazı büyütmesi burada sınırlanır; oyun alanı sınırsız büyür.
+        .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .padding(.horizontal, 12)
         .padding(.vertical, 6)
     }

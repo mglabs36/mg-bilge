@@ -54,7 +54,7 @@ struct MatchView: View {
                         .background(isMatched ? Color.turkuaz : isSelected ? Color.kobalt : Color.yuzey, in: shape)
                         .overlay(shape.strokeBorder(isWrong ? Color.mercan : isMatched || isSelected ? Color.clear : Color.cizgi, lineWidth: isWrong ? 2.5 : 1.5))
                 }
-                .buttonStyle(.plain)
+                .buttonStyle(TileButtonStyle())
                 .disabled(isMatched)
                 .shake(on: isWrong ? game.mistakes : 0)
                 .animation(.easeOut(duration: 0.2), value: isMatched)

@@ -50,6 +50,7 @@ private struct ProgressRow: View {
                 .accessibilityLabel("Ödül \(reward) tüy")
         }
         .padding(.vertical, 6)
+        .alignmentGuide(.listRowSeparatorLeading) { _ in 44 }
         .accessibilityElement(children: .combine)
     }
 }
