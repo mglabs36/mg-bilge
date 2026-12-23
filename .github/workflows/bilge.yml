@@ -3,7 +3,7 @@ name: Bilge
 on:
   push:
     branches: [main]
-    paths-ignore: ["**.md", "content/**", "design/**", "tools/**"]
+    paths-ignore: ["**.md", "content/**", "design/**", "tools/**", "docs/**"]
   workflow_dispatch:
     inputs:
       makine:
