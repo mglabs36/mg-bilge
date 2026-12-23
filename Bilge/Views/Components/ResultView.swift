@@ -48,7 +48,7 @@ struct ResultView: View {
                     ForEach(reward.completedQuests) { row("checkmark.circle.fill", "Görev tamam: \($0.title)", .dogru) }
                     ForEach(achievements) { row($0.symbol, "Başarım: \($0.title)", .mercan) }
                 }
-                .panel()
+                .panel(color: mode.palette.surface)
                 .entrance(2)
 
                 if !meanings.isEmpty {
@@ -63,7 +63,7 @@ struct ResultView: View {
                             .accessibilityElement(children: .combine)
                         }
                     }
-                    .panel()
+                    .panel(color: mode.palette.surface)
                     .entrance(3)
                 }
             }

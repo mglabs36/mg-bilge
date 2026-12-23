@@ -61,8 +61,8 @@ struct ChainView: View {
             word.font(.karo(.title3))
                 .foregroundColor(link.byPlayer ? .kehribarUstu : .murekkep)
                 .padding(.horizontal, 18).padding(.vertical, 12)
-                .background(link.byPlayer ? Color.kehribar : Color.yuzey, in: Layout.shape(18))
-                .background(Layout.shape(18).fill(link.byPlayer ? Color.kehribarAlt : Color.cizgi).offset(y: 4))
+                .background(link.byPlayer ? Color.kehribar : GameMode.chain.palette.surface, in: Layout.shape(18))
+                .background(Layout.shape(18).fill(link.byPlayer ? Color.kehribarAlt : GameMode.chain.palette.surfaceEdge).offset(y: 4))
                 .accessibilityLabel("\(link.byPlayer ? "Sen" : "Bilge"): \(link.word)")
             if !link.byPlayer { Spacer(minLength: 40) }
         }
@@ -82,7 +82,7 @@ struct ChainView: View {
                     .padding(.horizontal, 16)
                     .frame(minHeight: 52)
                     .foregroundColor(.murekkep)
-                    .background(Color.yuzey, in: Layout.shape(16))
+                    .background(GameMode.chain.palette.surface, in: Layout.shape(16))
                     .shake(on: model.shakes)
                     .accessibilityIdentifier("kelime-alani")
                 Button(action: model.submit) {
@@ -115,7 +115,7 @@ private struct TypingDots: View {
             }
         }
         .padding(.horizontal, 18).padding(.vertical, 19)
-        .background(Color.yuzey, in: Layout.shape(18))
+        .background(GameMode.chain.palette.surface, in: Layout.shape(18))
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("Bilge düşünüyor")
     }

@@ -41,8 +41,8 @@ struct MatchView: View {
                 Button { action(word) } label: {
                     Text(word).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center)
                 }
-                .buttonStyle(DepthButtonStyle(face: isMatched ? Color(hex: 0x16834A) : isSelected ? .kehribar : isWrong ? Color(hex: 0xC4412E) : .yuzey,
-                                              edge: isMatched ? Color(hex: 0x0C5A31) : isSelected ? .kehribarAlt : isWrong ? Color(hex: 0x7A1F2B) : .cizgi,
+                .buttonStyle(DepthButtonStyle(face: isMatched ? Color(hex: 0x16834A) : isSelected ? .kehribar : isWrong ? Color(hex: 0xC4412E) : GameMode.match.palette.surface,
+                                              edge: isMatched ? Color(hex: 0x0C5A31) : isSelected ? .kehribarAlt : isWrong ? Color(hex: 0x7A1F2B) : GameMode.match.palette.surfaceEdge,
                                               text: isMatched || isWrong ? .white : isSelected ? .kehribarUstu : .murekkep, minHeight: 62))
                 .allowsHitTesting(!isMatched)
                 .scaleEffect(isSelected ? 1.05 : isMatched ? 0.95 : 1)

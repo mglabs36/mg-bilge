@@ -2,7 +2,7 @@ name: Bilge
 
 on:
   push:
-    branches: [main, tasarim]
+    branches: [main]
     paths-ignore: ["**.md", "content/**", "design/**", "tools/**", "docs/**"]
   workflow_dispatch:
     inputs:

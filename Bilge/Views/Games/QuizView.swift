@@ -48,7 +48,7 @@ struct QuizView: View {
                             .accessibilityIdentifier("soru")
                     }
                     .frame(maxWidth: .infinity, minHeight: 110, alignment: .leading)
-                    .panel(padding: 20)
+                    .panel(padding: 20, color: GameMode.quiz.palette.surface)
                     VStack(spacing: 11) {
                         ForEach(Array(question.options.enumerated()), id: \.element) { i, text in
                             option(text, index: i, game: game, question: question).entrance(i)
@@ -88,8 +88,8 @@ struct QuizView: View {
                 if isMistake { Image(systemName: "xmark.circle.fill").transition(.scale) }
             }
         }
-        .buttonStyle(DepthButtonStyle(face: isAnswer ? Color(hex: 0x16834A) : isMistake ? Color(hex: 0x5A1420) : .yuzey,
-                                      edge: isAnswer ? Color(hex: 0x0C5A31) : isMistake ? Color(hex: 0x3A0A12) : .cizgi,
+        .buttonStyle(DepthButtonStyle(face: isAnswer ? Color(hex: 0x16834A) : isMistake ? Color(hex: 0x3A0A12) : GameMode.quiz.palette.surface,
+                                      edge: isAnswer ? Color(hex: 0x0C5A31) : isMistake ? Color(hex: 0x1F0408) : GameMode.quiz.palette.surfaceEdge,
                                       text: isAnswer || isMistake ? .white : .murekkep, minHeight: 58, alignment: .leading))
         .opacity(isRemoved ? 0.35 : 1)
         .scaleEffect(isAnswer ? 1.03 : 1)
@@ -108,7 +108,7 @@ struct QuizView: View {
                 Text(question.explanation).font(.sozluk(.body)).foregroundColor(.murekkep).fixedSize(horizontal: false, vertical: true)
             }
         }
-        .panel()
+        .panel(color: GameMode.quiz.palette.surface)
         .accessibilityElement(children: .combine)
     }
 }
