@@ -65,7 +65,7 @@ jobs:
 
   adhoc:
     needs: test
-    runs-on: ${{ inputs.makine || 'macos-latest' }}
+    runs-on: ${{ inputs.makine || 'macos-15-intel' }} # arm64 makineler sık sık dolu
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
