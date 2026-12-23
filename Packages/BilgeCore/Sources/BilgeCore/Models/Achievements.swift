@@ -20,7 +20,7 @@ public struct Achievement: Identifiable, Sendable {
         .init(id: "bolum-10", title: "Çember Çırağı", detail: "Harf Çemberi'nde 10 bölüm bitir", symbol: "circle.dotted", target: 10, reward: 30) { $0.wheelLevel - 1 },
         .init(id: "bolum-50", title: "Çember Ustası", detail: "Harf Çemberi'nde 50 bölüm bitir", symbol: "circle.hexagongrid", target: 50, reward: 100) { $0.wheelLevel - 1 },
         .init(id: "gizli-10", title: "Şifre Çözücü", detail: "10 gizli kelimeyi çöz", symbol: "lock.open", target: 10, reward: 40) { $0.stats.hiddenWins },
-        .init(id: "bilgi-100", title: "Ayaklı Sözlük", detail: "Bilgi Turu'nda 100 doğru yanıt ver", symbol: "character.book.closed", target: 100, reward: 50) { $0.stats.quizCorrect },
+        .init(id: "bilgi-100", title: "Ayaklı Sözlük", detail: "100 soruyu doğru yanıtla", symbol: "character.book.closed", target: 100, reward: 50) { $0.stats.quizCorrect },
         .init(id: "zincir-15", title: "Zincirin Halkası", detail: "Tek zincirde 15 kelime söyle", symbol: "link", target: 15, reward: 40) { $0.stats.bestChain },
         .init(id: "uzun-kelime", title: "Uzun Soluk", detail: "9 harfli bir kelime bul", symbol: "ruler", target: 9, reward: 30) { $0.stats.longestWord.count },
         .init(id: "kusursuz-10", title: "Kusursuz", detail: "10 turu hatasız bitir", symbol: "checkmark.seal", target: 10, reward: 50) { $0.stats.perfectRounds },

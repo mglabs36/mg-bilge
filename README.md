@@ -13,17 +13,22 @@ Türkçe kelime oyunu. iPhone ve iPad, iOS 16 ve üstü. Swift, SwiftUI, MVVM. R
 
 | Mod | Nasıl oynanır |
 |---|---|
+| Söz Savaşı | Harflerden kelime kur, düşmana vur. Beş bölge, yirmi durak; her düşmanın kendi oyunu var. |
+| Kelime Avı | Harf tablosunda gizlenen kelimeleri kaydırarak bul, anlamlarını öğren. |
+| Şimşek Turu | 60 saniye: söylenen doğru mu, yanlış mı? |
 | Harf Çemberi | Harfleri birleştirip bütün kelimeleri bul. Bölümler sınırsızdır ve giderek zorlaşır. |
 | Gizli Kelime | Beş harfli kelimeyi altı denemede çöz. Her gün yeni kelime, ayrıca alıştırma. |
 | Bilgi Turu | Tanım, deyim, eş ve zıt anlam soruları. Üç zorluk; karışık ya da tek konu. |
 | Kelime Zinciri | Bilge ile sırayla, son harften yeni kelime türet. |
 | Eşleştirme | Eş ya da zıt anlamlıları buluştur. |
 
-Her tur puan ve seviye kazandırır. Günlük üç görev, 16 başarım ve seriler **tüy** verir; tüyler ipucunda harcanır.
+Her tur puan ve seviye kazandırır. Günlük üç görev, 20 başarım ve seriler **tüy** verir; tüyler ipucunda ve kuşamda harcanır.
 
-Sözlükte 7.945 kelime (isim, fiil, sıfat, zarf; kolay, orta, zor), 303 tanım, 104 deyim, 201 eş ve zıt anlam çifti var.
+Yanlış yanıtlar **Defterim**'e yazılır ve giderek açılan aralıklarla yeniden sorulur. İlerleme cihazda saklanır, dosya olarak yedeklenebilir.
+
+Sözlükte 7.884 kelime (isim, fiil, sıfat, zarf; kolay, orta, zor), 809 tanım, 104 deyim, 201 eş ve zıt anlam çifti var.
 Uygulamanın içinden indirilen 31 konu paketi buna 950 yeni içerik ekler: atasözleri, tarih, mutfak, bilim, müzik, hukuk...
-Ayrıca 6.962 kelime oyuncu yazdığında geçerli sayılır. Kaynaklar: [VERI-LISANSI.md](VERI-LISANSI.md).
+Ayrıca 6.961 kelime oyuncu yazdığında geçerli sayılır. Kaynaklar: [VERI-LISANSI.md](VERI-LISANSI.md).
 
 ## Çalıştırma
 
@@ -75,9 +80,9 @@ Packages/BilgeCore/    Arayüzden bağımsız çekirdek (Swift paketi): Models, 
 BilgeTests/            ViewModel testleri
 BilgeUITests/          Arayüz testleri
 content/               Uzaktan indirilen kelime paketleri
-design/                İkonun SVG kaynağı
+design/                İkonun ve karakterlerin SVG kaynağı
 scripts/               Test ve yayın betikleri
-tools/                 Kelime veritabanı, paket, ikon ve ses üreticileri
+tools/                 Kelime veritabanı, paket, karakter, ikon ve ses üreticileri
 project.yml            Xcode projesinin tanımı (XcodeGen)
 ```
 

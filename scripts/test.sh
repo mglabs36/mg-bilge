@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Çekirdek, birim ve arayüz testlerini çalıştırır. Kullanım: scripts/test.sh [cekirdek|birim|arayuz] (boşsa hepsi)
+# Çekirdek, birim ve arayüz testlerini çalıştırır. Kullanım: scripts/test.sh [derle|cekirdek|birim|arayuz] (boşsa hepsi)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 WHAT="${1:-hepsi}"
@@ -13,8 +13,16 @@ if [[ "$WHAT" =~ ^(hepsi|cekirdek)$ ]]; then
 fi
 [[ "$WHAT" == cekirdek ]] && exit 0
 
+if [[ "$WHAT" == derle ]]; then # derlenmeyen kod için simülatör beklenmesin
+  swift build --build-tests --package-path Packages/BilgeCore > build/derle.log 2>&1 || { show build/derle.log; exit 1; }
+fi
 command -v xcodegen > /dev/null || brew install xcodegen
 xcodegen generate --quiet
+if [[ "$WHAT" == derle ]]; then
+  xcodebuild build-for-testing -project Bilge.xcodeproj -scheme Bilge -derivedDataPath build/dd -destination "generic/platform=iOS Simulator" ONLY_ACTIVE_ARCH=YES \
+    ARCHS="$(uname -m)" > build/derle.log 2>&1 || { show build/derle.log; exit 1; }
+  exit 0
+fi
 SIM="${SIM:-$(xcrun simctl list devices available -j | python3 -c "
 import json, re, sys
 found = [(tuple(map(int, re.findall(r'\d+', k.split('iOS')[-1]))), d['name'], d['udid'])
