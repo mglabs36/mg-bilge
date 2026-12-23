@@ -1,0 +1,77 @@
+# XcodeGen tanımı: `xcodegen generate` komutu Bilge.xcodeproj dosyasını üretir.
+name: Bilge
+options:
+  bundleIdPrefix: com.mglabs
+  developmentLanguage: tr
+  deploymentTarget:
+    iOS: "16.0"
+  createIntermediateGroups: true
+packages:
+  BilgeCore:
+    path: Packages/BilgeCore
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    # Yayın derlemesinde son basamak ve derleme numarası scripts/adhoc.sh tarafından verilir.
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  Bilge:
+    type: application
+    platform: iOS
+    sources: [Bilge]
+    dependencies:
+      - package: BilgeCore
+    info:
+      path: Config/Info.plist
+      properties:
+        CFBundleDisplayName: Bilge
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CFBundleLocalizations: [tr]
+        UILaunchScreen:
+          UIColorName: Zemin
+        ITSAppUsesNonExemptEncryption: false
+        LSApplicationCategoryType: public.app-category.word-games
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mglabs.bilge
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        GENERATE_INFOPLIST_FILE: NO
+  BilgeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [BilgeTests]
+    dependencies:
+      - target: Bilge
+      - package: BilgeCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+  BilgeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [BilgeUITests]
+    dependencies:
+      - target: Bilge
+      - package: BilgeCore
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  Bilge:
+    build:
+      targets:
+        Bilge: all
+        BilgeTests: [test]
+        BilgeUITests: [test]
+    test:
+      targets: [BilgeTests, BilgeUITests]

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <!-- Bilge uygulama ikonu: bilgelik (baykuş), kelime (açık kitap), Türkçe (başın üstündeki ğ yayı). -->
+  <defs>
+    <linearGradient id="gok" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2653CC"/>
+      <stop offset="1" stop-color="#122C80"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#gok)"/>
+  <!-- ğ yayı -->
+  <path d="M344 132 C372 208 440 236 512 236 C584 236 652 208 680 132" fill="none" stroke="#FFC247" stroke-width="58" stroke-linecap="round"/>
+  <!-- baş ve kulaklar -->
+  <path d="M196 218 C196 218 300 330 512 330 C724 330 828 218 828 218 C852 310 866 400 866 486 C866 690 716 830 512 830 C308 830 158 690 158 486 C158 400 172 310 196 218 Z" fill="#17B5B1"/>
+  <!-- gözler -->
+  <circle cx="356" cy="516" r="148" fill="#FFFFFF"/>
+  <circle cx="668" cy="516" r="148" fill="#FFFFFF"/>
+  <circle cx="376" cy="522" r="84" fill="#122C80"/>
+  <circle cx="648" cy="522" r="84" fill="#122C80"/>
+  <circle cx="406" cy="490" r="27" fill="#FFFFFF"/>
+  <circle cx="678" cy="490" r="27" fill="#FFFFFF"/>
+  <!-- gaga -->
+  <path d="M512 566 L566 634 L512 716 L458 634 Z" fill="#F2603C"/>
+  <!-- açık kitap -->
+  <path d="M512 816 C410 728 220 704 0 744 L0 1024 L1024 1024 L1024 744 C804 704 614 728 512 816 Z" fill="#FFFFFF"/>
+  <path d="M512 816 L512 1024" stroke="#122C80" stroke-width="22"/>
+  <path d="M120 826 C230 814 340 832 424 878 M600 878 C684 832 794 814 904 826" fill="none" stroke="#9DB5F0" stroke-width="28" stroke-linecap="round"/>
+  <path d="M120 920 C230 908 340 926 424 966 M600 966 C684 926 794 908 904 920" fill="none" stroke="#9DB5F0" stroke-width="28" stroke-linecap="round"/>
+</svg>

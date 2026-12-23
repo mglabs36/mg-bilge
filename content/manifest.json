@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "packs": [
+  {
+   "id": "gok-deniz",
+   "version": 1,
+   "title": "Gök ve Deniz",
+   "summary": "Uzay, denizcilik ve hava üzerine yeni tanımlar, deyimler ve kelimeler.",
+   "file": "packs/gok-deniz-1.json",
+   "bytes": 6720,
+   "sha256": "d76537d337ee24bd4e63af9c35885fc2d7a4040810dcd9358bfda49c6e9b87a4",
+   "minAppVersion": "1.0.0"
+  }
+ ]
+}

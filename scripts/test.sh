@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+# Çekirdek, birim ve arayüz testlerini çalıştırır. Kullanım: scripts/test.sh [cekirdek|birim|arayuz] (boşsa hepsi)
+set -euo pipefail
+cd "$(dirname "$0")/.."
+WHAT="${1:-hepsi}"
+mkdir -p build
+
+show() { grep -E "error:|Test Case.*(passed|failed)|Executed|Fatal|crashed" "$1" | sort -u | tail -80 || true; }
+
+if [[ "$WHAT" =~ ^(hepsi|cekirdek)$ ]]; then
+  swift test --package-path Packages/BilgeCore > build/cekirdek.log 2>&1 || { show build/cekirdek.log; exit 1; }
+  show build/cekirdek.log
+fi
+[[ "$WHAT" == cekirdek ]] && exit 0
+
+command -v xcodegen > /dev/null || brew install xcodegen
+xcodegen generate --quiet
+SIM="${SIM:-$(xcrun simctl list devices available -j | python3 -c "
+import json, re, sys
+found = [(tuple(map(int, re.findall(r'\d+', k.split('iOS')[-1]))), d['name'], d['udid'])
+         for k, ds in json.load(sys.stdin)['devices'].items() if 'iOS' in k for d in ds if re.fullmatch(r'iPhone \d+', d['name'])]
+print(max(found)[2])")}"
+
+run() { # günlük adı, test hedefi
+  rm -rf "build/$1.xcresult"
+  xcodebuild test -project Bilge.xcodeproj -scheme Bilge -derivedDataPath build/dd -destination "id=$SIM" \
+    -only-testing:"$2" -resultBundlePath "build/$1.xcresult" > "build/$1.log" 2>&1 || { show "build/$1.log"; return 1; }
+  show "build/$1.log"
+}
+CODE=0
+if [[ "$WHAT" =~ ^(hepsi|birim)$ ]]; then run birim BilgeTests || CODE=1; fi
+if [[ "$WHAT" =~ ^(hepsi|arayuz)$ ]]; then run arayuz BilgeUITests || CODE=1; fi
+exit $CODE

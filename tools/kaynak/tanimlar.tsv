@@ -1,0 +1,304 @@
+# seviye | tür | kelime | tanım (özgün anlatım)
+1|isim|kalem|Yazı yazmak veya çizim yapmak için elde tutulan araç
+1|isim|kitap|Bir konuyu anlatan, ciltlenmiş yazılı sayfalar bütünü
+1|isim|ayna|Karşısındaki görüntüyü yansıtan parlak yüzey
+1|isim|deniz|Kıyılar arasında uzanan tuzlu ve büyük su kütlesi
+1|isim|köprü|İki yakayı birbirine bağlayan geçit yapısı
+1|isim|şemsiye|Yağmurdan veya güneşten korunmak için açılıp kapanan taşınabilir örtü
+1|isim|anahtar|Kilidi açıp kapamaya yarayan küçük araç
+1|isim|pencere|Işık ve hava girsin diye duvarda bırakılan camlı açıklık
+1|isim|harita|Yeryüzünün ya da bir bölgenin küçültülmüş çizimi
+1|isim|pusula|İğnesi kuzeyi gösteren yön bulma aracı
+1|isim|takvim|Yılın günlerini ve aylarını sırayla gösteren çizelge
+1|isim|tiyatro|Oyuncuların sahnede canlı olarak sergilediği gösteri sanatı
+1|isim|fırtına|Çok hızlı esen ve çoğu kez yağış getiren sert rüzgar
+1|isim|gölge|Işığın önü kesilince arkada oluşan karanlık alan
+1|isim|komşu|Yakın evlerde oturan kişilerin birbirine göre durumu
+1|isim|bahçe|Çiçek, ağaç ya da sebze yetiştirilen çevrili toprak parçası
+1|isim|mutfak|Evde yemeklerin hazırlanıp pişirildiği bölüm
+1|isim|çorba|Kaşıkla içilen, sebze ya da et suyuyla yapılan sulu yemek
+1|isim|rüya|Uyku sırasında zihinde canlanan görüntü ve olaylar
+1|isim|masal|Olağanüstü kişi ve olaylarla süslü, çoğunlukla çocuklara anlatılan öykü
+1|isim|orman|Ağaçlarla kaplı geniş doğal alan
+1|isim|yıldız|Geceleyin gökyüzünde parlayan ışıklı nokta
+1|isim|mevsim|Yılın iklim özellikleriyle ayrılan dört bölümünden her biri
+1|isim|terazi|Nesnelerin ağırlığını ölçmeye yarayan kefeli araç
+1|isim|cüzdan|Para ve kart taşımak için kullanılan küçük kap
+1|isim|bardak|Su ve benzeri içecekleri içmekte kullanılan kap
+1|isim|çeşme|Boruyla gelen suyun akıtıldığı musluklu yapı
+1|isim|yolcu|Bir yerden bir yere gitmek üzere yola çıkmış kişi
+1|isim|öğretmen|Mesleği bilgi öğretmek ve öğrenci yetiştirmek olan kişi
+1|isim|gazete|Günlük haberleri ve yorumları yayımlayan basılı yayın
+1|isim|hazine|Saklanmış altın, mücevher gibi çok değerli şeyler
+1|isim|merdiven|Alçak bir yerden yüksek bir yere çıkmaya yarayan basamak dizisi
+1|isim|bıçak|Kesici ağzı ve sapı olan mutfak aracı
+1|isim|balon|Hava veya gazla şişirilen, uçabilen hafif torba
+1|isim|sabır|Zorluk ve gecikme karşısında yakınmadan bekleyebilme gücü
+1|isim|cesaret|Tehlike karşısında korkuya yenilmeden davranabilme
+1|isim|dostluk|İnsanlar arasındaki karşılıklı güven ve sevgi bağı
+1|isim|kelime|Anlamı olan ses ya da sesler birliği, sözcük
+1|isim|soru|Bir şey öğrenmek için yöneltilen, yanıt bekleyen söz
+1|isim|miras|Ölen birinden yakınlarına kalan mal ve haklar
+1|sifat|cömert|Elindekini başkalarıyla seve seve paylaşan
+1|sifat|tembel|İş yapmaktan kaçınan, çalışmayı sevmeyen
+1|sifat|dürüst|Sözünde ve işinde doğruluktan ayrılmayan
+1|sifat|korkak|En ufak tehlikede bile geri çekilen
+1|sifat|meşhur|Adı pek çok kişi tarafından bilinen
+1|sifat|yorgun|Çok çalışmaktan gücü azalmış, dinlenmesi gereken
+1|sifat|berbat|Çok kötü, hiç beğenilmeyen
+1|sifat|yabancı|Başka bir ülkeden olan ya da tanınmayan
+1|sifat|parlak|Işık saçan ya da ışığı güçlü yansıtan
+1|sifat|keskin|Kolayca kesebilen, ağzı bilenmiş
+1|sifat|sessiz|Gürültüsü olmayan, ses çıkarmayan
+1|sifat|çalışkan|İşini severek ve çok emek vererek yapan
+1|sifat|sakin|Telaşsız, durgun, kendi halinde
+1|sifat|pahalı|Fiyatı yüksek olan
+1|sifat|derin|Yüzeyi ile dibi arasında çok mesafe bulunan
+1|fiil|koşmak|Adımlarını hızlandırarak ileri atılmak
+1|fiil|yüzmek|Suda kol ve bacak hareketleriyle ilerlemek
+1|fiil|gülmek|Sevinçten ya da hoşa giden bir şeyden ötürü ses çıkararak neşelenmek
+1|fiil|ağlamak|Üzüntü ya da acıdan gözyaşı dökmek
+1|fiil|okumak|Yazılı bir metni gözden geçirip anlamak
+1|fiil|unutmak|Bir bilgiyi ya da işi aklında tutamamak
+1|fiil|beklemek|Bir şey gerçekleşene kadar bulunduğu yerde kalmak
+1|fiil|affetmek|Birinin suçunu ya da hatasını bağışlamak
+1|fiil|öğrenmek|Çalışarak ya da deneyerek bilgi ve beceri kazanmak
+1|fiil|uyumak|Dinlenmek için gözlerini kapatıp bilincini dinlenmeye bırakmak
+1|fiil|paylaşmak|Bir şeyi başkalarıyla bölüşmek
+1|fiil|saklamak|Bir şeyi kimsenin bulamayacağı yere koymak
+1|zarf|aniden|Hiç beklenmedik bir anda
+1|zarf|sürekli|Arası kesilmeden, hep
+1|zarf|nihayet|Uzun bir bekleyişin ardından, sonunda
+3|isim|pusat|Eskiden savaşta kullanılan araç ve giysilerin genel adı
+2|isim|kervan|Uzak yerlere yük ve yolcu taşıyan hayvan dizisi
+2|isim|liman|Gemilerin barınıp yük ve yolcu alıp verdiği kıyı yeri
+2|isim|fener|Işığı dış etkilerden koruyan, taşınabilir ya da kıyıda yükselen aydınlatma aracı
+2|isim|çınar|Uzun ömürlü, geniş yapraklı ulu ağaç
+2|isim|ibrik|Kulplu ve emzikli su kabı
+2|isim|heybe|Omuza ya da eyere asılan iki gözlü torba
+2|isim|kilim|Tüysüz, düz dokunmuş yer yaygısı
+2|isim|sedir|Üzeri minderle kaplı, arkalıksız geniş oturma yeri
+2|isim|mangal|İçinde kömür yakılan, ısınma ya da pişirme amaçlı taşınabilir ocak
+2|isim|harman|Ekin demetlerinin dövülüp tanenin sapından ayrılması işi
+2|isim|imece|Köylülerin bir işi hep birlikte, sırayla birbirine yardım ederek yapması
+2|isim|çırak|Bir ustanın yanında meslek öğrenen kişi
+2|isim|kalfa|Çıraklıktan yetişmiş ama henüz usta sayılmayan kişi
+2|isim|zanaat|El becerisi ve ustalık isteyen geleneksel iş
+2|isim|vicdan|Kişinin kendi davranışını iyi ya da kötü diye yargılayan iç sesi
+2|isim|kanaat|Elindekini yeterli bulma, azla yetinme
+2|isim|hoşgörü|Başkalarının farklılığını anlayışla karşılama
+2|isim|kibir|Kendini başkalarından üstün görme
+2|isim|gurur|Bir başarıdan ötürü duyulan onur ya da kendini beğenme duygusu
+2|isim|merhamet|Acı çeken birine karşı duyulan acıma ve yardım isteği
+2|isim|hasret|Uzaktaki birine ya da bir yere duyulan yoğun özlem
+2|isim|iftira|Birine işlemediği bir suçu yükleme
+2|isim|dedikodu|Birinin arkasından yapılan çekiştirme
+2|isim|bilmece|Bir şeyin adını söylemeden özelliklerini vererek buldurmaya dayanan söz oyunu
+2|isim|tekerleme|Ses benzerliklerine dayanan, çabuk söylenmesi zor eğlenceli söz dizisi
+2|isim|destan|Bir ulusun kahramanlıklarını anlatan uzun şiir
+2|isim|efsane|Kuşaktan kuşağa aktarılan, olağanüstü olaylar içeren halk öyküsü
+2|isim|ezgi|Kulağa hoş gelen ses dizisi, melodi
+2|isim|mısra|Şiirin her bir satırı
+2|isim|kafiye|Dize sonlarındaki ses benzerliği
+2|isim|roman|Kişi ve olayları ayrıntılı işleyen uzun düzyazı türü
+2|isim|makale|Bir görüşü kanıtlarla savunan gazete ya da dergi yazısı
+2|isim|sözlük|Kelimeleri alfabetik sırayla verip anlamlarını açıklayan başvuru kitabı
+2|isim|arşiv|Belgelerin düzenli biçimde saklandığı yer
+2|isim|müze|Sanat, tarih ya da bilim eserlerinin sergilendiği yapı
+2|isim|heykel|Taş, metal ya da kilden yapılan üç boyutlu sanat eseri
+2|isim|kubbe|Yarım küre biçiminde yapı örtüsü
+2|isim|minber|Camide hutbe okunan basamaklı yüksek yer
+2|isim|kemer|İki ayağı birbirine bağlayan eğri mimari öge ya da bele takılan kuşak
+2|isim|sur|Kentleri korumak için çevresine örülen kalın duvar
+2|isim|hendek|Savunma ya da su akıtma amacıyla kazılan uzun çukur
+2|isim|pınar|Suyun yerden kaynadığı yer
+2|isim|çağlayan|Akarsuyun yüksekten kitle halinde döküldüğü yer
+2|isim|vadi|İki dağ arasında akarsuyun açtığı uzun çukurluk
+2|isim|yayla|Yazın çıkılan serin ve yüksek düzlük
+2|isim|körfez|Denizin karaya doğru sokulduğu büyük girinti
+2|isim|yarımada|Üç yanı suyla çevrili kara parçası
+2|isim|deprem|Yer kabuğundaki kırılmalar yüzünden toprağın sarsılması
+2|isim|kasırga|Çok güçlü, dönerek ilerleyen yıkıcı rüzgar
+2|isim|kırağı|Soğuk gecelerde su buharının donmasıyla oluşan ince buz tabakası
+2|isim|çiy|Gece serinliğinde bitkilerin üzerinde biriken su damlacıkları
+2|isim|ufuk|Gökle yerin birleşir gibi göründüğü çizgi
+2|isim|gezegen|Bir yıldızın çevresinde dolanan, kendi ışığı olmayan gök cismi
+2|isim|deney|Bir varsayımı sınamak için yapılan bilimsel işlem
+2|isim|mucit|Daha önce olmayan bir aracı ilk kez yapan kişi
+2|isim|cerrah|Hastaları ameliyatla iyileştiren hekim
+2|isim|avukat|Mahkemede başkalarının hakkını savunan meslek insanı
+2|isim|noter|Belgeleri resmi olarak onaylayan görevli
+2|isim|muhtar|Köy ya da mahallenin seçimle gelen yöneticisi
+2|isim|ihracat|Bir ülkenin başka ülkelere mal satması
+2|isim|kefil|Borçlu ödemezse borcu üstlenmeyi kabul eden kişi
+2|isim|kira|Bir malın belirli süre kullanımı karşılığında ödenen para
+2|isim|sermaye|Bir iş kurmak için ortaya konan para ve mal
+2|isim|vergi|Kamu giderleri için devlete ödenen para
+2|isim|önsöz|Kitabın başında yazarın okura seslendiği bölüm
+2|isim|seyyah|Uzak yerleri gezip gördüklerini anlatan kişi
+2|isim|ganimet|Savaşta düşmandan ele geçirilen mal
+2|isim|kısmet|Kişinin payına düşen iyi ya da kötü şans
+2|isim|çeyiz|Evlenecek kişi için hazırlanan ev eşyası ve giysiler
+2|isim|düğme|Giysinin iki yakasını iliğe geçirerek birleştiren küçük parça
+2|sifat|kurnaz|İstediğini elde etmek için ince yollar bulan, kolay kandırılmayan
+2|sifat|gaddar|Acımasızca davranan
+2|sifat|mahcup|Yaptığından ötürü utanç duyan
+2|sifat|geveze|Gereksiz yere çok konuşan
+2|sifat|nankör|Kendisine yapılan iyiliğin değerini bilmeyen
+2|sifat|inatçı|Düşüncesinden kolay kolay vazgeçmeyen
+2|sifat|iyimser|Olayları hep olumlu yanından gören
+2|sifat|kötümser|Her şeyin sonunu kara gören
+2|sifat|göçebe|Yerleşik olmayan, mevsime göre yer değiştiren
+2|sifat|ıssız|İnsan bulunmayan, kimsesiz
+2|sifat|kurak|Yeterince yağmur almayan
+2|sifat|saydam|Arkasındaki nesnelerin açıkça görülmesini sağlayan
+2|sifat|narin|İnce yapılı, kolay incinebilir
+2|sifat|çevik|Hızlı ve kolay hareket eden
+2|sifat|titiz|Ayrıntıya ve temizliğe aşırı özen gösteren
+2|sifat|tutumlu|Parasını ve malını ölçülü harcayan
+2|sifat|savurgan|Parasını gereksiz yere harcayan
+2|sifat|uysal|Söz dinleyen, yumuşak başlı
+2|sifat|özgün|Benzeri olmayan, kopya edilmemiş
+2|sifat|buruk|Ağızda kekremsi bir tat bırakan; içten içe kırgın
+2|sifat|dargın|Birine gücenip onunla konuşmayan
+2|sifat|sığ|Dibi yüzeye yakın olan
+2|sifat|bereketli|Bol ürün ya da kazanç veren
+2|sifat|açgözlü|Elindekiyle yetinmeyip hep fazlasını isteyen
+2|fiil|susamak|Su içme gereksinimi duymak
+2|fiil|uğurlamak|Yola çıkan birini iyi dileklerle göndermek
+2|fiil|barışmak|Küslüğe son verip yeniden dost olmak
+2|fiil|vazgeçmek|Yapmayı düşündüğü bir işten dönmek
+2|fiil|özlemek|Uzaktaki birini ya da bir şeyi görme isteği duymak
+2|fiil|yaltaklanmak|Çıkar sağlamak için birine aşırı övgü ve ilgi göstermek
+2|fiil|harmanlamak|Farklı şeyleri uygun oranlarda karıştırmak
+2|fiil|imrenmek|Başkasındaki güzel bir şeye sahip olmayı istemek
+2|fiil|fısıldamak|Yalnızca yakındakinin duyacağı alçak sesle konuşmak
+2|fiil|sendelemek|Dengesini yitirip düşecek gibi olmak
+2|fiil|oyalanmak|Gereksiz işlerle vakit geçirmek
+2|fiil|yadırgamak|Alışık olmadığı bir şeyi garip bulmak
+2|fiil|kavramak|Bir konuyu bütünüyle anlamak ya da elle sıkıca tutmak
+2|fiil|küsmek|Gücenip birine karşı ilgisini kesmek
+2|fiil|onarmak|Bozulmuş bir şeyi yeniden işler duruma getirmek
+2|fiil|budamak|Ağacın gereksiz dallarını kesmek
+2|fiil|demlemek|Çayı sıcak suda bekleterek rengini ve tadını vermesini sağlamak
+2|zarf|ansızın|Önceden sezilmeden, birdenbire
+2|zarf|usulca|Ses çıkarmadan, yavaş ve dikkatli biçimde
+2|zarf|nadiren|Çok seyrek olarak
+2|zarf|kasten|Bilerek ve isteyerek
+2|zarf|gitgide|Zaman geçtikçe artarak
+3|isim|izan|Anlama ve kavrama yeteneği, anlayış
+3|isim|feraset|Olayları çabuk ve doğru sezme yeteneği
+3|isim|basiret|Gerçeği görebilme, ileriyi sezebilme gücü
+3|isim|metanet|Acı ve güçlük karşısında dayanıklılık gösterme
+3|isim|tevazu|Kendini olduğundan büyük göstermeme, alçakgönüllülük
+3|isim|feragat|Kendi hakkından ya da isteğinden kendi arzusuyla vazgeçme
+3|isim|hicap|Utanma, sıkılma duygusu
+3|isim|gıpta|Kıskanmadan, birinin yerinde olmayı isteme
+3|isim|haset|Başkasının iyiliğini çekememe
+3|isim|itidal|Aşırıya kaçmama, ölçülü davranma
+3|isim|nüktedan|İnce ve düşündürücü şakalar yapan kişi
+3|isim|muamma|Anlaşılması ve çözülmesi güç şey
+3|isim|safsata|Doğru gibi görünen ama temelsiz söz
+3|isim|teselli|Üzüntülü birini avutma
+3|isim|tereddüt|Karar verememe, duraksama
+3|isim|tenakuz|Sözlerin ya da düşüncelerin birbirini tutmaması
+3|isim|mukabele|Yapılan bir davranışa karşılık verme
+3|isim|istişare|Bir konuda başkalarının görüşünü alma, danışma
+3|isim|istikrar|Durumun değişmeden, dengeli biçimde sürmesi
+3|isim|istismar|Birinin iyi niyetini çıkarı için kötüye kullanma
+3|isim|ihtilaf|Taraflar arasındaki görüş ayrılığı
+3|isim|iltimas|Birine hak etmediği halde kayırarak öncelik tanıma
+3|isim|liyakat|Bir işi hak edecek bilgi ve yeterliğe sahip olma
+3|isim|vefa|Dostluğu ve iyiliği unutmayıp bağlı kalma
+3|isim|sadakat|İçten ve sağlam bağlılık
+3|isim|inziva|İnsanlardan uzaklaşıp tek başına yaşama
+3|isim|meziyet|Bir kişiyi başkalarından üstün kılan nitelik
+3|isim|maharet|Bir işi ustalıkla yapabilme becerisi
+3|isim|deha|İnsan zekasının ulaşabildiği en yüksek yaratıcı güç
+3|isim|kehanet|Gelecekte olacakları önceden bildirme iddiası
+3|isim|tezat|İki şeyin birbirine tamamen karşıt olması
+3|isim|mizah|Olayların gülünç ve düşündürücü yanını ortaya koyma sanatı
+3|isim|hiciv|Kişi ya da toplumu iğneleyici dille yeren yazı
+3|isim|mersiye|Ölen birinin ardından duyulan acıyı anlatan şiir
+3|isim|kaside|Çoğunlukla birini övmek için yazılan divan şiiri türü
+3|isim|minyatür|Eski el yazmalarını süsleyen, perspektifsiz küçük renkli resim
+3|isim|tezhip|El yazması kitapları altın yaldız ve boyayla süsleme sanatı
+3|isim|ebru|Yoğunlaştırılmış su üzerinde boyayla desen yapıp kağıda geçirme sanatı
+3|isim|hattat|Güzel yazı yazmayı sanat edinmiş kişi
+3|isim|telkari|İnce gümüş ya da altın telleri işleyerek yapılan süsleme işi
+3|isim|kündekari|Küçük ahşap parçaları çivi ve tutkal kullanmadan geçirerek yapılan süsleme
+3|isim|bedesten|Değerli malların satıldığı üstü kapalı eski çarşı
+3|isim|kervansaray|Eskiden yolcuların ve hayvanlarının konakladığı büyük han
+3|isim|şadırvan|Cami avlusunda abdest almak için yapılan çok musluklu çeşme
+3|isim|cumba|Eski evlerde üst katın sokağa doğru taşan kapalı çıkıntısı
+3|isim|höyük|Eski yerleşimlerin üst üste yıkılmasıyla oluşmuş yapay tepe
+3|isim|obruk|Toprağın çökmesiyle oluşan derin, kuyu benzeri çukur
+3|isim|delta|Irmağın denize döküldüğü yerde alüvyonla oluşan üçgen ova
+3|isim|erozyon|Toprağın su ve rüzgarla aşınıp taşınması
+3|isim|heyelan|Yamaçtaki toprağın kütle halinde aşağı kayması
+3|isim|bozkır|Kurakçıl otlarla kaplı, ağaçsız geniş düzlük
+3|isim|poyraz|Kuzeydoğudan esen soğuk rüzgar
+3|isim|lodos|Güneybatıdan esen, çoğunlukla ılık ve sert rüzgar
+3|isim|meltem|Yazın kara ile deniz arasında düzenli esen hafif rüzgar
+3|isim|yakamoz|Geceleyin denizde küçük canlıların saçtığı parıltı
+3|isim|ayaz|Durgun ve bulutsuz havada bastıran kuru soğuk
+3|isim|fecir|Güneş doğmadan önce ufkun aydınlanması
+3|isim|gurbet|Doğup büyüdüğü yerden uzakta olunan yer
+3|isim|künye|Bir kişinin ya da yayının kimlik bilgilerini veren yazı
+3|isim|mühür|Üzerinde ad ya da işaret bulunan, belgeye basılan damga
+3|isim|ferman|Padişahın yazılı buyruğu
+3|isim|ulak|Eskiden haber ve mektup taşıyan görevli
+3|isim|vakanüvis|Osmanlıda devletin olaylarını kaydeden resmi tarihçi
+3|isim|müneccim|Yıldızlara bakarak gelecekten haber verdiği söylenen kişi
+3|isim|sahaf|Eski ve değerli kitaplar alıp satan kişi
+3|isim|kuyumcu|Altın ve gümüşten takı yapan ya da satan kişi
+3|isim|semaver|Suyu içindeki ateşle kaynatan, musluklu çay kabı
+3|isim|hipotez|Doğruluğu deneyle sınanmak üzere öne sürülen açıklama
+3|isim|paradoks|Kendi içinde çelişki barındıran sonuç ya da ifade
+3|isim|metafor|Bir şeyi benzediği başka bir şeyin adıyla anlatma
+3|isim|empati|Kendini başkasının yerine koyarak duygusunu anlama
+3|isim|ütopya|Gerçekte var olmayan, tasarlanmış kusursuz toplum düzeni
+3|isim|nostalji|Geçmişte kalan günlere duyulan özlem
+3|isim|panorama|Yüksekçe bir yerden görülen geniş manzara
+3|isim|refleks|Uyarana karşı istem dışı ve anlık vücut tepkisi
+3|isim|simetri|İki yarının birbirine tıpatıp eş düzende olması
+3|sifat|müşfik|Şefkatle davranan, sevgiyle koruyan
+3|sifat|münzevi|Topluluktan uzak durup yalnız yaşayan
+3|sifat|mütevazı|Gösterişten uzak, alçakgönüllü
+3|sifat|naçiz|Değersiz, önemsiz (kendinden söz ederken)
+3|sifat|muğlak|Anlamı açık olmayan, kapalı
+3|sifat|girift|İç içe geçmiş, çözülmesi zor
+3|sifat|çetrefil|Karışık ve anlaşılması güç
+3|sifat|nahoş|Hoşa gitmeyen, tatsız
+3|sifat|kadim|Başlangıcı çok eskilere uzanan
+3|sifat|ebedi|Sonu olmayan, sonsuza dek süren
+3|sifat|fani|Gelip geçici, ölümlü
+3|sifat|yekpare|Tek parçadan oluşan, bütün
+3|sifat|müstakil|Başkasına bağlı olmayan, ayrı
+3|sifat|muteber|Saygı gören, güvenilir
+3|sifat|mağrur|Kendini beğenmiş, gururlu
+3|sifat|bedbaht|Mutsuz, talihsiz
+3|sifat|bitap|Gücü tamamen tükenmiş
+3|sifat|efkarlı|Tasalı, içi sıkıntılı
+3|sifat|hoyrat|Kaba ve kırıcı davranan
+3|sifat|pervasız|Hiçbir şeyden çekinmeyen
+3|sifat|müsrif|Malını ve parasını boşa harcayan
+3|sifat|tekdüze|Hep aynı biçimde süren, değişiklik göstermeyen
+3|sifat|yavan|Tadı tuzu olmayan, lezzetsiz
+1|sifat|ıslak|Üzerinde ya da içinde su bulunan
+3|fiil|irdelemek|Bir konuyu her yönüyle ayrıntılı incelemek
+3|fiil|yeltenmek|Yapamayacağı bir işe girişmeye kalkışmak
+3|fiil|hayıflanmak|Kaçırdığı bir şeye üzülüp yakınmak
+3|fiil|kanıksamak|Çok tekrarlanan bir şeye alışıp etkilenmez olmak
+3|fiil|yerinmek|Bir duruma üzülmek, pişmanlık duymak
+3|fiil|sakınmak|Zarar gelebilecek bir şeyden uzak durmak
+3|fiil|savsaklamak|Yapması gereken işi önemsemeyip sürekli ertelemek
+3|fiil|tasarlamak|Bir işi zihninde biçimlendirip planlamak
+3|fiil|yozlaşmak|Özündeki iyi nitelikleri zamanla yitirmek
+3|fiil|perçinlemek|Bir bağı ya da düşünceyi daha sağlam duruma getirmek
+3|fiil|öykünmek|Birini örnek alıp ona benzemeye çalışmak
+3|fiil|sezinlemek|Belli belirsiz fark etmek
+3|zarf|alelacele|Çok ivedi ve özensiz biçimde
+3|zarf|bilhassa|Her şeyden önce, özellikle
+3|zarf|mütemadiyen|Aralık vermeden, durmaksızın
+3|zarf|beyhude|Hiçbir sonuç vermeyecek biçimde, boşuna

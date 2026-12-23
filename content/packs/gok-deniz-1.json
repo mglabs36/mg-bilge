@@ -1,0 +1,339 @@
+{
+ "schema": 1,
+ "id": "gok-deniz",
+ "version": 1,
+ "title": "Gök ve Deniz",
+ "words": [
+  {
+   "category": "fiil",
+   "level": 3,
+   "words": "demirlemek"
+  },
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "bulut dalga dolunay roket tekne teleskop"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "astronot dümen galaksi gelgit girdap gökdelen hilal iskele kaptan mercan meteor okyanus yelken yörünge"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "ekinoks kerteriz kutup orsa pruva pupa zodyak çapa"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "engin"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "bulut",
+   "category": "isim",
+   "level": 1,
+   "text": "Havadaki su damlacıklarının gökte oluşturduğu küme"
+  },
+  {
+   "word": "dalga",
+   "category": "isim",
+   "level": 1,
+   "text": "Rüzgarla su yüzeyinde oluşan kabarıp alçalma"
+  },
+  {
+   "word": "roket",
+   "category": "isim",
+   "level": 1,
+   "text": "Uzaya araç göndermek için kullanılan, geriye gaz püskürterek yükselen taşıt"
+  },
+  {
+   "word": "teleskop",
+   "category": "isim",
+   "level": 1,
+   "text": "Uzaktaki gök cisimlerini büyüterek gösteren gözlem aracı"
+  },
+  {
+   "word": "tekne",
+   "category": "isim",
+   "level": 1,
+   "text": "Suda yol almaya yarayan küçük deniz taşıtı"
+  },
+  {
+   "word": "dolunay",
+   "category": "isim",
+   "level": 1,
+   "text": "Ayın tam daire biçiminde parladığı evre"
+  },
+  {
+   "word": "hilal",
+   "category": "isim",
+   "level": 2,
+   "text": "Ayın ince yay biçiminde göründüğü evre"
+  },
+  {
+   "word": "gelgit",
+   "category": "isim",
+   "level": 2,
+   "text": "Ay ve Güneş çekimiyle denizin düzenli alçalıp yükselmesi"
+  },
+  {
+   "word": "yörünge",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir gök cisminin başka bir cismin çevresinde izlediği yol"
+  },
+  {
+   "word": "galaksi",
+   "category": "isim",
+   "level": 2,
+   "text": "Milyarlarca yıldızdan oluşan dev gök topluluğu"
+  },
+  {
+   "word": "astronot",
+   "category": "isim",
+   "level": 2,
+   "text": "Uzay aracıyla görev yapan kişi"
+  },
+  {
+   "word": "kaptan",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir gemiyi yöneten en yetkili kişi"
+  },
+  {
+   "word": "dümen",
+   "category": "isim",
+   "level": 2,
+   "text": "Teknenin yönünü değiştirmeye yarayan düzenek"
+  },
+  {
+   "word": "yelken",
+   "category": "isim",
+   "level": 2,
+   "text": "Rüzgar gücüyle tekneyi yürüten geniş bez"
+  },
+  {
+   "word": "iskele",
+   "category": "isim",
+   "level": 2,
+   "text": "Teknelerin yanaştığı, denize uzanan yapı"
+  },
+  {
+   "word": "mercan",
+   "category": "isim",
+   "level": 2,
+   "text": "Sıcak denizlerde resif oluşturan kalkerli canlı"
+  },
+  {
+   "word": "girdap",
+   "category": "isim",
+   "level": 2,
+   "text": "Suyun hızla dönerek dibe doğru çekildiği yer"
+  },
+  {
+   "word": "okyanus",
+   "category": "isim",
+   "level": 2,
+   "text": "Kıtaları birbirinden ayıran uçsuz bucaksız su kütlesi"
+  },
+  {
+   "word": "gökdelen",
+   "category": "isim",
+   "level": 2,
+   "text": "Çok katlı, çok yüksek yapı"
+  },
+  {
+   "word": "meteor",
+   "category": "isim",
+   "level": 2,
+   "text": "Atmosfere girince yanarak iz bırakan gök taşı"
+  },
+  {
+   "word": "zodyak",
+   "category": "isim",
+   "level": 3,
+   "text": "Güneşin yıl boyunca önünden geçer göründüğü takımyıldız kuşağı"
+  },
+  {
+   "word": "ekinoks",
+   "category": "isim",
+   "level": 3,
+   "text": "Gece ile gündüz süresinin eşitlendiği gün"
+  },
+  {
+   "word": "pruva",
+   "category": "isim",
+   "level": 3,
+   "text": "Geminin ön ucu"
+  },
+  {
+   "word": "pupa",
+   "category": "isim",
+   "level": 3,
+   "text": "Geminin arka ucu ya da arkadan esen rüzgar"
+  },
+  {
+   "word": "kerteriz",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir noktanın yönünü pusulayla belirleme işi"
+  },
+  {
+   "word": "çapa",
+   "category": "isim",
+   "level": 3,
+   "text": "Tekneyi olduğu yerde tutmak için suya atılan ağır demir"
+  },
+  {
+   "word": "orsa",
+   "category": "isim",
+   "level": 3,
+   "text": "Yelkenliyi rüzgarın geldiği yöne yaklaştırma"
+  },
+  {
+   "word": "kutup",
+   "category": "isim",
+   "level": 3,
+   "text": "Yer ekseninin yeryüzünü kestiği iki uçtan her biri"
+  },
+  {
+   "word": "engin",
+   "category": "sifat",
+   "level": 3,
+   "text": "Ucu bucağı görünmeyecek kadar geniş"
+  },
+  {
+   "word": "demirlemek",
+   "category": "fiil",
+   "level": 3,
+   "text": "Tekneyi suya ağırlık atarak durdurmak"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "yıldızı parlamak",
+   "level": 1,
+   "meaning": "Kısa sürede ün ve başarı kazanmak"
+  },
+  {
+   "phrase": "gökten zembille inmek",
+   "level": 1,
+   "meaning": "Kendini ayrıcalıklı ve üstün saymak"
+  },
+  {
+   "phrase": "yıldızları barışmak",
+   "level": 2,
+   "meaning": "İki kişi birbiriyle iyi anlaşmaya başlamak"
+  },
+  {
+   "phrase": "deniz kenarında kuyu kazmak",
+   "level": 2,
+   "meaning": "Kolay yolu varken aynı şey için gereksiz emek harcamak"
+  },
+  {
+   "phrase": "başı göğe ermek",
+   "level": 2,
+   "meaning": "Beklediği bir şeye kavuşup çok sevinmek"
+  },
+  {
+   "phrase": "aklı bir karış havada olmak",
+   "level": 2,
+   "meaning": "Dalgın olmak, dikkatini toplayamamak"
+  },
+  {
+   "phrase": "bulutların üstünde yüzmek",
+   "level": 2,
+   "meaning": "Mutluluktan kendinden geçmiş olmak"
+  },
+  {
+   "phrase": "rüzgar ekip fırtına biçmek",
+   "level": 3,
+   "meaning": "Yaptığı kötülüğün çok daha ağır karşılığını görmek"
+  },
+  {
+   "phrase": "denizde kum onda para",
+   "level": 3,
+   "meaning": "Çok zengin kişiler için söylenir"
+  },
+  {
+   "phrase": "deveye hendek atlatmak",
+   "level": 3,
+   "meaning": "Çok zor bir işi birine güçlükle yaptırmak"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "gökyüzü",
+   "b": "sema"
+  },
+  {
+   "a": "fırtına",
+   "b": "bora"
+  },
+  {
+   "a": "dolunay",
+   "b": "bedir"
+  },
+  {
+   "a": "rüzgar",
+   "b": "yel"
+  },
+  {
+   "a": "galaksi",
+   "b": "gök ada"
+  },
+  {
+   "a": "gemici",
+   "b": "denizci"
+  },
+  {
+   "a": "yağmur",
+   "b": "rahmet"
+  },
+  {
+   "a": "ışık",
+   "b": "ziya"
+  },
+  {
+   "a": "yer yuvarlağı",
+   "b": "dünya"
+  },
+  {
+   "a": "güneş tutulması",
+   "b": "küsuf"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "doğmak",
+   "b": "batmak"
+  },
+  {
+   "a": "yükselmek",
+   "b": "alçalmak"
+  },
+  {
+   "a": "aydınlık",
+   "b": "karanlık"
+  },
+  {
+   "a": "iç",
+   "b": "dış"
+  },
+  {
+   "a": "yakınlaşmak",
+   "b": "uzaklaşmak"
+  },
+  {
+   "a": "dalgalı",
+   "b": "durgun"
+  },
+  {
+   "a": "açılmak",
+   "b": "kapanmak"
+  }
+ ]
+}
