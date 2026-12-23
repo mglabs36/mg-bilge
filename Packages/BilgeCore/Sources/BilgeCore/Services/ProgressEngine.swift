@@ -10,6 +10,8 @@ public struct RewardSummary: Equatable, Sendable {
     public var newAchievements: [String] = []
     public var isBestScore = false
     public var leveledUp: Bool { levelAfter > levelBefore }
+
+    public init(levelBefore: Int = 1) { self.levelBefore = levelBefore }
 }
 
 /// İlerleme kuralları. Saf işlevlerden oluşur: durum alır, yeni durum verir; dosya ya da saat bilmez.

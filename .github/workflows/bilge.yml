@@ -44,6 +44,12 @@ jobs:
                       name = re.sub(r"_\d+_[0-9A-F-]{36}", "", a["suggestedHumanReadableName"])
                       os.rename(f"{d}/{a['exportedFileName']}", f"{d}/{name}")
           PY
+          for f in build/ekran/*.png; do sips -s format jpeg -s formatOptions 70 -Z 1100 "$f" --out "${f%.png}.jpg" > /dev/null && rm "$f"; done || true
+          rm -f build/ekran/manifest.json
+          # Görüntüler tek işlemelik "ekran" dalında da durur (telefondan bakabilmek için).
+          cd build/ekran && git init -q -b ekran && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "Ekran görüntüleri"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ekran
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
