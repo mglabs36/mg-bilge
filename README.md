@@ -15,7 +15,7 @@ Türkçe kelime oyunu. iPhone ve iPad, iOS 16 ve üstü. Swift, SwiftUI, MVVM. R
 |---|---|
 | Harf Çemberi | Harfleri birleştirip bütün kelimeleri bul. Bölümler sınırsızdır ve giderek zorlaşır. |
 | Gizli Kelime | Beş harfli kelimeyi altı denemede çöz. Her gün yeni kelime, ayrıca alıştırma. |
-| Bilgi Turu | Tanım, deyim, eş ve zıt anlam soruları. Üç zorluk. |
+| Bilgi Turu | Tanım, deyim, eş ve zıt anlam soruları. Üç zorluk; karışık ya da tek konu. |
 | Kelime Zinciri | Bilge ile sırayla, son harften yeni kelime türet. |
 | Eşleştirme | Eş ya da zıt anlamlıları buluştur. |
 
@@ -51,6 +51,8 @@ Arayüz testleri her ekranın görüntüsünü alır; son görüntüler `ekran` 
 ## Kurulum
 
 iPhone'da Safari ile https://mglabs36.github.io/mg-bilge/ adresini aç ve **Yükle**'ye bas.
+
+Yeni sürüm çıkınca oyun kendisi haber verir ve içinden güncellenir. Sürüm notları `YENILIKLER.txt` dosyasındadır.
 
 ## Kelime paketi yayınlama
 

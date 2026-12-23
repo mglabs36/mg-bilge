@@ -1,0 +1,189 @@
+{
+ "schema": 1,
+ "id": "meslekler",
+ "version": 2,
+ "title": "Meslekler",
+ "symbol": "briefcase.fill",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "berber fırıncı hemşire itfaiyeci pilot çiftçi"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "bekçi gazeteci marangoz muhasebeci tercüman tesisatçı veteriner"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "aktar değirmenci hallaç kalaycı nalbant semerci"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "itfaiyeci",
+   "category": "isim",
+   "level": 1,
+   "text": "Yangınları söndüren görevli"
+  },
+  {
+   "word": "fırıncı",
+   "category": "isim",
+   "level": 1,
+   "text": "Ekmek pişirip satan kişi"
+  },
+  {
+   "word": "berber",
+   "category": "isim",
+   "level": 1,
+   "text": "Saç ve sakal kesen kişi"
+  },
+  {
+   "word": "çiftçi",
+   "category": "isim",
+   "level": 1,
+   "text": "Toprağı işleyip ürün yetiştiren kişi"
+  },
+  {
+   "word": "hemşire",
+   "category": "isim",
+   "level": 1,
+   "text": "Hekime yardım eden, hastalara bakan sağlık çalışanı"
+  },
+  {
+   "word": "pilot",
+   "category": "isim",
+   "level": 1,
+   "text": "Uçağı kullanan kişi"
+  },
+  {
+   "word": "marangoz",
+   "category": "isim",
+   "level": 2,
+   "text": "Ağaçtan eşya yapan usta"
+  },
+  {
+   "word": "tesisatçı",
+   "category": "isim",
+   "level": 2,
+   "text": "Su ve ısıtma borularını döşeyen usta"
+  },
+  {
+   "word": "veteriner",
+   "category": "isim",
+   "level": 2,
+   "text": "Hayvanları iyileştiren hekim"
+  },
+  {
+   "word": "tercüman",
+   "category": "isim",
+   "level": 2,
+   "text": "Konuşmayı bir dilden ötekine aktaran kişi"
+  },
+  {
+   "word": "muhasebeci",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir iş yerinin gelir ve gider kayıtlarını tutan kişi"
+  },
+  {
+   "word": "kaptan köşkü",
+   "category": "isim",
+   "level": 2,
+   "text": "Geminin yönetildiği yüksek bölüm"
+  },
+  {
+   "word": "gazeteci",
+   "category": "isim",
+   "level": 2,
+   "text": "Haber toplayıp yazan meslek insanı"
+  },
+  {
+   "word": "kütüphaneci",
+   "category": "isim",
+   "level": 2,
+   "text": "Kitapları düzenleyip okura sunan görevli"
+  },
+  {
+   "word": "bekçi",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir yeri özellikle geceleri koruyan görevli"
+  },
+  {
+   "word": "nalbant",
+   "category": "isim",
+   "level": 3,
+   "text": "Atların ayağına nal çakan usta"
+  },
+  {
+   "word": "kalaycı",
+   "category": "isim",
+   "level": 3,
+   "text": "Bakır kapları kalayla parlatan usta"
+  },
+  {
+   "word": "semerci",
+   "category": "isim",
+   "level": 3,
+   "text": "Yük hayvanlarına semer yapan usta"
+  },
+  {
+   "word": "hallaç",
+   "category": "isim",
+   "level": 3,
+   "text": "Yün ve pamuğu yayla kabartan kişi"
+  },
+  {
+   "word": "değirmenci",
+   "category": "isim",
+   "level": 3,
+   "text": "Tahılı öğütüp un yapan kişi"
+  },
+  {
+   "word": "aktar",
+   "category": "isim",
+   "level": 3,
+   "text": "Baharat, bitki ve ev ilacı satan esnaf"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "ustasından öğrenmek",
+   "level": 1,
+   "meaning": "Bir işi en iyi bilenden bellemek"
+  },
+  {
+   "phrase": "altın bilezik",
+   "level": 2,
+   "meaning": "Kişiye her zaman para kazandıracak meslek"
+  },
+  {
+   "phrase": "ne iş olsa yapmak",
+   "level": 3,
+   "meaning": "Belirli bir uzmanlığı olmadan her işe girmek"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "işçi",
+   "b": "emekçi"
+  },
+  {
+   "a": "çevirmen",
+   "b": "mütercim"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "usta",
+   "b": "acemi"
+  },
+  {
+   "a": "işveren",
+   "b": "işçi"
+  }
+ ]
+}

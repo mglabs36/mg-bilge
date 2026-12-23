@@ -28,7 +28,7 @@ public struct Achievement: Identifiable, Sendable {
         .init(id: "seri-7", title: "Bir Hafta", detail: "7 gün üst üste oyna", symbol: "flame", target: 7, reward: 50) { $0.bestStreak },
         .init(id: "seri-30", title: "Bir Ay", detail: "30 gün üst üste oyna", symbol: "calendar", target: 30, reward: 200) { $0.bestStreak },
         .init(id: "gorev-30", title: "Görevine Sadık", detail: "30 günlük görev tamamla", symbol: "checklist", target: 30, reward: 60) { $0.stats.questsCompleted },
-        .init(id: "her-mod", title: "Meraklı Baykuş", detail: "Beş modun hepsini oyna", symbol: "square.grid.2x2", target: GameMode.allCases.count, reward: 30) { p in
+        .init(id: "her-mod", title: "Meraklı Zihin", detail: "Beş modun hepsini oyna", symbol: "square.grid.2x2", target: GameMode.allCases.count, reward: 30) { p in
             GameMode.allCases.filter { p.stats.rounds(of: $0) > 0 }.count
         }
     ]

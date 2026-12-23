@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "id": "organ-deyimleri",
+ "version": 2,
+ "title": "Baştan Ayağa Deyimler",
+ "symbol": "figure.stand",
+ "words": [],
+ "meanings": [],
+ "idioms": [
+  {
+   "phrase": "göz açıp kapayıncaya kadar",
+   "level": 1,
+   "meaning": "Çok kısa bir sürede"
+  },
+  {
+   "phrase": "elinden geleni yapmak",
+   "level": 1,
+   "meaning": "Bütün gücüyle çalışmak"
+  },
+  {
+   "phrase": "dili tutulmak",
+   "level": 1,
+   "meaning": "Şaşkınlık ya da korkudan konuşamamak"
+  },
+  {
+   "phrase": "kulakları çınlamak",
+   "level": 1,
+   "meaning": "Yokluğunda kendisinden söz edilmek"
+  },
+  {
+   "phrase": "ayakta uyumak",
+   "level": 1,
+   "meaning": "Çok dalgın ya da çok uykulu olmak"
+  },
+  {
+   "phrase": "yüz vermek",
+   "level": 1,
+   "meaning": "Birine gereğinden çok hoşgörü göstermek"
+  },
+  {
+   "phrase": "el sürmemek",
+   "level": 1,
+   "meaning": "Bir işe ya da şeye hiç dokunmamak"
+  },
+  {
+   "phrase": "gözleri dolmak",
+   "level": 1,
+   "meaning": "Ağlayacak gibi olmak"
+  },
+  {
+   "phrase": "parmağında oynatmak",
+   "level": 2,
+   "meaning": "Birini istediği gibi yönetmek"
+  },
+  {
+   "phrase": "dirsek çürütmek",
+   "level": 2,
+   "meaning": "Uzun yıllar okuyup çalışmak"
+  },
+  {
+   "phrase": "diş bilemek",
+   "level": 2,
+   "meaning": "Öç almak için fırsat kollamak"
+  },
+  {
+   "phrase": "ağız aramak",
+   "level": 2,
+   "meaning": "Birinden ustalıkla bilgi almaya çalışmak"
+  },
+  {
+   "phrase": "burun kıvırmak",
+   "level": 2,
+   "meaning": "Beğenmeyip küçümsemek"
+  },
+  {
+   "phrase": "omuz silkmek",
+   "level": 2,
+   "meaning": "Umursamadığını belli etmek"
+  },
+  {
+   "phrase": "göz yummak",
+   "level": 2,
+   "meaning": "Kusuru görmezden gelmek"
+  },
+  {
+   "phrase": "kulak asmamak",
+   "level": 2,
+   "meaning": "Söylenene önem vermemek"
+  },
+  {
+   "phrase": "ele avuca sığmamak",
+   "level": 2,
+   "meaning": "Çok yaramaz ve hareketli olmak"
+  },
+  {
+   "phrase": "dilden dile dolaşmak",
+   "level": 2,
+   "meaning": "Herkesçe konuşulur olmak"
+  },
+  {
+   "phrase": "saçını süpürge etmek",
+   "level": 2,
+   "meaning": "Biri için büyük özveriyle çalışmak"
+  },
+  {
+   "phrase": "sırt çevirmek",
+   "level": 2,
+   "meaning": "Birine olan ilgisini kesip yardım etmemek"
+  },
+  {
+   "phrase": "yüz bulmak",
+   "level": 2,
+   "meaning": "İlgi görünce şımarmak"
+  },
+  {
+   "phrase": "baş göz etmek",
+   "level": 3,
+   "meaning": "Birini evlendirmek"
+  },
+  {
+   "phrase": "diken üstünde oturmak",
+   "level": 3,
+   "meaning": "Bulunduğu yerde çok tedirgin olmak"
+  },
+  {
+   "phrase": "dişini tırnağına takmak",
+   "level": 3,
+   "meaning": "Bütün gücünü zorlayarak çalışmak"
+  },
+  {
+   "phrase": "tırnağı bile olamamak",
+   "level": 3,
+   "meaning": "Değerce birinden çok aşağıda kalmak"
+  },
+  {
+   "phrase": "göğüs germek",
+   "level": 3,
+   "meaning": "Zorluklara yılmadan karşı koymak"
+  },
+  {
+   "phrase": "kanı kaynamak",
+   "level": 3,
+   "meaning": "Birine çabucak sevgi duymak ya da çok hareketli olmak"
+  },
+  {
+   "phrase": "bıyık altından gülmek",
+   "level": 3,
+   "meaning": "Belli etmeden, alayla gülümsemek"
+  },
+  {
+   "phrase": "boyun eğmek",
+   "level": 3,
+   "meaning": "İstemeden birinin isteğine uymak"
+  },
+  {
+   "phrase": "ciğeri beş para etmez",
+   "level": 3,
+   "meaning": "Hiç değeri olmayan, aşağılık"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": []
+}

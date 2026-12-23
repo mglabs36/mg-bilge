@@ -27,7 +27,7 @@ struct ResultView: View {
         ScrollView {
             VStack(spacing: 18) {
                 VStack(spacing: 2) {
-                    OwlView(mood: reward.won ? .happy : .sad, size: 170).padding(.top, 34)
+                    MagicBookView(mood: reward.won ? .happy : .sad, size: 170).padding(.top, 34)
                     Text(headline).font(.system(size: 38, weight: .black, design: .rounded)).foregroundColor(.white)
                         .lineLimit(1).minimumScaleFactor(0.6)
                     if let note { Text(note).font(.karo(.title3)).foregroundColor(.white.opacity(0.92)).accessibilityIdentifier("cevap") }

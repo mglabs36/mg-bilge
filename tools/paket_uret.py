@@ -60,7 +60,7 @@ def parse(path):
                 groups["fiil" if re.search("m[ae]k$", word) else "isim", 2].add(word)
     words = [dict(category=c, level=l, words=" ".join(sorted(w))) for (c, l), w in sorted(groups.items())]
     count = len(meanings) + len(idioms) + len(synonyms) + len(antonyms)
-    body = dict(title=title, words=words, meanings=meanings, idioms=idioms, synonyms=synonyms, antonyms=antonyms)
+    body = dict(title=title, symbol=symbol, words=words, meanings=meanings, idioms=idioms, synonyms=synonyms, antonyms=antonyms)
     return title, symbol, summary, count, body
 
 
@@ -87,6 +87,11 @@ def main():
         entries.append(dict(id=path.stem, version=version, title=title, summary=summary, symbol=symbol, items=count, file=name,
                             bytes=len(data), sha256=hashlib.sha256(data).hexdigest(), minAppVersion="1.0.0"))
         total += count
+    # Bir önceki sürüm, listeyi önbellekten okuyan telefonlar için bir süre daha durur.
+    keep = {f"{e['id']}-{v}.json" for e in entries for v in (e["version"], e["version"] - 1)}
+    for f in (CONTENT / "packs").glob("*.json"):
+        if f.name not in keep:
+            f.unlink()
     manifest_path.write_text(json.dumps(dict(schema=1, packs=entries), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(entries)} paket, {total} içerik, {sum(e['bytes'] for e in entries) // 1024} KB")
 

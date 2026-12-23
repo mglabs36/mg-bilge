@@ -1,0 +1,163 @@
+{
+ "schema": 1,
+ "id": "atasozleri",
+ "version": 2,
+ "title": "Atasözleri",
+ "symbol": "quote.bubble.fill",
+ "words": [],
+ "meanings": [],
+ "idioms": [
+  {
+   "phrase": "damlaya damlaya göl olur",
+   "level": 1,
+   "meaning": "Küçük birikimler zamanla büyük değere dönüşür"
+  },
+  {
+   "phrase": "ağaç yaşken eğilir",
+   "level": 1,
+   "meaning": "İnsana alışkanlıklar en iyi küçük yaşta kazandırılır"
+  },
+  {
+   "phrase": "bir elin nesi var, iki elin sesi var",
+   "level": 1,
+   "meaning": "İnsanlar birlikte çalışınca daha büyük iş başarır"
+  },
+  {
+   "phrase": "sakla samanı, gelir zamanı",
+   "level": 1,
+   "meaning": "Bugün gereksiz görünen şey ileride işe yarayabilir"
+  },
+  {
+   "phrase": "gülme komşuna, gelir başına",
+   "level": 1,
+   "meaning": "Başkasının kötü durumuyla alay eden, aynı duruma düşebilir"
+  },
+  {
+   "phrase": "ak akçe kara gün içindir",
+   "level": 1,
+   "meaning": "Para sıkıntılı günlerde kullanılmak üzere biriktirilir"
+  },
+  {
+   "phrase": "işleyen demir ışıldar",
+   "level": 1,
+   "meaning": "Çalışan insan dinç kalır ve gelişir"
+  },
+  {
+   "phrase": "dost kara günde belli olur",
+   "level": 1,
+   "meaning": "Gerçek arkadaş sıkıntılı zamanda yanında olandır"
+  },
+  {
+   "phrase": "komşu komşunun külüne muhtaçtır",
+   "level": 1,
+   "meaning": "Yakın oturanlar en küçük şeyde bile birbirine gereksinim duyar"
+  },
+  {
+   "phrase": "ayağını sıcak tut, başını serin",
+   "level": 2,
+   "meaning": "Hem sağlığına dikkat et hem de olaylara telaşsız yaklaş"
+  },
+  {
+   "phrase": "acele işe şeytan karışır",
+   "level": 2,
+   "meaning": "Telaşla yapılan iş çoğunlukla kötü sonuçlanır"
+  },
+  {
+   "phrase": "aç ayı oynamaz",
+   "level": 2,
+   "meaning": "Karşılığı verilmeyen kişiden iş beklenemez"
+  },
+  {
+   "phrase": "dervişin fikri neyse zikri de odur",
+   "level": 2,
+   "meaning": "İnsan en çok aklını meşgul eden şeyden söz eder"
+  },
+  {
+   "phrase": "üzüm üzüme baka baka kararır",
+   "level": 2,
+   "meaning": "Birlikte olanlar zamanla birbirinin huyunu alır"
+  },
+  {
+   "phrase": "keskin sirke küpüne zarar",
+   "level": 2,
+   "meaning": "Öfkeli kişi en çok kendine kötülük eder"
+  },
+  {
+   "phrase": "mum dibine ışık vermez",
+   "level": 2,
+   "meaning": "Kişi yakınlarına, yabancılara olduğu kadar yararlı olamaz"
+  },
+  {
+   "phrase": "taşıma suyla değirmen dönmez",
+   "level": 2,
+   "meaning": "Sürekli dış destekle ayakta duran iş yürümez"
+  },
+  {
+   "phrase": "tatlı dil yılanı deliğinden çıkarır",
+   "level": 2,
+   "meaning": "Güzel ve yumuşak söz en zor kişiyi bile yola getirir"
+  },
+  {
+   "phrase": "körle yatan şaşı kalkar",
+   "level": 2,
+   "meaning": "Kötü huylularla arkadaşlık eden onlara benzer"
+  },
+  {
+   "phrase": "öfkeyle kalkan zararla oturur",
+   "level": 2,
+   "meaning": "Kızgınlıkla davranan sonunda kaybeder"
+  },
+  {
+   "phrase": "minareyi yaptırmayan yerden bitmiş sanır",
+   "level": 2,
+   "meaning": "Emek vermeyen, işin zorluğunu bilemez"
+  },
+  {
+   "phrase": "bakarsan bağ, bakmazsan dağ olur",
+   "level": 2,
+   "meaning": "Özen gösterilen şey gelişir, ilgisiz bırakılan bozulur"
+  },
+  {
+   "phrase": "it ürür, kervan yürür",
+   "level": 3,
+   "meaning": "Yersiz eleştiriler doğru yolda ilerleyeni durduramaz"
+  },
+  {
+   "phrase": "aba vakti yaba, yaba vakti aba",
+   "level": 3,
+   "meaning": "Gereksinimler mevsimi gelmeden, ucuzken karşılanmalıdır"
+  },
+  {
+   "phrase": "eğri otur, doğru konuş",
+   "level": 3,
+   "meaning": "Nasıl davranırsan davran, gerçeği söylemekten şaşma"
+  },
+  {
+   "phrase": "besle kargayı, oysun gözünü",
+   "level": 3,
+   "meaning": "İyilik edilen nankör kişi kötülükle karşılık verebilir"
+  },
+  {
+   "phrase": "bin bilsen de bir bilene danış",
+   "level": 3,
+   "meaning": "Ne kadar bilgili olursan ol, uzmanın görüşünü al"
+  },
+  {
+   "phrase": "tekkeyi bekleyen çorbayı içer",
+   "level": 3,
+   "meaning": "Sabırla bekleyen sonunda amacına ulaşır"
+  },
+  {
+   "phrase": "çivi çiviyi söker",
+   "level": 3,
+   "meaning": "Zor bir durumun üstesinden benzer güçte bir şeyle gelinir"
+  },
+  {
+   "phrase": "ateş düştüğü yeri yakar",
+   "level": 3,
+   "meaning": "Bir acıyı en derinden, başına gelen kişi duyar"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": []
+}

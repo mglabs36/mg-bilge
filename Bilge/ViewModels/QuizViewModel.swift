@@ -6,13 +6,20 @@ final class QuizViewModel: ObservableObject {
     static let secondsPerQuestion = 20.0
 
     @Published var level: Difficulty = .easy
+    /// Seçili konu paketi; nil ise karışık.
+    @Published var topicID: String?
     @Published private(set) var game: QuizGame?
     @Published private(set) var reward: RewardSummary?
     let timer = RoundTimer()
 
     private let app: AppModel
 
-    init(app: AppModel) { self.app = app }
+    init(app: AppModel, topicID: String? = nil) {
+        self.app = app
+        self.topicID = topicID
+    }
+
+    var topicTitle: String? { app.topic(topicID)?.title }
 
     var isTimed: Bool { app.settings.timed }
     var hasProgress: Bool { game != nil && reward == nil }
@@ -20,7 +27,7 @@ final class QuizViewModel: ObservableObject {
     func start() {
         guard let bank = app.bank else { return }
         var rng = SystemRandomNumberGenerator()
-        let questions = QuizGenerator(bank: bank).questions(level: level, using: &rng)
+        let questions = QuizGenerator(bank: bank).questions(level: level, topic: app.topic(topicID), using: &rng)
         guard !questions.isEmpty else { app.show("Soru hazırlanamadı. Kelime paketlerini güncellemeyi dene.", .error); return }
         reward = nil
         game = QuizGame(questions: questions)

@@ -4,7 +4,15 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var active: GameMode?
+    @State private var active: Launch?
+    @State private var shownRelease: AppRelease?
+
+    /// Açılacak oyun ve varsa konusu.
+    private struct Launch: Identifiable {
+        let mode: GameMode
+        var topicID: String?
+        var id: String { mode.rawValue + (topicID ?? "") }
+    }
 
     private var columns: [GridItem] {
         Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: typeSize.isAccessibilitySize ? 1 : 2)
@@ -14,6 +22,7 @@ struct HomeView: View {
         ScrollView {
             VStack(spacing: 16) {
                 hero
+                if let release = app.newRelease { releaseBanner(release).padding(.horizontal, 16) }
                 LazyVGrid(columns: columns, spacing: 14) {
                     card(.hidden, status: hiddenStatus, order: 1) { HiddenMotif(game: app.dailyHidden) }
                     card(.quiz, status: "Anlamı bul", order: 2) { QuizMotif() }
@@ -21,6 +30,7 @@ struct HomeView: View {
                     card(.match, status: "Eş ve zıt anlam", order: 4) { MatchMotif() }
                 }
                 .padding(.horizontal, 16)
+                if !app.installed.isEmpty { topics }
             }
             .padding(.bottom, 24)
             .readableWidth()
@@ -29,8 +39,9 @@ struct HomeView: View {
             // Yukarı çekince de sahnenin rengi sürsün.
             VStack(spacing: 0) { GameMode.wheel.palette.top.frame(height: 300); Color.zemin }.ignoresSafeArea()
         }
-        .fullScreenCover(item: $active) { mode in
-            GameHost(mode: mode, app: app).preferredColorScheme(app.settings.theme.colorScheme)
+        .sheet(item: $shownRelease) { AppUpdateSheet(release: $0) }
+        .fullScreenCover(item: $active) { launch in
+            GameHost(mode: launch.mode, topicID: launch.topicID, app: app).preferredColorScheme(app.settings.theme.colorScheme)
         }
     }
 
@@ -63,8 +74,8 @@ struct HomeView: View {
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
 
             TitleTiles().padding(.top, 16)
-            OwlView(size: 156).padding(.top, 8).padding(.bottom, -7).zIndex(1)
-            Button { active = .wheel } label: {
+            MagicBookView(size: 168).padding(.top, 2).padding(.bottom, -6).zIndex(1)
+            Button { active = Launch(mode: .wheel) } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 1) {
                         Text("Harf Çemberi").font(.karo(.title3))
@@ -90,11 +101,54 @@ struct HomeView: View {
         }
     }
 
+    private func releaseBanner(_ release: AppRelease) -> some View {
+        Button { shownRelease = release } label: {
+            HStack(spacing: 14) {
+                Image(systemName: "arrow.down.app.fill").font(.title.weight(.bold))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Yeni sürüm hazır").font(.karo(.headline))
+                    Text("\(release.version) sürümünde neler var, bak").font(.footnote.weight(.semibold)).opacity(0.85)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.headline.weight(.heavy))
+            }
+        }
+        .buttonStyle(DepthButtonStyle(corner: 20, minHeight: 60, alignment: .leading))
+        .accessibilityIdentifier("yeni-surum")
+    }
+
+    /// İndirilen paketler; dokununca Bilgi Turu o konuyla açılır.
+    private var topics: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Konular").font(.karo(.title3)).foregroundColor(.murekkep).padding(.horizontal, 20)
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack(spacing: 12) {
+                    ForEach(app.installed) { pack in
+                        Button { active = Launch(mode: .quiz, topicID: pack.id) } label: {
+                            VStack(spacing: 8) {
+                                Image(systemName: pack.symbol).font(.title2.weight(.heavy)).foregroundColor(.white)
+                                    .frame(width: 58, height: 58).background(Palette.forID(pack.id).gradient, in: Layout.shape(18))
+                                Text(pack.title).font(.caption.weight(.bold)).foregroundColor(.murekkep).multilineTextAlignment(.center).lineLimit(2, reservesSpace: true)
+                            }
+                            .frame(width: 92)
+                            .padding(.vertical, 12)
+                            .background(Color.yuzey, in: Layout.shape(22))
+                        }
+                        .buttonStyle(CardButtonStyle())
+                        .accessibilityLabel("\(pack.title), Bilgi Turu")
+                        .accessibilityIdentifier("ana-konu-\(pack.id)")
+                    }
+                }
+                .padding(.horizontal, 16)
+            }
+        }
+    }
+
     // MARK: Mod kartları
 
     private func card(_ mode: GameMode, status: String, order: Int, @ViewBuilder motif: () -> some View) -> some View {
         let shape = Layout.shape(26)
-        return Button { active = mode } label: {
+        return Button { active = Launch(mode: mode) } label: {
             VStack(alignment: .leading, spacing: 10) {
                 motif().frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60)
                 VStack(alignment: .leading, spacing: 2) {
@@ -204,13 +258,14 @@ private struct MatchMotif: View {
 /// Seçilen modu kendi ViewModel'iyle açar.
 struct GameHost: View {
     let mode: GameMode
+    let topicID: String?
     let app: AppModel
 
     var body: some View {
         switch mode {
         case .wheel: WheelView(app: app)
         case .hidden: HiddenView(app: app)
-        case .quiz: QuizView(app: app)
+        case .quiz: QuizView(app: app, topicID: topicID)
         case .chain: ChainView(app: app)
         case .match: MatchView(app: app)
         }

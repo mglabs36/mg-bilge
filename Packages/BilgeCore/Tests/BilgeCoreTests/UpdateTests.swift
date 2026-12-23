@@ -114,6 +114,19 @@ final class UpdateTests: XCTestCase {
         do { _ = try await service.availableUpdates(); XCTFail("Hata bekleniyordu") } catch { XCTAssertEqual(error as? UpdateError, .badManifest) }
     }
 
+    func testReleaseCheck() async throws {
+        let releases = ReleaseService(site: URL(string: "https://ornek.test/oyun")!, fetcher: fetcher)
+        fetcher.files["https://ornek.test/oyun/surum.json"] = Data(#"{"version":"1.0.10","notes":["Yeni"]}"#.utf8)
+        let release = try await releases.latest()
+        XCTAssertTrue(release.isNewer(than: "1.0.9"))
+        XCTAssertFalse(release.isNewer(than: "1.0.10"))
+        XCTAssertFalse(release.isNewer(than: "1.1"))
+        XCTAssertEqual(releases.installURL(for: release)?.absoluteString,
+                       "itms-services://?action=download-manifest&url=https%3A%2F%2Fornek.test%2Foyun%2Fmanifest.plist%3Fv%3D1.0.10")
+        fetcher.files["https://ornek.test/oyun/surum.json"] = Data(#"{"version":"1&url=x","notes":[]}"#.utf8)
+        do { _ = try await releases.latest(); XCTFail("Bozuk sürüm kabul edilmemeli") } catch { XCTAssertEqual(error as? UpdateError, .badManifest) }
+    }
+
     func testBrokenInstalledPackIsSkipped() throws {
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         try Data("{}".utf8).write(to: directory.appendingPathComponent("ek.json"))

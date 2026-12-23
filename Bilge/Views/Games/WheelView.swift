@@ -27,7 +27,8 @@ struct WheelView: View {
                 Text("\(game.bonusFound.count) bonus kelime").font(.footnote.weight(.bold)).foregroundColor(.kehribar)
             }
             wordRow
-            LetterWheel(model: model)
+            LetterWheel(letters: model.letters, order: model.order, selection: model.selection, extend: model.extend(to:), tap: model.tap(_:),
+                        clear: model.clear, submit: model.submit, shuffle: model.shuffle)
                 .frame(maxWidth: 340, maxHeight: 300)
                 .padding(.horizontal, 24)
                 .padding(.bottom, 12)
@@ -100,100 +101,5 @@ private struct TargetGrid: View {
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(isFound ? word : "\(word.count) harfli, bulunmadı")
-    }
-}
-
-/// Kaydırarak ya da dokunarak harf seçilen çember.
-private struct LetterWheel: View {
-    @ObservedObject var model: WheelViewModel
-    @State private var finger: CGPoint?
-    @State private var isDragging = false
-
-    private static let space = "cember"
-
-    var body: some View {
-        GeometryReader { geo in
-            let side = min(geo.size.width, geo.size.height)
-            let center = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2)
-            let tile = side * (model.letters.count > 6 ? 0.215 : 0.235)
-            let radius = side / 2 - tile / 2 - 8
-            ZStack {
-                Circle().fill(.white.opacity(0.14)).overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 2))
-                    .frame(width: side, height: side).position(center)
-                path(center: center, radius: radius)
-                    .stroke(Color.kehribar, style: StrokeStyle(lineWidth: 11, lineCap: .round, lineJoin: .round))
-                ForEach(Array(model.order.enumerated()), id: \.element) { slot, index in
-                    letter(index, size: tile).position(point(slot, center: center, radius: radius))
-                }
-                Button(action: model.shuffle) {
-                    Image(systemName: "shuffle").font(.title3.weight(.bold)).foregroundColor(.white).frame(width: 56, height: 56)
-                }
-                .position(center)
-                .accessibilityLabel("Harfleri karıştır")
-            }
-            .animation(.spring(response: 0.4, dampingFraction: 0.75), value: model.order)
-            .contentShape(Rectangle())
-            .coordinateSpace(name: Self.space)
-            .gesture(drag(center: center, radius: radius, tile: tile))
-        }
-    }
-
-    private func letter(_ index: Int, size: CGFloat) -> some View {
-        let isSelected = model.selection.contains(index)
-        return Text(Turkish.upper(model.letters[index]))
-            .font(.system(size: size * 0.54, weight: .black, design: .rounded))
-            .foregroundColor(isSelected ? .kehribarUstu : Color(hex: 0x0B3130))
-            .frame(width: size, height: size)
-            .background(isSelected ? Color.kehribar : Color(hex: 0xFFFBF0), in: Circle())
-            .background(Circle().fill(isSelected ? Color.kehribarAlt : Color(hex: 0xD9C7A0)).offset(y: 5))
-            .scaleEffect(isSelected ? 1.14 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.5), value: isSelected)
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel(Turkish.upper(model.letters[index]))
-            .accessibilityIdentifier("harf-\(index)")
-            .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
-            .accessibilityAction { model.tap(index) }
-    }
-
-    private func point(_ slot: Int, center: CGPoint, radius: CGFloat) -> CGPoint {
-        let offset = Layout.circleOffset(slot: slot, count: model.order.count, radius: radius)
-        return CGPoint(x: center.x + offset.width, y: center.y + offset.height)
-    }
-
-    private func path(center: CGPoint, radius: CGFloat) -> Path {
-        Path { path in
-            let points = model.selection.compactMap { index in model.order.firstIndex(of: index) }.map { point($0, center: center, radius: radius) }
-            guard let first = points.first else { return }
-            path.move(to: first)
-            points.dropFirst().forEach { path.addLine(to: $0) }
-            if isDragging, let finger { path.addLine(to: finger) }
-        }
-    }
-
-    private func drag(center: CGPoint, radius: CGFloat, tile: CGFloat) -> some Gesture {
-        func hit(_ p: CGPoint) -> Int? {
-            model.order.enumerated().first { slot, _ in
-                let c = point(slot, center: center, radius: radius)
-                return hypot(c.x - p.x, c.y - p.y) < tile * 0.55
-            }?.element
-        }
-        return DragGesture(minimumDistance: 0, coordinateSpace: .named(Self.space))
-            .onChanged { value in
-                let moved = hypot(value.translation.width, value.translation.height) > tile * 0.4
-                if moved, !isDragging, let start = hit(value.startLocation) {
-                    // Kaydırma başladı: dokunarak seçilenler bırakılır, yeni kelime başlar.
-                    model.clear()
-                    model.extend(to: start)
-                    isDragging = true
-                }
-                guard isDragging else { return }
-                finger = value.location
-                if let index = hit(value.location), model.selection.last != index { model.extend(to: index) }
-            }
-            .onEnded { value in
-                if isDragging { model.submit() } else if let index = hit(value.startLocation) { model.tap(index) }
-                isDragging = false
-                finger = nil
-            }
     }
 }

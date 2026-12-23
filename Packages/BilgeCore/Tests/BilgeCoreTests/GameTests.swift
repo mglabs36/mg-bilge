@@ -99,6 +99,22 @@ final class GameTests: XCTestCase {
         }
     }
 
+    func testEveryPublishedTopicFillsARoundFromItself() throws {
+        let manifest = try JSONDecoder().decode(ContentManifest.self, from: Data(contentsOf: Fixture.contentURL.appendingPathComponent("manifest.json")))
+        let packs = try manifest.packs.map { try ContentPack.decode(Data(contentsOf: Fixture.contentURL.appendingPathComponent($0.file))) }
+        let generator = QuizGenerator(bank: WordBank(packs: [Fixture.pack] + packs))
+        for (i, topic) in packs.enumerated() {
+            var rng = SeededGenerator(seed: UInt64(i))
+            let questions = generator.questions(level: .medium, topic: topic, using: &rng)
+            XCTAssertEqual(questions.count, QuizGenerator.questionCount, topic.id)
+            let own = Set(topic.meanings.map(\.word) + topic.idioms.map(\.meaning) + (topic.synonyms + topic.antonyms).map(\.b))
+            for q in questions {
+                XCTAssertTrue(own.contains(q.answer), "\(topic.id): \(q.prompt)")
+                XCTAssertEqual(Set(q.options).count, 4)
+            }
+        }
+    }
+
     func testQuizScoringStreakAndHint() {
         let q = QuizQuestion(kind: .meaning, prompt: "?", options: ["a", "b", "c", "d"], answer: "c", explanation: "")
         var game = QuizGame(questions: [q, q, q])

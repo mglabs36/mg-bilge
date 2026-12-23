@@ -13,8 +13,11 @@ struct InstalledPack: Equatable, Identifiable {
     let title: String
     let version: Int
     let items: Int
+    let symbol: String
 
     init(_ pack: ContentPack) {
+        // Bilinmeyen simge adı boş görünmesin.
+        symbol = pack.symbol.flatMap { UIImage(systemName: $0) == nil ? nil : $0 } ?? "book.fill"
         id = pack.id
         title = pack.title
         version = pack.version
@@ -32,20 +35,28 @@ final class AppModel: ObservableObject {
     @Published private(set) var toast: Toast?
     /// Sonradan indirilen paketler.
     @Published private(set) var installed: [InstalledPack] = []
+    /// Yüklü olandan yeni uygulama sürümü; yoksa nil.
+    @Published private(set) var newRelease: AppRelease?
 
     let settings: SettingsStore
     let feedback: FeedbackPlaying
     let updates: UpdateService
+    let releases: ReleaseService
 
     private let progressStore: ProgressPersisting
     private let contentStore: ContentStore
     private let now: () -> Date
+    private let checksReleases: Bool
+    private var topics: [String: ContentPack] = [:]
+    private var lastReleaseCheck: Date?
     private var toastTask: Task<Void, Never>?
 
     init(environment: AppEnvironment, now: @escaping () -> Date = Date.init) {
         progressStore = environment.progressStore
         contentStore = environment.contentStore
         updates = environment.updates
+        releases = environment.releases
+        checksReleases = environment.checksReleases
         feedback = environment.feedback
         settings = SettingsStore(defaults: environment.defaults, feedback: environment.feedback)
         self.now = now
@@ -63,17 +74,37 @@ final class AppModel: ObservableObject {
     func loadContent() async {
         let store = contentStore
         let result = await Task.detached(priority: .userInitiated) { 
-            Result { () -> (WordBank, [InstalledPack]) in
+            Result { () -> (WordBank, [ContentPack]) in
                 let packs = try store.loadPacks()
-                return (WordBank(packs: packs), packs.dropFirst().map(InstalledPack.init))
+                return (WordBank(packs: packs), Array(packs.dropFirst()))
             }
         }.value
         switch result {
         case .success(let (bank, packs)):
-            installed = packs
+            installed = packs.map(InstalledPack.init)
+            topics = Dictionary(packs.map { ($0.id, $0) }, uniquingKeysWith: { $1 })
             withAnimation(.easeOut(duration: 0.35)) { phase = .ready(bank) }
         case .failure(let error): if bank == nil { phase = .failed(error.localizedDescription) } else { show(error.localizedDescription, .error) }
         }
+    }
+
+    /// Tek konuyla oynamak için indirilen paketin içeriği.
+    func topic(_ id: String?) -> ContentPack? { id.flatMap { topics[$0] } }
+
+    // MARK: Sürüm
+
+    /// Açılışta ve uygulamaya dönünce sessizce bakar; en çok üç saatte bir.
+    func checkReleaseQuietly() async {
+        guard checksReleases, lastReleaseCheck.map({ now().timeIntervalSince($0) > 10_800 }) ?? true else { return }
+        lastReleaseCheck = now()
+        _ = try? await checkRelease()
+    }
+
+    /// Yeni sürüm varsa döndürür ve ana ekranda gösterilmesini sağlar.
+    func checkRelease() async throws -> AppRelease? {
+        let latest = try await releases.latest()
+        newRelease = latest.isNewer(than: AppEnvironment.appVersion) ? latest : nil
+        return newRelease
     }
 
     // MARK: İlerleme

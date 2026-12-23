@@ -32,6 +32,12 @@ struct Palette {
     var surfaceEdge: Color { Self.adaptive(light: UIColor(Color(hex: 0xD9D3C7)), dark: UIColor(Color(hex: 0x000000).opacity(0.45))) }
     var gradient: LinearGradient { LinearGradient(colors: [top, bottom], startPoint: .top, endPoint: .bottom) }
 
+    /// Konu paketlerine kimliğinden hep aynı rengi verir.
+    static func forID(_ id: String) -> Palette {
+        let sum = id.utf8.reduce(0) { ($0 &* 31 &+ Int($1)) & 0xFFFF }
+        return GameMode.allCases[sum % GameMode.allCases.count].palette
+    }
+
     private static func adaptive(light: UIColor, dark: UIColor) -> Color {
         Color(UIColor { $0.userInterfaceStyle == .dark ? dark : light })
     }

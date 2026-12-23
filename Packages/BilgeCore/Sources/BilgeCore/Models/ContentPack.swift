@@ -85,10 +85,13 @@ public struct ContentPack: Codable, Sendable {
     public let accepted: String?
     /// Yalnızca Gizli Kelime'de tahmin edilebilen çekimli biçimler.
     public let guesses: String?
+    /// Listelerde gösterilen SF simgesi.
+    public let symbol: String?
 
     public init(schema: Int = ContentPack.supportedSchema, id: String, version: Int = 1, title: String,
                 words: [WordGroup] = [], meanings: [Meaning] = [], idioms: [Idiom] = [],
-                synonyms: [WordPair] = [], antonyms: [WordPair] = [], accepted: String? = nil, guesses: String? = nil) {
+                synonyms: [WordPair] = [], antonyms: [WordPair] = [], accepted: String? = nil, guesses: String? = nil, symbol: String? = nil) {
+        self.symbol = symbol
         self.schema = schema; self.id = id; self.version = version; self.title = title
         self.words = words; self.meanings = meanings; self.idioms = idioms
         self.synonyms = synonyms; self.antonyms = antonyms

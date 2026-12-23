@@ -1,0 +1,268 @@
+{
+ "schema": 1,
+ "id": "es-anlam",
+ "version": 2,
+ "title": "Eş Anlam Hazinesi",
+ "symbol": "equal.circle.fill",
+ "words": [
+  {
+   "category": "fiil",
+   "level": 2,
+   "words": "yemek"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "abide acemi adaletli adet adil aferin ahenk ambar ant anıt arka armağan asır ayakkabı aza baskın bencil berrak biricik biçim bravo buyruk büro cenk davet depo deprem derslik devrim doğa duru egemen egoist ekseriyet elbise emir engel enteresan esas eylem fayda fena fiil gelenek geri giysi gökyüzü güç hakim hata hediye hususi hücum hür hız ihtilal ihtimal ikamet isim izin kabahat kader kalite kanun kibar komutan kumandan kuşak kötü kılavuz laf mani menfaat mesele muhtelif müsaade nazik nesil nitelik ofis olasılık oturma pabuç rehber savaş sema sene sorun suç söz sürat sınıf tabiat tane tek temel tez toy uyum yanlış yarar yasa yemin yüzyıl yıl zelzele zor çabuk çağrı çeşitli çoğunluk çıkar özel özgür üye şekil"
+  }
+ ],
+ "meanings": [],
+ "idioms": [],
+ "synonyms": [
+  {
+   "a": "abide",
+   "b": "anıt"
+  },
+  {
+   "a": "acemi",
+   "b": "toy"
+  },
+  {
+   "a": "adet",
+   "b": "gelenek"
+  },
+  {
+   "a": "adil",
+   "b": "adaletli"
+  },
+  {
+   "a": "aferin",
+   "b": "bravo"
+  },
+  {
+   "a": "ahenk",
+   "b": "uyum"
+  },
+  {
+   "a": "alın yazısı",
+   "b": "kader"
+  },
+  {
+   "a": "ambar",
+   "b": "depo"
+  },
+  {
+   "a": "ant",
+   "b": "yemin"
+  },
+  {
+   "a": "arka",
+   "b": "geri"
+  },
+  {
+   "a": "armağan",
+   "b": "hediye"
+  },
+  {
+   "a": "asır",
+   "b": "yüzyıl"
+  },
+  {
+   "a": "aş",
+   "b": "yemek"
+  },
+  {
+   "a": "ayakkabı",
+   "b": "pabuç"
+  },
+  {
+   "a": "aza",
+   "b": "üye"
+  },
+  {
+   "a": "baskın",
+   "b": "hücum"
+  },
+  {
+   "a": "bencil",
+   "b": "egoist"
+  },
+  {
+   "a": "biçim",
+   "b": "şekil"
+  },
+  {
+   "a": "biricik",
+   "b": "tek"
+  },
+  {
+   "a": "buyruk",
+   "b": "emir"
+  },
+  {
+   "a": "büro",
+   "b": "ofis"
+  },
+  {
+   "a": "cenk",
+   "b": "savaş"
+  },
+  {
+   "a": "çabuk",
+   "b": "tez"
+  },
+  {
+   "a": "çağrı",
+   "b": "davet"
+  },
+  {
+   "a": "çoğunluk",
+   "b": "ekseriyet"
+  },
+  {
+   "a": "deprem",
+   "b": "zelzele"
+  },
+  {
+   "a": "derslik",
+   "b": "sınıf"
+  },
+  {
+   "a": "doğa",
+   "b": "tabiat"
+  },
+  {
+   "a": "duru",
+   "b": "berrak"
+  },
+  {
+   "a": "egemen",
+   "b": "hakim"
+  },
+  {
+   "a": "elbise",
+   "b": "giysi"
+  },
+  {
+   "a": "esas",
+   "b": "temel"
+  },
+  {
+   "a": "fena",
+   "b": "kötü"
+  },
+  {
+   "a": "fiil",
+   "b": "eylem"
+  },
+  {
+   "a": "güç",
+   "b": "zor"
+  },
+  {
+   "a": "gökyüzü",
+   "b": "sema"
+  },
+  {
+   "a": "hususi",
+   "b": "özel"
+  },
+  {
+   "a": "ihtilal",
+   "b": "devrim"
+  },
+  {
+   "a": "ihtimal",
+   "b": "olasılık"
+  },
+  {
+   "a": "ikamet",
+   "b": "oturma"
+  },
+  {
+   "a": "ilgi çekici",
+   "b": "enteresan"
+  },
+  {
+   "a": "isim",
+   "b": "ad"
+  },
+  {
+   "a": "izin",
+   "b": "müsaade"
+  },
+  {
+   "a": "kabahat",
+   "b": "suç"
+  },
+  {
+   "a": "kalite",
+   "b": "nitelik"
+  },
+  {
+   "a": "kanun",
+   "b": "yasa"
+  },
+  {
+   "a": "kılavuz",
+   "b": "rehber"
+  },
+  {
+   "a": "kibar",
+   "b": "nazik"
+  },
+  {
+   "a": "komutan",
+   "b": "kumandan"
+  },
+  {
+   "a": "laf",
+   "b": "söz"
+  },
+  {
+   "a": "mani",
+   "b": "engel"
+  },
+  {
+   "a": "menfaat",
+   "b": "çıkar"
+  },
+  {
+   "a": "mesele",
+   "b": "sorun"
+  },
+  {
+   "a": "muhtelif",
+   "b": "çeşitli"
+  },
+  {
+   "a": "nesil",
+   "b": "kuşak"
+  },
+  {
+   "a": "özgür",
+   "b": "hür"
+  },
+  {
+   "a": "sene",
+   "b": "yıl"
+  },
+  {
+   "a": "sürat",
+   "b": "hız"
+  },
+  {
+   "a": "tane",
+   "b": "adet"
+  },
+  {
+   "a": "yanlış",
+   "b": "hata"
+  },
+  {
+   "a": "yarar",
+   "b": "fayda"
+  }
+ ],
+ "antonyms": []
+}

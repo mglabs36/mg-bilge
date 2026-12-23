@@ -5,6 +5,8 @@ struct SettingsView: View {
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: SettingsStore
     @State private var isAskingToReset = false
+    @State private var shownRelease: AppRelease?
+    @State private var isCheckingRelease = false
 
     var body: some View {
         NavigationStack {
@@ -26,6 +28,27 @@ struct SettingsView: View {
                 .accessibilityElement(children: .combine)
                 .accessibilityIdentifier("guncelleme")
 
+                Button(action: checkRelease) {
+                    HStack(spacing: 14) {
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("Uygulama güncellemesi").font(.karo(.title3))
+                            Text(app.newRelease.map { "\($0.version) sürümü hazır" } ?? "Yüklü sürüm \(AppEnvironment.appVersion)")
+                                .font(.subheadline.weight(.semibold)).opacity(0.92)
+                        }
+                        Spacer(minLength: 0)
+                        if isCheckingRelease { ProgressView().tint(.white) } else {
+                            Image(systemName: "arrow.down.app.fill").font(.system(size: 36, weight: .bold))
+                        }
+                    }
+                    .foregroundColor(.white)
+                    .padding(20)
+                    .background(GameMode.wheel.palette.gradient, in: Layout.shape(24))
+                }
+                .buttonStyle(CardButtonStyle())
+                .disabled(isCheckingRelease)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("surum-denetle")
+
                 ChoiceRow(title: "Tema", choices: ThemeChoice.allCases.map { ($0, $0.title) }, selection: $settings.theme).panel()
 
                 VStack(spacing: 14) {
@@ -38,6 +61,10 @@ struct SettingsView: View {
                 .panel()
 
                 VStack(spacing: 14) {
+                    Button { withAnimation { settings.tutorialDone = false } } label: { row("Nasıl oynanır?", "graduationcap.fill", Color(hex: 0x2B67C9)) }
+                        .buttonStyle(CardButtonStyle())
+                        .accessibilityIdentifier("egitim-ac")
+                    Divider()
                     NavigationLink { AboutView() } label: {
                         HStack { row("Hakkında", "info", Color(hex: 0x0B7D6C)); Image(systemName: "chevron.right").foregroundColor(.soluk) }
                     }
@@ -49,10 +76,21 @@ struct SettingsView: View {
                 .panel()
             }
             .toolbar(.hidden, for: .navigationBar)
+            .sheet(item: $shownRelease) { AppUpdateSheet(release: $0) }
             .alert("Bütün ilerleme silinsin mi?", isPresented: $isAskingToReset) {
                 Button("Sil", role: .destructive, action: app.resetProgress)
                 Button("Vazgeç", role: .cancel) {}
             } message: { Text("Seviye, tüyler, seri ve başarımlar silinir. Bu geri alınamaz.") }
+        }
+    }
+
+    private func checkRelease() {
+        isCheckingRelease = true
+        Task {
+            defer { isCheckingRelease = false }
+            do {
+                if let release = try await app.checkRelease() { shownRelease = release } else { app.show("En güncel sürümü kullanıyorsun.", .success) }
+            } catch { app.show(error.localizedDescription, .error) }
         }
     }
 

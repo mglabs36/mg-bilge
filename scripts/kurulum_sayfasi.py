@@ -4,7 +4,7 @@
 Kullanım: kurulum_sayfasi.py <sürüm> <çıktı klasörü>
 IPA, herkese açık `v<sürüm>` sürümünden indirilir.
 """
-import pathlib, plistlib, shutil, sys
+import json, pathlib, plistlib, shutil, sys
 from urllib.parse import quote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -65,6 +65,8 @@ def main():
         plistlib.dump(manifest, f)
     link = "itms-services://?action=download-manifest&amp;url=" + quote(f"{SITE}/manifest.plist?v={version}", safe="")
     (out / "index.html").write_text(PAGE.replace("@SURUM@", version).replace("@BAGLANTI@", link), encoding="utf-8")
+    notes = [line.strip() for line in (ROOT / "YENILIKLER.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
+    (out / "surum.json").write_text(json.dumps({"version": version, "notes": notes}, ensure_ascii=False), encoding="utf-8")
     (out / ".nojekyll").write_text("")
     shutil.copy(ROOT / "design/bilge-ikon.svg", out / "ikon.svg")
     shutil.copy(ROOT / "Bilge/Resources/Assets.xcassets/AppIcon.appiconset/ikon-180.png", out / "ikon.png")

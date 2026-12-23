@@ -10,7 +10,10 @@ struct RootView: View {
         ZStack {
             switch app.phase {
             case .loading: splash.transition(.opacity)
-            case .ready: tabs.transition(.opacity)
+            case .ready:
+                if settings.tutorialDone { tabs.transition(.opacity) } else {
+                    TutorialView { withAnimation(.easeInOut(duration: 0.4)) { settings.tutorialDone = true } }.transition(.opacity)
+                }
             case .failed(let message): failure(message)
             }
         }
@@ -18,8 +21,13 @@ struct RootView: View {
         .preferredColorScheme(settings.theme.colorScheme)
         .task {
             await app.loadContent()
+            await app.checkReleaseQuietly()
         }
-        .onChange(of: scenePhase) { if $0 == .active { app.refreshDay() } }
+        .onChange(of: scenePhase) { phase in
+            guard phase == .active else { return }
+            app.refreshDay()
+            Task { await app.checkReleaseQuietly() }
+        }
     }
 
     private var tabs: some View {
@@ -36,7 +44,7 @@ struct RootView: View {
         ZStack {
             Backdrop(palette: GameMode.wheel.palette)
             VStack(spacing: 8) {
-                OwlView(size: 190)
+                MagicBookView(size: 190)
                 Text("Bilge").font(.system(size: 46, weight: .black, design: .rounded)).foregroundColor(.white)
                 ProgressView().tint(.white).accessibilityLabel("Kelimeler yükleniyor")
             }
@@ -47,7 +55,7 @@ struct RootView: View {
         ZStack {
             Backdrop(palette: GameMode.wheel.palette)
             VStack(spacing: 20) {
-                OwlView(mood: .sad, size: 150)
+                MagicBookView(mood: .sad, size: 150)
                 Text(message).font(.body.weight(.semibold)).multilineTextAlignment(.center).foregroundColor(.white)
                 Button("Yeniden dene") { Task { await app.loadContent() } }.buttonStyle(PrimaryButtonStyle())
             }

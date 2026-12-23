@@ -95,7 +95,7 @@ struct RulesSheet: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                OwlView(size: 120)
+                MagicBookView(size: 120)
                 Text(mode.title).font(.karo(.title2)).foregroundColor(.murekkep)
                 RulesList(mode: mode)
                 Button("Anladım") { dismiss() }.buttonStyle(PrimaryButtonStyle())

@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "id": "mitoloji",
+ "version": 2,
+ "title": "Mitoloji ve Efsane",
+ "symbol": "sparkles",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "büyücü dev ejderha peri tılsım"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "anka hortlak iksir kahin kehribar labirent lanet mitoloji"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "balbal bozkurt kopuz kımız otağ ozan toy şaman"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "ejderha",
+   "category": "isim",
+   "level": 1,
+   "text": "Ağzından ateş püskürten masal canavarı"
+  },
+  {
+   "word": "peri",
+   "category": "isim",
+   "level": 1,
+   "text": "Masallarda güzel ve kanatlı olarak anlatılan doğaüstü varlık"
+  },
+  {
+   "word": "dev",
+   "category": "isim",
+   "level": 1,
+   "text": "Masallarda insandan kat kat büyük yaratık"
+  },
+  {
+   "word": "büyücü",
+   "category": "isim",
+   "level": 1,
+   "text": "Sihir gücüyle olağanüstü işler yapan kişi"
+  },
+  {
+   "word": "tılsım",
+   "category": "isim",
+   "level": 1,
+   "text": "Sahibini kötülükten koruduğuna inanılan nesne"
+  },
+  {
+   "word": "anka",
+   "category": "isim",
+   "level": 2,
+   "text": "Küllerinden yeniden doğduğuna inanılan efsane kuşu"
+  },
+  {
+   "word": "kahin",
+   "category": "isim",
+   "level": 2,
+   "text": "Gelecekten haber verdiğine inanılan kişi"
+  },
+  {
+   "word": "hortlak",
+   "category": "isim",
+   "level": 2,
+   "text": "Mezarından çıktığına inanılan ölü"
+  },
+  {
+   "word": "iksir",
+   "category": "isim",
+   "level": 2,
+   "text": "İçene olağanüstü güç verdiği söylenen sıvı"
+  },
+  {
+   "word": "lanet",
+   "category": "isim",
+   "level": 2,
+   "text": "Birinin başına kötülük gelsin diye edilen beddua"
+  },
+  {
+   "word": "kehribar",
+   "category": "isim",
+   "level": 2,
+   "text": "Sarı renkli, taşlaşmış ağaç reçinesi"
+  },
+  {
+   "word": "mitoloji",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir halkın tanrı ve kahraman efsanelerinin bütünü"
+  },
+  {
+   "word": "labirent",
+   "category": "isim",
+   "level": 2,
+   "text": "İçinden çıkılması güç dolambaçlı yollar bütünü"
+  },
+  {
+   "word": "şaman",
+   "category": "isim",
+   "level": 3,
+   "text": "Ruhlarla ilişki kurduğuna inanılan din adamı"
+  },
+  {
+   "word": "bozkurt",
+   "category": "isim",
+   "level": 3,
+   "text": "Türk destanlarında yol gösteren kutsal hayvan"
+  },
+  {
+   "word": "ozan",
+   "category": "isim",
+   "level": 3,
+   "text": "Kopuz çalarak destan söyleyen halk şairi"
+  },
+  {
+   "word": "kopuz",
+   "category": "isim",
+   "level": 3,
+   "text": "Ozanların çaldığı eski Türk telli çalgısı"
+  },
+  {
+   "word": "toy",
+   "category": "isim",
+   "level": 3,
+   "text": "Eski Türklerde kurultay ve şölen"
+  },
+  {
+   "word": "kımız",
+   "category": "isim",
+   "level": 3,
+   "text": "Kısrak sütünden yapılan ekşi içecek"
+  },
+  {
+   "word": "otağ",
+   "category": "isim",
+   "level": 3,
+   "text": "Hakanın büyük ve süslü çadırı"
+  },
+  {
+   "word": "balbal",
+   "category": "isim",
+   "level": 3,
+   "text": "Eski Türk mezarlarına dikilen taş"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "masal anlatmak",
+   "level": 1,
+   "meaning": "İnandırıcı olmayan sözlerle oyalamak"
+  },
+  {
+   "phrase": "kaf dağının ardında",
+   "level": 2,
+   "meaning": "Ulaşılması çok güç bir yerde"
+  },
+  {
+   "phrase": "gökten üç elma düşmek",
+   "level": 2,
+   "meaning": "Masalın mutlu biçimde sona ermesi"
+  },
+  {
+   "phrase": "sihirli değnek değmiş gibi",
+   "level": 3,
+   "meaning": "Bir anda şaşırtıcı biçimde düzelmiş olarak"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": []
+}

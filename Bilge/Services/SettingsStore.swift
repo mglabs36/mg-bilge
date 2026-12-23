@@ -29,8 +29,10 @@ final class SettingsStore: ObservableObject {
     /// Kapalıyken Bilgi Turu ve Kelime Zinciri süresiz oynanır.
     @Published var timed: Bool { didSet { defaults.set(timed, forKey: Key.timed) } }
 
+    @Published var tutorialDone: Bool { didSet { defaults.set(tutorialDone, forKey: Key.tutorial) } }
+
     private enum Key {
-        static let theme = "tema", sound = "ses", haptics = "titresim", timed = "sureli"
+        static let theme = "tema", sound = "ses", haptics = "titresim", timed = "sureli", tutorial = "egitimBitti"
     }
 
     private let defaults: UserDefaults
@@ -44,6 +46,7 @@ final class SettingsStore: ObservableObject {
         sound = defaults.bool(forKey: Key.sound)
         haptics = defaults.bool(forKey: Key.haptics)
         timed = defaults.bool(forKey: Key.timed)
+        tutorialDone = defaults.bool(forKey: Key.tutorial)
         feedback.soundEnabled = sound
         feedback.hapticsEnabled = haptics
     }

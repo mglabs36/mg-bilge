@@ -1,0 +1,188 @@
+{
+ "schema": 1,
+ "id": "vucut",
+ "version": 2,
+ "title": "Vücudumuz ve Sağlık",
+ "symbol": "heart.fill",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "akciğer dirsek eczane ilaç kalp nabız"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "alerji bağışıklık böbrek karaciğer omurga reçete sedye teşhis turnike"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "anestezi epidemi kıkırdak kılcal retina"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "kalp",
+   "category": "isim",
+   "level": 1,
+   "text": "Kanı bütün vücuda pompalayan organ"
+  },
+  {
+   "word": "akciğer",
+   "category": "isim",
+   "level": 1,
+   "text": "Göğüs boşluğunda bulunan, solunumu sağlayan organ"
+  },
+  {
+   "word": "dirsek",
+   "category": "isim",
+   "level": 1,
+   "text": "Kolun ortasındaki bükülme yeri"
+  },
+  {
+   "word": "nabız",
+   "category": "isim",
+   "level": 1,
+   "text": "Kalp atışının damarda duyulan vuruşu"
+  },
+  {
+   "word": "ilaç",
+   "category": "isim",
+   "level": 1,
+   "text": "Hastalığı iyileştirmek ya da önlemek için kullanılan madde"
+  },
+  {
+   "word": "eczane",
+   "category": "isim",
+   "level": 1,
+   "text": "Reçeteli ve reçetesiz ilaçların satıldığı yer"
+  },
+  {
+   "word": "böbrek",
+   "category": "isim",
+   "level": 2,
+   "text": "Kanı süzüp idrar oluşturan bir çift organ"
+  },
+  {
+   "word": "karaciğer",
+   "category": "isim",
+   "level": 2,
+   "text": "Safra üreten ve zararlı maddeleri arıtan en büyük iç organ"
+  },
+  {
+   "word": "omurga",
+   "category": "isim",
+   "level": 2,
+   "text": "Sırt boyunca uzanan kemik dizisi"
+  },
+  {
+   "word": "bağışıklık",
+   "category": "isim",
+   "level": 2,
+   "text": "Vücudun hastalıklara karşı koyabilme gücü"
+  },
+  {
+   "word": "alerji",
+   "category": "isim",
+   "level": 2,
+   "text": "Vücudun kimi maddelere gösterdiği aşırı tepki"
+  },
+  {
+   "word": "reçete",
+   "category": "isim",
+   "level": 2,
+   "text": "Hekimin yazdığı, ilaçların adını gösteren belge"
+  },
+  {
+   "word": "sedye",
+   "category": "isim",
+   "level": 2,
+   "text": "Hasta ya da yaralı taşımaya yarayan kollu yatak"
+  },
+  {
+   "word": "turnike",
+   "category": "isim",
+   "level": 2,
+   "text": "Kanamayı durdurmak için uzvu sıkan bağ"
+  },
+  {
+   "word": "teşhis",
+   "category": "isim",
+   "level": 2,
+   "text": "Hastalığın ne olduğunu belirleme"
+  },
+  {
+   "word": "retina",
+   "category": "isim",
+   "level": 3,
+   "text": "Gözün arkasında ışığı algılayan ince tabaka"
+  },
+  {
+   "word": "kıkırdak",
+   "category": "isim",
+   "level": 3,
+   "text": "Eklemlerde kemik uçlarını koruyan esnek doku"
+  },
+  {
+   "word": "kılcal",
+   "category": "isim",
+   "level": 3,
+   "text": "Kıl gibi ince olan en küçük damar"
+  },
+  {
+   "word": "anestezi",
+   "category": "isim",
+   "level": 3,
+   "text": "Ameliyatta acı duymamak için hissin geçici yok edilmesi"
+  },
+  {
+   "word": "epidemi",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir bölgede hızla yayılan bulaşıcı hastalık salgını"
+  },
+  {
+   "word": "metabolizma",
+   "category": "isim",
+   "level": 3,
+   "text": "Canlıda madde ve enerji dönüşümlerinin tümü"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "turp gibi olmak",
+   "level": 1,
+   "meaning": "Çok sağlıklı olmak"
+  },
+  {
+   "phrase": "dizlerinin bağı çözülmek",
+   "level": 2,
+   "meaning": "Korku ya da heyecandan ayakta duramaz olmak"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "kalp",
+   "b": "yürek"
+  },
+  {
+   "a": "hastalık",
+   "b": "maraz"
+  },
+  {
+   "a": "tedavi",
+   "b": "sağaltım"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "sağlıklı",
+   "b": "hasta"
+  },
+  {
+   "a": "bulaşıcı",
+   "b": "bulaşmaz"
+  }
+ ]
+}

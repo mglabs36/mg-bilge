@@ -1,0 +1,203 @@
+{
+ "schema": 1,
+ "id": "felsefe",
+ "version": 2,
+ "title": "Düşünce ve Felsefe",
+ "symbol": "brain.head.profile",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "fikir merak"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "bilinç etik filozof irade kavram mantık çelişki önyargı"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "diyalektik estetik kuşkuculuk töz tümevarım varoluş"
+  },
+  {
+   "category": "sifat",
+   "level": 1,
+   "words": "gerçek"
+  },
+  {
+   "category": "sifat",
+   "level": 2,
+   "words": "somut soyut öznel"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "fikir",
+   "category": "isim",
+   "level": 1,
+   "text": "Bir konu üzerine zihinde oluşan görüş"
+  },
+  {
+   "word": "gerçek",
+   "category": "sifat",
+   "level": 1,
+   "text": "Varlığı yadsınamayan, düş ürünü olmayan"
+  },
+  {
+   "word": "merak",
+   "category": "isim",
+   "level": 1,
+   "text": "Bir şeyi öğrenme isteği"
+  },
+  {
+   "word": "mantık",
+   "category": "isim",
+   "level": 2,
+   "text": "Doğru düşünmenin yollarını inceleyen bilim"
+  },
+  {
+   "word": "etik",
+   "category": "isim",
+   "level": 2,
+   "text": "Doğru ve yanlış davranışı araştıran felsefe dalı"
+  },
+  {
+   "word": "filozof",
+   "category": "isim",
+   "level": 2,
+   "text": "Varlık ve yaşam üzerine derin düşünen kişi"
+  },
+  {
+   "word": "kavram",
+   "category": "isim",
+   "level": 2,
+   "text": "Varlıkların ortak özelliklerini kapsayan genel düşünce"
+  },
+  {
+   "word": "önyargı",
+   "category": "isim",
+   "level": 2,
+   "text": "Yeterince bilmeden önceden edinilen olumsuz kanı"
+  },
+  {
+   "word": "çelişki",
+   "category": "isim",
+   "level": 2,
+   "text": "İki düşüncenin birbirini tutmaması"
+  },
+  {
+   "word": "irade",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir şeyi yapma ya da yapmama gücü"
+  },
+  {
+   "word": "bilinç",
+   "category": "isim",
+   "level": 2,
+   "text": "Kişinin kendini ve çevresini tanıma yetisi"
+  },
+  {
+   "word": "soyut",
+   "category": "sifat",
+   "level": 2,
+   "text": "Beş duyuyla algılanamayan"
+  },
+  {
+   "word": "somut",
+   "category": "sifat",
+   "level": 2,
+   "text": "Duyularla algılanabilen"
+  },
+  {
+   "word": "öznel",
+   "category": "sifat",
+   "level": 2,
+   "text": "Kişiden kişiye değişen görüşe dayanan"
+  },
+  {
+   "word": "diyalektik",
+   "category": "isim",
+   "level": 3,
+   "text": "Karşıt düşüncelerin çatışmasıyla gerçeğe ulaşma yöntemi"
+  },
+  {
+   "word": "estetik",
+   "category": "isim",
+   "level": 3,
+   "text": "Güzelliği ve sanatı inceleyen felsefe dalı"
+  },
+  {
+   "word": "determinizm",
+   "category": "isim",
+   "level": 3,
+   "text": "Her olayın bir nedenin zorunlu sonucu olduğu görüşü"
+  },
+  {
+   "word": "kuşkuculuk",
+   "category": "isim",
+   "level": 3,
+   "text": "Kesin bilgiye ulaşılamayacağını savunan görüş"
+  },
+  {
+   "word": "tümevarım",
+   "category": "isim",
+   "level": 3,
+   "text": "Tek tek örneklerden genel sonuca varma"
+  },
+  {
+   "word": "varoluş",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir varlığın dünyada bulunması"
+  },
+  {
+   "word": "töz",
+   "category": "isim",
+   "level": 3,
+   "text": "Değişen nitelikler altında değişmeden kalan şey"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "kafa patlatmak",
+   "level": 2,
+   "meaning": "Bir sorunu çözmek için çok düşünmek"
+  },
+  {
+   "phrase": "aklına koymak",
+   "level": 2,
+   "meaning": "Bir şeyi yapmaya kesin karar vermek"
+  },
+  {
+   "phrase": "fikir yürütmek",
+   "level": 3,
+   "meaning": "Bir konuda düşünüp tahminde bulunmak"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "düşünce",
+   "b": "fikir"
+  },
+  {
+   "a": "ahlak",
+   "b": "etik"
+  },
+  {
+   "a": "usavurma",
+   "b": "muhakeme"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "tümevarım",
+   "b": "tümdengelim"
+  },
+  {
+   "a": "iyimserlik",
+   "b": "kötümserlik"
+  }
+ ]
+}

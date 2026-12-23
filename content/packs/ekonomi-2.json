@@ -1,0 +1,190 @@
+{
+ "schema": 1,
+ "id": "ekonomi",
+ "version": 2,
+ "title": "Para ve Ticaret",
+ "symbol": "banknote.fill",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "banka borç fatura indirim müşteri"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "bütçe döviz enflasyon iflas ihale kapora taksit tasarruf toptancı"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "amortisman ciro konkordato mahsup resesyon senet tekel"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "fatura",
+   "category": "isim",
+   "level": 1,
+   "text": "Satılan malın ya da hizmetin tutarını gösteren belge"
+  },
+  {
+   "word": "indirim",
+   "category": "isim",
+   "level": 1,
+   "text": "Fiyatta yapılan düşürme"
+  },
+  {
+   "word": "banka",
+   "category": "isim",
+   "level": 1,
+   "text": "Para yatırma, çekme ve kredi işlerinin yapıldığı kurum"
+  },
+  {
+   "word": "borç",
+   "category": "isim",
+   "level": 1,
+   "text": "Geri verilmek üzere alınan para"
+  },
+  {
+   "word": "müşteri",
+   "category": "isim",
+   "level": 1,
+   "text": "Mal ya da hizmet satın alan kişi"
+  },
+  {
+   "word": "enflasyon",
+   "category": "isim",
+   "level": 2,
+   "text": "Fiyatların sürekli artmasıyla paranın değer yitirmesi"
+  },
+  {
+   "word": "bütçe",
+   "category": "isim",
+   "level": 2,
+   "text": "Gelir ve giderleri önceden gösteren plan"
+  },
+  {
+   "word": "taksit",
+   "category": "isim",
+   "level": 2,
+   "text": "Borcun belirli aralıklarla ödenen parçalarından biri"
+  },
+  {
+   "word": "kapora",
+   "category": "isim",
+   "level": 2,
+   "text": "Alışverişin kesinleşmesi için önceden verilen para"
+  },
+  {
+   "word": "iflas",
+   "category": "isim",
+   "level": 2,
+   "text": "Borçlarını ödeyemez duruma düşme"
+  },
+  {
+   "word": "toptancı",
+   "category": "isim",
+   "level": 2,
+   "text": "Malı büyük miktarlarda satan tüccar"
+  },
+  {
+   "word": "döviz",
+   "category": "isim",
+   "level": 2,
+   "text": "Yabancı ülkelerin parası"
+  },
+  {
+   "word": "tasarruf",
+   "category": "isim",
+   "level": 2,
+   "text": "Harcamayı kısıp para ya da kaynak biriktirme"
+  },
+  {
+   "word": "ihale",
+   "category": "isim",
+   "level": 2,
+   "text": "İşi en uygun teklifi verene bırakma yöntemi"
+  },
+  {
+   "word": "konkordato",
+   "category": "isim",
+   "level": 3,
+   "text": "Borçlunun alacaklılarla ödeme planında anlaşması"
+  },
+  {
+   "word": "amortisman",
+   "category": "isim",
+   "level": 3,
+   "text": "Malın yıpranma payının yıllara bölünmesi"
+  },
+  {
+   "word": "mahsup",
+   "category": "isim",
+   "level": 3,
+   "text": "Borç ve alacağı karşılıklı düşme"
+  },
+  {
+   "word": "resesyon",
+   "category": "isim",
+   "level": 3,
+   "text": "Ekonominin bir süre küçülmesi, durgunluk"
+  },
+  {
+   "word": "ciro",
+   "category": "isim",
+   "level": 3,
+   "text": "İşletmenin belirli sürede yaptığı toplam satış tutarı"
+  },
+  {
+   "word": "senet",
+   "category": "isim",
+   "level": 3,
+   "text": "Borcu ve ödeme tarihini gösteren imzalı belge"
+  },
+  {
+   "word": "tekel",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir malın üretim ya da satışının tek elde toplanması"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "bedavaya getirmek",
+   "level": 1,
+   "meaning": "Bir şeyi para ödemeden elde etmek"
+  },
+  {
+   "phrase": "eli dar olmak",
+   "level": 2,
+   "meaning": "Para sıkıntısı çekmek"
+  },
+  {
+   "phrase": "kemerleri sıkmak",
+   "level": 2,
+   "meaning": "Giderleri kısıp tutumlu yaşamak"
+  },
+  {
+   "phrase": "borç gırtlağa çıkmak",
+   "level": 3,
+   "meaning": "Ödenemeyecek kadar çok borçlanmak"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "ücret",
+   "b": "bedel"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "alacak",
+   "b": "borç"
+  },
+  {
+   "a": "peşin",
+   "b": "veresiye"
+  }
+ ]
+}

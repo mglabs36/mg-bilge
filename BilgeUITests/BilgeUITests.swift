@@ -16,7 +16,7 @@ final class BilgeUITests: XCTestCase {
 
     private func launch(theme: String = "light", extra: [String] = []) {
         app = XCUIApplication()
-        app.launchArguments = ["-uitest", "-tema", theme, "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"] + extra
+        app.launchArguments = ["-uitest", "-egitimBitti", "YES", "-tema", theme, "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"] + extra
         app.launch()
         XCTAssertTrue(app.buttons["mod-wheel"].waitForExistence(timeout: 30))
     }
@@ -160,6 +160,63 @@ final class BilgeUITests: XCTestCase {
         }
         Thread.sleep(forTimeInterval: 2.5)
         shot("19-paketler-yuklendi")
+        // İndirilen konuyla oynama
+        app.tabBars.buttons["Oyna"].tap()
+        app.swipeUp()
+        XCTAssertTrue(app.staticTexts["Konular"].waitForExistence(timeout: 5))
+        shot("26-konular")
+        let topic = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'ana-konu-'")).firstMatch
+        topic.tap()
+        XCTAssertTrue(app.buttons["basla"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        shot("27-konu-secili")
+        app.buttons["basla"].tap()
+        XCTAssertTrue(app.buttons["sik-0"].waitForExistence(timeout: 5))
+    }
+
+    func testTutorial() {
+        app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
+        app.launch()
+        let next = app.buttons["egitim-devam"]
+        XCTAssertTrue(next.waitForExistence(timeout: 30))
+        Thread.sleep(forTimeInterval: 1)
+        shot("28-egitim-hosgeldin")
+        next.tap()
+        XCTAssertTrue(element("harf-0").waitForExistence(timeout: 5))
+        XCTAssertFalse(next.isEnabled, "Kelime yazılmadan geçilmemeli")
+        shot("29-egitim-cember")
+        for i in 0..<3 { element("harf-\(i)").tap() }
+        XCTAssertTrue(app.staticTexts["İşte bu!"].waitForExistence(timeout: 5))
+        next.tap()
+        XCTAssertTrue(app.buttons["egitim-yanlis"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 2.5)
+        shot("30-egitim-renkler")
+        app.buttons["egitim-yanlis"].tap()
+        XCTAssertFalse(next.isEnabled)
+        app.buttons["egitim-dogru"].tap()
+        next.tap()
+        XCTAssertTrue(app.buttons["egitim-ipucu"].waitForExistence(timeout: 5))
+        app.buttons["egitim-ipucu"].tap()
+        Thread.sleep(forTimeInterval: 1)
+        shot("31-egitim-ipucu")
+        next.tap()
+        XCTAssertTrue(app.staticTexts["Beş oyun seni bekliyor"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        shot("32-egitim-modlar")
+        next.tap()
+        XCTAssertTrue(app.buttons["mod-wheel"].waitForExistence(timeout: 5))
+    }
+
+    func testReleaseSheet() {
+        launch(extra: ["-sahteSurum", "9.9.9"])
+        XCTAssertTrue(app.buttons["yeni-surum"].waitForExistence(timeout: 10))
+        shot("33-yeni-surum-ana-ekran")
+        app.buttons["yeni-surum"].tap()
+        XCTAssertTrue(app.buttons["surum-kur"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        shot("34-yeni-surum")
+        app.buttons["surum-sonra"].tap()
     }
 
     func testDarkThemeAndLeavingARound() {

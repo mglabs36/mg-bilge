@@ -36,7 +36,7 @@ struct QuestsView: View {
                         Text("Her gece yarısı yenilenir").font(.subheadline.weight(.semibold)).opacity(0.9)
                     }
                     Spacer()
-                    OwlView(mood: !quests.isEmpty && quests.allSatisfy(\.isDone) ? .happy : .calm, size: 84)
+                    MagicBookView(mood: !quests.isEmpty && quests.allSatisfy(\.isDone) ? .happy : .calm, size: 84)
                 }
                 .foregroundColor(.white)
                 ForEach(quests) { questRow($0) }

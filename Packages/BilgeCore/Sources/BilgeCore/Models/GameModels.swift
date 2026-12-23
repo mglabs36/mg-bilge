@@ -36,7 +36,7 @@ public enum GameMode: String, Codable, CaseIterable, Identifiable, Sendable {
                     "Yeşil: harf doğru yerde. Kesik çizgili sarı: harf var ama yeri başka. Gri: harf yok.",
                     "Günün kelimesi herkeste aynıdır. İstediğin kadar da alıştırma yapabilirsin."]
         case .quiz:
-            return ["On soru gelir: tanımdan kelime, deyimin anlamı, eş ve zıt anlam.",
+            return ["On soru gelir: tanımdan kelime, deyimin anlamı, eş ve zıt anlam. Karışık oynayabilir ya da tek bir konu seçebilirsin.",
                     "Art arda doğru yanıtlar puanını katlar.",
                     "Süre baskısı istemiyorsan Ayarlar'dan kapatabilirsin."]
         case .chain:

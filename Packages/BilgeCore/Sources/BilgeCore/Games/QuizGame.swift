@@ -19,15 +19,25 @@ public struct QuizGenerator {
 
     public init(bank: WordBank) { self.bank = bank }
 
-    /// Seçilen zorlukta karışık on soru; o zorlukta soru yetmezse diğer zorluklardan tamamlanır.
-    public func questions(level: Difficulty, using rng: inout some RandomNumberGenerator) -> [QuizQuestion] {
-        let meanings = ordered(bank.meanings, level: level, by: \.level, using: &rng)
-        let idioms = ordered(bank.idioms, level: level, by: \.level, using: &rng)
+    /// Seçilen zorlukta on soru; o zorlukta soru yetmezse diğerlerinden tamamlanır.
+    /// `topic` verilirse yalnızca o paketin içeriği sorulur, çeldiriciler yetmezse bütün sözlükten alınır.
+    public func questions(level: Difficulty, topic: ContentPack? = nil, using rng: inout some RandomNumberGenerator) -> [QuizQuestion] {
+        let meanings = ordered(topic?.meanings ?? bank.meanings, level: level, by: \.level, using: &rng)
+        let idioms = ordered(topic?.idioms ?? bank.idioms, level: level, by: \.level, using: &rng)
+        let synonyms = (topic?.synonyms ?? bank.synonyms).shuffled(using: &rng)
+        let antonyms = (topic?.antonyms ?? bank.antonyms).shuffled(using: &rng)
+
+        // Her türden payı kadar alınır; bir tür eksikse boşluğu ötekiler doldurur.
+        var counts = [min(4, meanings.count), min(2, idioms.count), min(2, synonyms.count), min(2, antonyms.count)]
+        let available = [meanings.count, idioms.count, synonyms.count, antonyms.count]
+        while counts.reduce(0, +) < Self.questionCount, let i = counts.indices.filter({ counts[$0] < available[$0] }).min(by: { counts[$0] < counts[$1] }) {
+            counts[i] += 1
+        }
         var all: [QuizQuestion] = []
-        all += meanings.prefix(4).map { meaning($0, using: &rng) }
-        all += idioms.prefix(2).map { idiom($0, using: &rng) }
-        all += bank.synonyms.shuffled(using: &rng).prefix(2).map { pair($0, .synonym, using: &rng) }
-        all += bank.antonyms.shuffled(using: &rng).prefix(2).map { pair($0, .antonym, using: &rng) }
+        for m in meanings.prefix(counts[0]) { all.append(meaning(m, topic: topic, using: &rng)) }
+        for i in idioms.prefix(counts[1]) { all.append(idiom(i, topic: topic, using: &rng)) }
+        for p in synonyms.prefix(counts[2]) { all.append(pair(p, .synonym, topic: topic, using: &rng)) }
+        for p in antonyms.prefix(counts[3]) { all.append(pair(p, .antonym, topic: topic, using: &rng)) }
         return all.filter { $0.options.count == 4 }.shuffled(using: &rng)
     }
 
@@ -37,31 +47,39 @@ public struct QuizGenerator {
         return mixed.filter { $0[keyPath: key] == level } + mixed.filter { $0[keyPath: key] != level }
     }
 
-    private func meaning(_ m: Meaning, using rng: inout some RandomNumberGenerator) -> QuizQuestion {
-        // Çeldiriciler aynı türden, önce aynı zorluktan ve doğru yanıtla eş anlamlı olmayanlardan seçilir.
+    /// Doğru yanıta üç farklı çeldirici ekleyip karıştırır; adaylar öncelik sırasıyla gelir.
+    private func options(_ answer: String, from candidates: [String], using rng: inout some RandomNumberGenerator) -> [String] {
+        var result = [answer]
+        for c in candidates where !result.contains(c) {
+            result.append(c)
+            if result.count == 4 { break }
+        }
+        return result.shuffled(using: &rng)
+    }
+
+    private func meaning(_ m: Meaning, topic: ContentPack?, using rng: inout some RandomNumberGenerator) -> QuizQuestion {
+        // Çeldiriciler aynı türden, önce aynı konu ve zorluktan, doğru yanıtla eş anlamlı olmayanlardan seçilir.
         let related = relatives(of: m.word)
-        let pool = ordered(bank.meanings.filter { $0.category == m.category && $0.word != m.word && !related.contains($0.word) },
-                           level: m.level, by: \.level, using: &rng)
-        return QuizQuestion(kind: .meaning, prompt: m.text, options: ([m.word] + pool.prefix(3).map(\.word)).shuffled(using: &rng),
+        let near = ordered(topic?.meanings ?? [], level: m.level, by: \.level, using: &rng)
+        let far = ordered(bank.meanings, level: m.level, by: \.level, using: &rng)
+        let pool = (near + far).filter { $0.category == m.category && !related.contains($0.word) }.map(\.word)
+        return QuizQuestion(kind: .meaning, prompt: m.text, options: options(m.word, from: pool, using: &rng),
                             answer: m.word, explanation: "\(m.word) (\(Turkish.lower(m.category.title))): \(m.text)")
     }
 
-    private func idiom(_ i: Idiom, using rng: inout some RandomNumberGenerator) -> QuizQuestion {
-        let pool = bank.idioms.filter { $0.phrase != i.phrase && $0.meaning != i.meaning }.shuffled(using: &rng)
-        return QuizQuestion(kind: .idiom, prompt: i.phrase, options: ([i.meaning] + pool.prefix(3).map(\.meaning)).shuffled(using: &rng),
+    private func idiom(_ i: Idiom, topic: ContentPack?, using rng: inout some RandomNumberGenerator) -> QuizQuestion {
+        let pool = (topic?.idioms ?? []).shuffled(using: &rng) + bank.idioms.shuffled(using: &rng)
+        return QuizQuestion(kind: .idiom, prompt: i.phrase, options: options(i.meaning, from: pool.map(\.meaning), using: &rng),
                             answer: i.meaning, explanation: "\(i.phrase): \(i.meaning)")
     }
 
-    private func pair(_ p: WordPair, _ kind: QuizQuestion.Kind, using rng: inout some RandomNumberGenerator) -> QuizQuestion {
+    private func pair(_ p: WordPair, _ kind: QuizQuestion.Kind, topic: ContentPack?, using rng: inout some RandomNumberGenerator) -> QuizQuestion {
         let related = relatives(of: p.a).union(relatives(of: p.b)).union([p.a, p.b])
-        let source = kind == .synonym ? bank.synonyms : bank.antonyms
-        var others: [String] = []
-        for word in source.map(\.b).shuffled(using: &rng) where !related.contains(word) && !others.contains(word) {
-            others.append(word)
-            if others.count == 3 { break }
-        }
+        let near = (kind == .synonym ? topic?.synonyms : topic?.antonyms) ?? []
+        let far = kind == .synonym ? bank.synonyms : bank.antonyms
+        let pool = (near.shuffled(using: &rng) + far.shuffled(using: &rng)).map(\.b).filter { !related.contains($0) }
         let verb = kind == .synonym ? "eş anlamlıdır" : "zıt anlamlıdır"
-        return QuizQuestion(kind: kind, prompt: p.a, options: (others + [p.b]).shuffled(using: &rng), answer: p.b,
+        return QuizQuestion(kind: kind, prompt: p.a, options: options(p.b, from: pool, using: &rng), answer: p.b,
                             explanation: "\(p.a) ile \(p.b) \(verb).")
     }
 

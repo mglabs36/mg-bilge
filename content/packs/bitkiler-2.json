@@ -1,0 +1,191 @@
+{
+ "schema": 1,
+ "id": "bitkiler",
+ "version": 2,
+ "title": "Bitkiler ve Bahçe",
+ "symbol": "leaf.fill",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "diken fidan gübre lale papatya tohum çam"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "aşı hasat kaktüs kök sarmaşık sera zambak ıhlamur"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "ardıç fotosentez klorofil menekşe nadas çalı"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "solgun"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "papatya",
+   "category": "isim",
+   "level": 1,
+   "text": "Beyaz taç yapraklı, ortası sarı kır çiçeği"
+  },
+  {
+   "word": "lale",
+   "category": "isim",
+   "level": 1,
+   "text": "Soğanla çoğalan, kadeh biçimli bahar çiçeği"
+  },
+  {
+   "word": "fidan",
+   "category": "isim",
+   "level": 1,
+   "text": "Yeni dikilmiş genç ağaç"
+  },
+  {
+   "word": "tohum",
+   "category": "isim",
+   "level": 1,
+   "text": "Toprağa ekilince yeni bitki veren tane"
+  },
+  {
+   "word": "gübre",
+   "category": "isim",
+   "level": 1,
+   "text": "Toprağı verimli kılmak için katılan madde"
+  },
+  {
+   "word": "çam",
+   "category": "isim",
+   "level": 1,
+   "text": "Yapraklarını dökmeyen, iğne yapraklı kozalaklı ağaç"
+  },
+  {
+   "word": "diken",
+   "category": "isim",
+   "level": 1,
+   "text": "Bitkilerin üzerindeki sivri ve batan uzantı"
+  },
+  {
+   "word": "kaktüs",
+   "category": "isim",
+   "level": 2,
+   "text": "Su depolayan, dikenli çöl bitkisi"
+  },
+  {
+   "word": "sarmaşık",
+   "category": "isim",
+   "level": 2,
+   "text": "Duvar ve ağaçlara tutunarak tırmanan bitki"
+  },
+  {
+   "word": "ıhlamur",
+   "category": "isim",
+   "level": 2,
+   "text": "Kokulu çiçekleri kurutulup çay gibi içilen ağaç"
+  },
+  {
+   "word": "zambak",
+   "category": "isim",
+   "level": 2,
+   "text": "İri ve güzel kokulu, çoğunlukla beyaz çiçek"
+  },
+  {
+   "word": "sera",
+   "category": "isim",
+   "level": 2,
+   "text": "Bitkilerin soğuktan korunarak yetiştirildiği cam ya da naylon yapı"
+  },
+  {
+   "word": "aşı",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir ağaca başka türden dal ekleyerek ürünü değiştirme işi"
+  },
+  {
+   "word": "hasat",
+   "category": "isim",
+   "level": 2,
+   "text": "Olgunlaşan ürünün toplanması"
+  },
+  {
+   "word": "kök",
+   "category": "isim",
+   "level": 2,
+   "text": "Bitkiyi toprağa bağlayan ve su emen bölüm"
+  },
+  {
+   "word": "klorofil",
+   "category": "isim",
+   "level": 3,
+   "text": "Yapraklara yeşil renk veren madde"
+  },
+  {
+   "word": "fotosentez",
+   "category": "isim",
+   "level": 3,
+   "text": "Bitkinin ışıkla kendi besinini üretmesi"
+  },
+  {
+   "word": "nadas",
+   "category": "isim",
+   "level": 3,
+   "text": "Toprağı dinlendirmek için bir süre ekmeden bırakma"
+  },
+  {
+   "word": "ardıç",
+   "category": "isim",
+   "level": 3,
+   "text": "Mavi kara kozalakları kokulu, dağlarda yetişen ağaç"
+  },
+  {
+   "word": "menekşe",
+   "category": "isim",
+   "level": 3,
+   "text": "Mor renkli, kadifemsi yapraklı küçük çiçek"
+  },
+  {
+   "word": "çalı",
+   "category": "isim",
+   "level": 3,
+   "text": "Gövdesi olmayan, dipten dallanan odunsu bitki"
+  },
+  {
+   "word": "solgun",
+   "category": "sifat",
+   "level": 3,
+   "text": "Rengini ve canlılığını yitirmiş"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "kök salmak",
+   "level": 1,
+   "meaning": "Bir yere iyice yerleşmek"
+  },
+  {
+   "phrase": "bir çuval inciri berbat etmek",
+   "level": 2,
+   "meaning": "İyi giden bir işi tek yanlışla bozmak"
+  },
+  {
+   "phrase": "armudun sapı üzümün çöpü demek",
+   "level": 3,
+   "meaning": "Her şeyde kusur bulup hiçbirini beğenmemek"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": [
+  {
+   "a": "solmak",
+   "b": "açmak"
+  },
+  {
+   "a": "ekmek",
+   "b": "biçmek"
+  }
+ ]
+}

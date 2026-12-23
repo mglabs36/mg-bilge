@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "id": "muzik",
+ "version": 2,
+ "title": "Müzik",
+ "symbol": "music.note",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "davul gitar koro piyano şarkı"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "bağlama beste kemençe metronom nakarat ney orkestra türkü zurna"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "akor güfte makam mızrap perküsyon solfej udi"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "davul",
+   "category": "isim",
+   "level": 1,
+   "text": "Tokmakla vurularak çalınan büyük kasnaklı çalgı"
+  },
+  {
+   "word": "gitar",
+   "category": "isim",
+   "level": 1,
+   "text": "Altı telli, parmakla ya da penayla çalınan çalgı"
+  },
+  {
+   "word": "piyano",
+   "category": "isim",
+   "level": 1,
+   "text": "Siyah ve beyaz tuşlara basılarak çalınan büyük çalgı"
+  },
+  {
+   "word": "şarkı",
+   "category": "isim",
+   "level": 1,
+   "text": "Sözleri ezgiyle söylenen müzik parçası"
+  },
+  {
+   "word": "koro",
+   "category": "isim",
+   "level": 1,
+   "text": "Birlikte şarkı söyleyen insan topluluğu"
+  },
+  {
+   "word": "bağlama",
+   "category": "isim",
+   "level": 2,
+   "text": "Türk halk müziğinin uzun saplı temel telli çalgısı"
+  },
+  {
+   "word": "ney",
+   "category": "isim",
+   "level": 2,
+   "text": "Kamıştan yapılan, üflenerek çalınan çalgı"
+  },
+  {
+   "word": "kemençe",
+   "category": "isim",
+   "level": 2,
+   "text": "Yayla çalınan küçük Karadeniz çalgısı"
+  },
+  {
+   "word": "zurna",
+   "category": "isim",
+   "level": 2,
+   "text": "Davulla birlikte çalınan, tiz sesli üflemeli çalgı"
+  },
+  {
+   "word": "türkü",
+   "category": "isim",
+   "level": 2,
+   "text": "Halkın ortak malı olmuş, ezgili halk şiiri"
+  },
+  {
+   "word": "nakarat",
+   "category": "isim",
+   "level": 2,
+   "text": "Şarkıda kıta aralarında yinelenen bölüm"
+  },
+  {
+   "word": "beste",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir müzik yapıtının özgün ezgisi"
+  },
+  {
+   "word": "orkestra",
+   "category": "isim",
+   "level": 2,
+   "text": "Çeşitli çalgıları birlikte çalan büyük topluluk"
+  },
+  {
+   "word": "metronom",
+   "category": "isim",
+   "level": 2,
+   "text": "Çalışırken tempoyu vuruşlarla gösteren aygıt"
+  },
+  {
+   "word": "udi",
+   "category": "isim",
+   "level": 3,
+   "text": "Ud çalan kişi"
+  },
+  {
+   "word": "makam",
+   "category": "isim",
+   "level": 3,
+   "text": "Türk müziğinde ezginin uyduğu perde ve seyir düzeni"
+  },
+  {
+   "word": "akor",
+   "category": "isim",
+   "level": 3,
+   "text": "Üç ya da daha çok notanın birlikte tınlaması"
+  },
+  {
+   "word": "güfte",
+   "category": "isim",
+   "level": 3,
+   "text": "Bestelenmek için yazılmış şarkı sözü"
+  },
+  {
+   "word": "solfej",
+   "category": "isim",
+   "level": 3,
+   "text": "Notaları adlarıyla ve sesiyle okuma çalışması"
+  },
+  {
+   "word": "mızrap",
+   "category": "isim",
+   "level": 3,
+   "text": "Telli çalgıları çalmakta kullanılan küçük araç"
+  },
+  {
+   "word": "perküsyon",
+   "category": "isim",
+   "level": 3,
+   "text": "Vurularak çalınan çalgıların ortak adı"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "ağız birliği etmek",
+   "level": 1,
+   "meaning": "Önceden anlaşıp aynı şeyi söylemek"
+  },
+  {
+   "phrase": "çalıp oynamak",
+   "level": 2,
+   "meaning": "Bir işi kendi başına, dilediği gibi yürütmek"
+  },
+  {
+   "phrase": "davul çalsan duymaz",
+   "level": 2,
+   "meaning": "Çok derin uyuyan ya da çok dalgın olan"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": [
+  {
+   "a": "tiz",
+   "b": "pes"
+  }
+ ]
+}

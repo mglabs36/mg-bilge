@@ -41,7 +41,7 @@ struct UpdateView: View {
     private var status: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
-                OwlView(mood: mood, size: 78)
+                MagicBookView(mood: mood, size: 78)
                 Text(message).font(.karo(.headline)).foregroundColor(.white).fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("guncelleme-durum")
                 Spacer(minLength: 0)
@@ -68,7 +68,7 @@ struct UpdateView: View {
         .background(GameMode.match.palette.gradient, in: Layout.shape(26))
     }
 
-    private var mood: OwlView.Mood {
+    private var mood: MagicBookView.Mood {
         if case .failed = model.phase { return .sad }
         return model.phase == .ready && model.available.isEmpty ? .happy : .calm
     }
@@ -94,10 +94,9 @@ struct UpdateView: View {
     private func newRow(_ pack: PackInfo) -> some View {
         // Bilinmeyen simge adı boş görünmesin.
         let symbol = pack.symbol.flatMap { UIImage(systemName: $0) == nil ? nil : $0 } ?? "book.fill"
-        let palette = GameMode.allCases[abs(pack.id.utf8.reduce(0) { $0 &* 31 &+ Int($1) }) % GameMode.allCases.count].palette
         return HStack(spacing: 14) {
             Image(systemName: symbol).font(.title3.weight(.heavy)).foregroundColor(.white)
-                .frame(width: 50, height: 50).background(palette.gradient, in: Layout.shape(15))
+                .frame(width: 50, height: 50).background(Palette.forID(pack.id).gradient, in: Layout.shape(15))
             VStack(alignment: .leading, spacing: 2) {
                 Text(pack.title).font(.karo(.headline)).foregroundColor(.murekkep)
                 Text(pack.summary).font(.footnote).foregroundColor(.soluk).fixedSize(horizontal: false, vertical: true)

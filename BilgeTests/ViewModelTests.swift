@@ -46,6 +46,7 @@ final class ViewModelTests: XCTestCase {
         let content = ContentStore(base: base ?? resource, directory: directory.appendingPathComponent("paketler"))
         let updates = UpdateService(manifestURL: URL(string: "https://ornek.test/manifest.json")!, fetcher: fetcher, store: content, appVersion: "1.0.0")
         let environment = AppEnvironment(progressStore: ProgressStore(directory: directory), contentStore: content, updates: updates,
+                                         releases: ReleaseService(site: URL(string: "https://ornek.test")!, fetcher: fetcher),
                                          feedback: feedback, defaults: UserDefaults(suiteName: suite)!)
         let app = AppModel(environment: environment, now: { [unowned self] in self.date })
         await app.loadContent()
@@ -210,6 +211,34 @@ final class ViewModelTests: XCTestCase {
         model.check()
         try await wait("Güncel olmalı") { model.phase == .ready }
         XCTAssertTrue(model.available.isEmpty)
+    }
+
+    func testReleaseIsAnnouncedOnlyWhenNewer() async throws {
+        let app = try await makeApp()
+        fetcher.files["surum.json"] = Data(#"{"version":"0.0.1","notes":[]}"#.utf8)
+        await app.checkReleaseQuietly()
+        XCTAssertNil(app.newRelease)
+        fetcher.files["surum.json"] = Data(#"{"version":"99.0.0","notes":["Yeni"]}"#.utf8)
+        await app.checkReleaseQuietly()
+        XCTAssertNil(app.newRelease, "Üç saat dolmadan yeniden bakılmamalı")
+        date += 11_000
+        await app.checkReleaseQuietly()
+        XCTAssertEqual(app.newRelease?.version, "99.0.0")
+    }
+
+    func testQuizUsesOnlyChosenTopic() async throws {
+        let app = try await makeApp()
+        let words = (0..<12).map { i in Meaning(word: "kelime\(i)", category: .noun, level: .easy, text: "anlam \(i)") }
+        let pack = ContentPack(id: "ek", title: "Ek Konu", meanings: words)
+        let store = ContentStore(base: Bundle.main.url(forResource: "temel", withExtension: "json")!, directory: directory.appendingPathComponent("paketler"))
+        let info = PackInfo(id: "ek", version: 1, title: "", summary: "", file: "", bytes: 0, sha256: "")
+        _ = try store.install(try JSONEncoder().encode(pack), expecting: info)
+        await app.loadContent()
+        let model = QuizViewModel(app: app, topicID: "ek")
+        XCTAssertEqual(model.topicTitle, "Ek Konu")
+        model.start()
+        XCTAssertEqual(model.game?.questions.count, 10)
+        XCTAssertTrue(model.game!.questions.allSatisfy { $0.answer.hasPrefix("kelime") })
     }
 
     func testSettingsPersistAndDriveFeedback() async throws {

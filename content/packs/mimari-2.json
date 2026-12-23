@@ -1,0 +1,189 @@
+{
+ "schema": 1,
+ "id": "mimari",
+ "version": 2,
+ "title": "Yapı ve Mimari",
+ "symbol": "building.2.fill",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "balkon kule tuğla tünel çatı"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "harç iskele kiremit mimar sarnıç saçak sütun temel çini"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "avlu bimarhane imaret mihrap pervaz revak"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "çatı",
+   "category": "isim",
+   "level": 1,
+   "text": "Yapıyı üstten örten bölüm"
+  },
+  {
+   "word": "tuğla",
+   "category": "isim",
+   "level": 1,
+   "text": "Kilin pişirilmesiyle yapılan yapı malzemesi"
+  },
+  {
+   "word": "balkon",
+   "category": "isim",
+   "level": 1,
+   "text": "Evin dışa açılan korkuluklu çıkıntısı"
+  },
+  {
+   "word": "kule",
+   "category": "isim",
+   "level": 1,
+   "text": "Dar tabanlı, çok yüksek yapı"
+  },
+  {
+   "word": "tünel",
+   "category": "isim",
+   "level": 1,
+   "text": "Dağın ya da yerin altından geçen yol"
+  },
+  {
+   "word": "sütun",
+   "category": "isim",
+   "level": 2,
+   "text": "Yapıyı taşıyan yuvarlak ve uzun dikme"
+  },
+  {
+   "word": "kiremit",
+   "category": "isim",
+   "level": 2,
+   "text": "Çatıları kaplayan pişmiş toprak levha"
+  },
+  {
+   "word": "temel",
+   "category": "isim",
+   "level": 2,
+   "text": "Yapının toprak altında kalan taşıyıcı bölümü"
+  },
+  {
+   "word": "saçak",
+   "category": "isim",
+   "level": 2,
+   "text": "Çatının duvardan dışarı taşan kenarı"
+  },
+  {
+   "word": "çini",
+   "category": "isim",
+   "level": 2,
+   "text": "Üzeri desenli ve sırlı duvar kaplaması"
+  },
+  {
+   "word": "iskele",
+   "category": "isim",
+   "level": 2,
+   "text": "Yapı işçilerinin üzerinde çalıştığı geçici kuruluş"
+  },
+  {
+   "word": "harç",
+   "category": "isim",
+   "level": 2,
+   "text": "Taş ve tuğlaları birbirine tutturan karışım"
+  },
+  {
+   "word": "mimar",
+   "category": "isim",
+   "level": 2,
+   "text": "Yapıları tasarlayan ve planını çizen kişi"
+  },
+  {
+   "word": "sarnıç",
+   "category": "isim",
+   "level": 2,
+   "text": "Yağmur suyunun biriktirildiği kapalı depo"
+  },
+  {
+   "word": "revak",
+   "category": "isim",
+   "level": 3,
+   "text": "Önü açık, üstü örtülü sütunlu gölgelik"
+  },
+  {
+   "word": "mihrap",
+   "category": "isim",
+   "level": 3,
+   "text": "Camide kıbleyi gösteren oyuk"
+  },
+  {
+   "word": "imaret",
+   "category": "isim",
+   "level": 3,
+   "text": "Yoksullara yemek dağıtılan eski hayır kurumu"
+  },
+  {
+   "word": "bimarhane",
+   "category": "isim",
+   "level": 3,
+   "text": "Osmanlıda hastaların bakıldığı şifa evi"
+  },
+  {
+   "word": "restorasyon",
+   "category": "isim",
+   "level": 3,
+   "text": "Eski yapıyı aslına uygun onarma"
+  },
+  {
+   "word": "avlu",
+   "category": "isim",
+   "level": 3,
+   "text": "Yapıların ortasında ya da önünde üstü açık alan"
+  },
+  {
+   "word": "pervaz",
+   "category": "isim",
+   "level": 3,
+   "text": "Kapı ve pencere kenarını çevreleyen süslü çerçeve"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "temelini atmak",
+   "level": 2,
+   "meaning": "Bir işin başlangıcını yapmak"
+  },
+  {
+   "phrase": "taş üstünde taş bırakmamak",
+   "level": 2,
+   "meaning": "Her yeri yakıp yıkmak"
+  },
+  {
+   "phrase": "duvara konuşmak",
+   "level": 3,
+   "meaning": "Dinlemeyen birine boşuna söz söylemek"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "yapı",
+   "b": "bina"
+  },
+  {
+   "a": "konut",
+   "b": "mesken"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "yapmak",
+   "b": "yıkmak"
+  },
+  {
+   "a": "tavan",
+   "b": "taban"
+  }
+ ]
+}

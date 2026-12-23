@@ -1,0 +1,222 @@
+{
+ "schema": 1,
+ "id": "duygular",
+ "version": 2,
+ "title": "Duygular ve Karakter",
+ "symbol": "face.smiling.fill",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "korku sevinç umut utanç"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "coşku kaygı kıskançlık minnet pişmanlık"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "hayranlık infial melankoli"
+  },
+  {
+   "category": "sifat",
+   "level": 1,
+   "words": "neşeli sabırlı"
+  },
+  {
+   "category": "sifat",
+   "level": 2,
+   "words": "alıngan girişken patavatsız"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "kinci müteessir"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "sevinç",
+   "category": "isim",
+   "level": 1,
+   "text": "İstenen bir şey olunca duyulan coşkulu mutluluk"
+  },
+  {
+   "word": "korku",
+   "category": "isim",
+   "level": 1,
+   "text": "Tehlike karşısında duyulan kaygı"
+  },
+  {
+   "word": "umut",
+   "category": "isim",
+   "level": 1,
+   "text": "İyi bir şey olacağına duyulan güven"
+  },
+  {
+   "word": "utanç",
+   "category": "isim",
+   "level": 1,
+   "text": "Yanlış bir davranıştan ötürü yüz kızarması"
+  },
+  {
+   "word": "neşeli",
+   "category": "sifat",
+   "level": 1,
+   "text": "Yüzü gülen, keyfi yerinde"
+  },
+  {
+   "word": "sabırlı",
+   "category": "sifat",
+   "level": 1,
+   "text": "Zorluk karşısında yakınmadan bekleyebilen"
+  },
+  {
+   "word": "pişmanlık",
+   "category": "isim",
+   "level": 2,
+   "text": "Yaptığı bir işten ötürü duyulan üzüntü"
+  },
+  {
+   "word": "kıskançlık",
+   "category": "isim",
+   "level": 2,
+   "text": "Başkasının sahip olduğunu çekememe duygusu"
+  },
+  {
+   "word": "coşku",
+   "category": "isim",
+   "level": 2,
+   "text": "İçten taşan güçlü sevinç ve istek"
+  },
+  {
+   "word": "kaygı",
+   "category": "isim",
+   "level": 2,
+   "text": "Kötü bir şey olacakmış gibi duyulan tedirginlik"
+  },
+  {
+   "word": "minnet",
+   "category": "isim",
+   "level": 2,
+   "text": "Yapılan iyiliğe karşı duyulan gönül borcu"
+  },
+  {
+   "word": "alıngan",
+   "category": "sifat",
+   "level": 2,
+   "text": "Söylenenlerden kolayca incinen"
+  },
+  {
+   "word": "içine kapanık",
+   "category": "sifat",
+   "level": 2,
+   "text": "Duygularını başkalarıyla paylaşmayan"
+  },
+  {
+   "word": "girişken",
+   "category": "sifat",
+   "level": 2,
+   "text": "Kolay ilişki kuran, iş yapmaktan çekinmeyen"
+  },
+  {
+   "word": "patavatsız",
+   "category": "sifat",
+   "level": 2,
+   "text": "Sözünün nereye varacağını düşünmeden konuşan"
+  },
+  {
+   "word": "melankoli",
+   "category": "isim",
+   "level": 3,
+   "text": "Nedeni belirsiz, sürekli hüzün"
+  },
+  {
+   "word": "infial",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir olaya karşı duyulan toplu ve güçlü kızgınlık"
+  },
+  {
+   "word": "hayranlık",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir şeyi çok beğenmekten doğan duygu"
+  },
+  {
+   "word": "müteessir",
+   "category": "sifat",
+   "level": 3,
+   "text": "Bir olaydan ötürü üzülmüş"
+  },
+  {
+   "word": "vurdumduymaz",
+   "category": "sifat",
+   "level": 3,
+   "text": "Olaylara ilgi göstermeyen, aldırış etmeyen"
+  },
+  {
+   "word": "kinci",
+   "category": "sifat",
+   "level": 3,
+   "text": "Kendisine yapılan kötülüğü unutmayıp öç almak isteyen"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "içi rahat etmek",
+   "level": 1,
+   "meaning": "Kaygısı kalmayıp ferahlamak"
+  },
+  {
+   "phrase": "yüreği ağzına gelmek",
+   "level": 1,
+   "meaning": "Birden çok korkmak"
+  },
+  {
+   "phrase": "gözü arkada kalmak",
+   "level": 2,
+   "meaning": "Bıraktığı şey için kaygılanmak"
+  },
+  {
+   "phrase": "bam teline basmak",
+   "level": 2,
+   "meaning": "Birinin en çok kızdığı konuya dokunmak"
+  },
+  {
+   "phrase": "içine kurt düşmek",
+   "level": 3,
+   "meaning": "Kuşkulanıp tedirgin olmak"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "sevinçli",
+   "b": "neşeli"
+  },
+  {
+   "a": "üzüntü",
+   "b": "keder"
+  },
+  {
+   "a": "öfke",
+   "b": "hiddet"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "umut",
+   "b": "umutsuzluk"
+  },
+  {
+   "a": "alçakgönüllülük",
+   "b": "kibir"
+  },
+  {
+   "a": "sakin",
+   "b": "öfkeli"
+  }
+ ]
+}

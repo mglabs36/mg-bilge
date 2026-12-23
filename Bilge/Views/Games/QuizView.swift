@@ -5,15 +5,20 @@ struct QuizView: View {
     @StateObject private var model: QuizViewModel
     @Environment(\.scenePhase) private var scenePhase
 
-    init(app: AppModel) { _model = StateObject(wrappedValue: QuizViewModel(app: app)) }
+    @EnvironmentObject private var app: AppModel
+
+    init(app: AppModel, topicID: String? = nil) { _model = StateObject(wrappedValue: QuizViewModel(app: app, topicID: topicID)) }
 
     var body: some View {
         GameScaffold(mode: .quiz, title: model.game.map { "\(min($0.index + 1, $0.questions.count)) / \($0.questions.count)" } ?? GameMode.quiz.title,
                      hasProgress: model.hasProgress,
                      hint: model.game?.canUseHint == true ? .init(cost: HintCost.fiftyFifty, title: "İki yanlış şıkkı ele", action: model.hint) : nil,
-                     reward: model.reward, replayTitle: "Yeni tur", replay: model.start) {
+                     reward: model.reward, resultNote: model.topicTitle, replayTitle: "Yeni tur", replay: model.start) {
             if let game = model.game, let question = game.current { board(game, question) } else {
-                StartPanel(mode: .quiz, start: model.start) { DifficultyPicker(level: $model.level) }
+                StartPanel(mode: .quiz, start: model.start) {
+                    TopicPicker(topics: app.installed, selection: $model.topicID)
+                    DifficultyPicker(level: $model.level)
+                }
             }
         }
         .onChange(of: scenePhase) { model.timer.isPaused = $0 != .active }
@@ -101,7 +106,7 @@ struct QuizView: View {
     private func feedback(_ game: QuizGame, _ question: QuizQuestion) -> some View {
         let isRight = game.chosen == question.answer
         return HStack(alignment: .top, spacing: 14) {
-            OwlView(mood: isRight ? .happy : .sad, size: 62)
+            MagicBookView(mood: isRight ? .happy : .sad, size: 62)
             VStack(alignment: .leading, spacing: 4) {
                 Text(isRight ? "Doğru!" : game.chosen == nil ? "Süre doldu" : "Olmadı")
                     .font(.karo(.headline)).foregroundColor(isRight ? .dogru : .mercan)
@@ -110,5 +115,43 @@ struct QuizView: View {
         }
         .panel(color: GameMode.quiz.palette.surface)
         .accessibilityElement(children: .combine)
+    }
+}
+
+/// Bilgi Turu'nda konu seçimi: karışık ya da indirilen paketlerden biri.
+private struct TopicPicker: View {
+    let topics: [InstalledPack]
+    @Binding var selection: String?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Konu").font(.karo(.headline)).foregroundColor(.murekkep)
+            if topics.isEmpty {
+                Text("Tek konuyla oynamak için Ayarlar'dan kelime paketi indir.").font(.subheadline).foregroundColor(.soluk)
+            } else {
+                ScrollViewReader { proxy in
+                    ScrollView(.horizontal, showsIndicators: false) {
+                        HStack(spacing: 10) {
+                            chip("Karışık", "shuffle", nil)
+                            ForEach(topics) { chip($0.title, $0.symbol, $0.id) }
+                        }
+                        .padding(.bottom, 2)
+                    }
+                    .onAppear { proxy.scrollTo(selection ?? "", anchor: .center) }
+                }
+            }
+        }
+    }
+
+    private func chip(_ title: String, _ symbol: String, _ id: String?) -> some View {
+        let isOn = selection == id
+        return Button { withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { selection = id } } label: {
+            Label(title, systemImage: symbol).font(.karo(.subheadline)).lineLimit(1)
+        }
+        .buttonStyle(DepthButtonStyle(face: isOn ? .kehribar : .zemin, edge: isOn ? .kehribarAlt : .cizgi, text: isOn ? .kehribarUstu : .murekkep, corner: 14, minHeight: 46))
+        .fixedSize()
+        .id(id ?? "")
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+        .accessibilityIdentifier("konu-\(id ?? "karisik")")
     }
 }
