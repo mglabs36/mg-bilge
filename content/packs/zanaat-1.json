@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "id": "zanaat",
+ "version": 1,
+ "title": "El Sanatları",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "fırça kil makas nakış çekiç"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "desen hat mozaik rende tezgah vitray zımpara çömlek örs"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "bakraç filigran kirkit savat sedefkar sır tesbih"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "fırça",
+   "category": "isim",
+   "level": 1,
+   "text": "Boya sürmeye yarayan kıllı araç"
+  },
+  {
+   "word": "çekiç",
+   "category": "isim",
+   "level": 1,
+   "text": "Çivi çakmaya yarayan saplı araç"
+  },
+  {
+   "word": "makas",
+   "category": "isim",
+   "level": 1,
+   "text": "İki ağızlı kesme aracı"
+  },
+  {
+   "word": "nakış",
+   "category": "isim",
+   "level": 1,
+   "text": "Kumaşa renkli iplikle işlenen süs"
+  },
+  {
+   "word": "kil",
+   "category": "isim",
+   "level": 1,
+   "text": "Islanınca biçim verilebilen yumuşak toprak"
+  },
+  {
+   "word": "çömlek",
+   "category": "isim",
+   "level": 2,
+   "text": "Topraktan yapılıp fırınlanan kap"
+  },
+  {
+   "word": "tezgah",
+   "category": "isim",
+   "level": 2,
+   "text": "Üzerinde dokuma ya da iş yapılan düzenek"
+  },
+  {
+   "word": "hat",
+   "category": "isim",
+   "level": 2,
+   "text": "Arap harfleriyle güzel yazı yazma sanatı"
+  },
+  {
+   "word": "örs",
+   "category": "isim",
+   "level": 2,
+   "text": "Demircinin üzerinde metal dövdüğü ağır demir"
+  },
+  {
+   "word": "rende",
+   "category": "isim",
+   "level": 2,
+   "text": "Tahtayı pürüzsüz yapan marangoz aracı"
+  },
+  {
+   "word": "zımpara",
+   "category": "isim",
+   "level": 2,
+   "text": "Yüzeyleri düzelten pürüzlü kağıt"
+  },
+  {
+   "word": "mozaik",
+   "category": "isim",
+   "level": 2,
+   "text": "Küçük renkli taşları dizerek yapılan resim"
+  },
+  {
+   "word": "vitray",
+   "category": "isim",
+   "level": 2,
+   "text": "Renkli cam parçalarıyla yapılan süsleme"
+  },
+  {
+   "word": "desen",
+   "category": "isim",
+   "level": 2,
+   "text": "Yüzeyi süsleyen çizgi ve şekil düzeni"
+  },
+  {
+   "word": "sedefkar",
+   "category": "isim",
+   "level": 3,
+   "text": "Ahşabı deniz kabuğu parçalarıyla süsleyen usta"
+  },
+  {
+   "word": "sır",
+   "category": "isim",
+   "level": 3,
+   "text": "Çömleğin üzerine sürülen cam gibi parlak tabaka"
+  },
+  {
+   "word": "bakraç",
+   "category": "isim",
+   "level": 3,
+   "text": "Bakırdan yapılan küçük kova"
+  },
+  {
+   "word": "kirkit",
+   "category": "isim",
+   "level": 3,
+   "text": "Halı dokurken ilmekleri sıkıştıran dişli araç"
+  },
+  {
+   "word": "tesbih",
+   "category": "isim",
+   "level": 3,
+   "text": "İpe dizili taneleri çekilen dizi"
+  },
+  {
+   "word": "savat",
+   "category": "isim",
+   "level": 3,
+   "text": "Gümüş üzerine kara kurşunla yapılan süsleme"
+  },
+  {
+   "word": "filigran",
+   "category": "isim",
+   "level": 3,
+   "text": "Kağıdın ışığa tutulunca görünen izi"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "el emeği göz nuru",
+   "level": 2,
+   "meaning": "Büyük özen ve sabırla elde yapılmış şey"
+  },
+  {
+   "phrase": "kılına dokunmamak",
+   "level": 2,
+   "meaning": "Hiçbir zarar vermemek"
+  },
+  {
+   "phrase": "ince iş yapmak",
+   "level": 3,
+   "meaning": "Bir işi titizlikle ve ustaca yürütmek"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": []
+}

@@ -1,0 +1,25 @@
+# Sahne ve Sinema | theatermasks.fill | Perde açılıyor: tiyatro ve film dili.
+T|1|isim|perde|Sahneyi seyirciden ayıran büyük kumaş
+T|1|isim|kostüm|Oyuncunun rolüne uygun olarak giydiği kıyafet
+T|1|isim|yönetmen|Film ya da oyunun çekimini ve oyuncuları yöneten kişi
+T|1|isim|seyirci|Bir gösteriyi izleyen kişi
+T|1|isim|alkış|Beğeniyi belirtmek için elleri birbirine vurma
+T|2|isim|senaryo|Filmin sahnelerini ve konuşmalarını içeren yazılı metin
+T|2|isim|dublör|Tehlikeli sahnelerde oyuncunun yerine geçen kişi
+T|2|isim|fragman|Filmi tanıtmak için hazırlanan kısa görüntüler
+T|2|isim|dekor|Sahnede olayın geçtiği yeri canlandıran düzenleme
+T|2|isim|kulis|Oyuncuların sahneye çıkmadan beklediği arka bölüm
+T|2|isim|prova|Gösteriden önce yapılan hazırlık çalışması
+T|2|isim|komedi|İzleyiciyi güldürmeyi amaçlayan oyun
+T|2|isim|trajedi|Acıklı olayları işleyen, kötü sonla biten oyun
+T|2|isim|figüran|Kalabalık sahnelerde konuşmadan görünen kişi
+T|3|isim|suflör|Oyuncuya unuttuğu sözü fısıldayan görevli
+T|3|isim|meddah|Tek başına taklitler yaparak öykü anlatan geleneksel sanatçı
+T|3|isim|karagöz|Deriden tasvirlerle perdede oynatılan gölge oyunu
+T|3|isim|pandomim|Söz kullanmadan yalnızca hareketle anlatım
+T|3|isim|replik|Oyuncunun karşısındakine söylediği söz
+T|3|isim|jenerik|Filmde emeği geçenlerin adlarının aktığı bölüm
+T|3|isim|matine|Gündüz saatlerinde yapılan gösterim
+D|1|rol yapmak|Gerçek duygusunu gizleyip başka türlü davranmak
+D|2|sahneden çekilmek|Etkin olduğu işi bırakıp geri plana geçmek
+D|3|perde arkasından yönetmek|Kendini göstermeden işleri yönlendirmek

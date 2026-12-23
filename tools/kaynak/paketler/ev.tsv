@@ -1,0 +1,28 @@
+# Ev ve Eşya | house.fill | Odalar, eşyalar ve ev işleri.
+T|1|isim|yastık|Yatarken başın altına konan yumuşak eşya
+T|1|isim|süpürge|Yerdeki tozu ve çöpü toplamaya yarayan araç
+T|1|isim|perde|Pencereye asılan ve ışığı kesen örtü
+T|1|isim|koltuk|Kolları olan rahat oturma eşyası
+T|1|isim|halı|Yere serilen, yünden dokunmuş kalın yaygı
+T|1|isim|musluk|Suyun akışını açıp kapayan araç
+T|2|isim|avize|Tavandan sarkan süslü aydınlatma aracı
+T|2|isim|çekmece|Masada ya da dolapta öne çekilerek açılan göz
+T|2|isim|kiler|Yiyeceklerin saklandığı küçük oda
+T|2|isim|sandık|Çeyiz ve eşya konan kapaklı büyük kutu
+T|2|isim|menteşe|Kapının açılıp kapanmasını sağlayan metal parça
+T|2|isim|süzgeç|Sıvıyı katıdan ayıran delikli kap
+T|2|isim|vantilatör|Pervanesiyle hava akımı oluşturan aygıt
+T|2|isim|şömine|Odanın duvarında, odun yakılan süslü ocak
+T|2|isim|sehpa|Üzerine küçük eşya konan alçak masa
+T|3|isim|maşrapa|Su içmeye yarayan kulplu metal kap
+T|3|isim|konsol|Üzerine ayna ve süs eşyası konan dar masa
+T|3|isim|sürahi|Sofrada su konan uzun boyunlu cam kap
+T|3|isim|mandal|İpe asılan çamaşırı tutturan kıskaç
+T|3|isim|tırabzan|Merdivende tutunmaya yarayan korkuluk
+T|3|isim|sofa|Eski evlerde odaların açıldığı geniş orta alan
+D|1|ev bark sahibi olmak|Evlenip kendi düzenini kurmak
+D|2|evdeki hesap çarşıya uymamak|Yapılan plan gerçek koşullarda tutmamak
+D|2|kapı gibi|İri yapılı ya da çok sağlam
+D|3|eşiğini aşındırmak|Bir yere çok sık gidip gelmek
+Z|döşemek|boşaltmak
+Z|içeri|dışarı

@@ -1,0 +1,32 @@
+# Mutfak ve Sofra | fork.knife | Yemekler, araçlar ve sofra kültürü.
+T|1|isim|tencere|İçinde yemek pişirilen derin ve kapaklı kap
+T|1|isim|kepçe|Sulu yemek dağıtmaya yarayan uzun saplı derin kaşık
+T|1|isim|oklava|Hamur açmakta kullanılan ince uzun değnek
+T|1|isim|simit|Halka biçiminde, üzeri susamlı fırın ürünü
+T|1|isim|baharat|Yemeğe tat ve koku veren kurutulmuş bitkisel madde
+T|1|isim|yoğurt|Mayalanmış sütten elde edilen koyu kıvamlı besin
+T|2|isim|rende|Peynir ve sebzeyi ince ince ufalayan delikli araç
+T|2|isim|havan|İçinde sarımsak, baharat gibi şeylerin dövüldüğü kap
+T|2|isim|turşu|Tuzlu ya da sirkeli suda bekletilmiş sebze
+T|2|isim|pekmez|Üzüm suyunun kaynatılıp koyulaştırılmasıyla yapılan tatlı besin
+T|2|isim|tarhana|Yoğurt, un ve sebzeyle hazırlanıp kurutulan çorbalık
+T|2|isim|bulgur|Kaynatılıp kurutulduktan sonra kırılmış buğday
+T|2|isim|sahur|Oruç tutanların gün doğmadan yediği yemek
+T|2|isim|garnitür|Ana yemeğin yanında sunulan sebze ya da ek yiyecek
+T|2|fiil|haşlamak|Yiyeceği kaynar suda pişirmek
+T|2|fiil|kavurmak|Yiyeceği az yağla karıştırarak pişirmek
+T|3|isim|sini|Üzerinde yemek yenen büyük yuvarlak tepsi
+T|3|isim|sahan|İçinde yumurta pişirilen kulplu yayvan küçük kap
+T|3|isim|lokum|Nişasta ve şekerle yapılan, küp kesilmiş yumuşak şekerleme
+T|3|isim|kaymak|Sütün yüzünde toplanan yağlı koyu tabaka
+T|3|isim|meze|Sofrada ana yemekten önce azar azar yenen yiyecek
+T|3|sifat|kekremsi|Hafif acı ve ekşi arası, ağız buran tatta olan
+D|1|tadı damağında kalmak|Bir yiyeceğin ya da anın hoşluğunu unutamamak
+D|2|ekmeğine yağ sürmek|İstemeden birinin işine yarayacak biçimde davranmak
+D|2|çorbada tuzu bulunmak|Ortak bir işe az da olsa katkı yapmak
+D|2|tuz biber ekmek|Zaten kötü olan bir durumu daha da ağırlaştırmak
+D|3|pişmiş aşa su katmak|Yoluna girmiş bir işi bozmak
+E|aşçı|ahçı
+E|yemek|aş
+Z|tuzlu|tuzsuz
+Z|pişmiş|çiğ

@@ -1,0 +1,29 @@
+# Meslekler | briefcase.fill | Dünün ve bugünün meslekleri.
+T|1|isim|itfaiyeci|Yangınları söndüren görevli
+T|1|isim|fırıncı|Ekmek pişirip satan kişi
+T|1|isim|berber|Saç ve sakal kesen kişi
+T|1|isim|çiftçi|Toprağı işleyip ürün yetiştiren kişi
+T|1|isim|hemşire|Hekime yardım eden, hastalara bakan sağlık çalışanı
+T|1|isim|pilot|Uçağı kullanan kişi
+T|2|isim|marangoz|Ağaçtan eşya yapan usta
+T|2|isim|tesisatçı|Su ve ısıtma borularını döşeyen usta
+T|2|isim|veteriner|Hayvanları iyileştiren hekim
+T|2|isim|tercüman|Konuşmayı bir dilden ötekine aktaran kişi
+T|2|isim|muhasebeci|Bir iş yerinin gelir ve gider kayıtlarını tutan kişi
+T|2|isim|kaptan köşkü|Geminin yönetildiği yüksek bölüm
+T|2|isim|gazeteci|Haber toplayıp yazan meslek insanı
+T|2|isim|kütüphaneci|Kitapları düzenleyip okura sunan görevli
+T|2|isim|bekçi|Bir yeri özellikle geceleri koruyan görevli
+T|3|isim|nalbant|Atların ayağına nal çakan usta
+T|3|isim|kalaycı|Bakır kapları kalayla parlatan usta
+T|3|isim|semerci|Yük hayvanlarına semer yapan usta
+T|3|isim|hallaç|Yün ve pamuğu yayla kabartan kişi
+T|3|isim|değirmenci|Tahılı öğütüp un yapan kişi
+T|3|isim|aktar|Baharat, bitki ve ev ilacı satan esnaf
+D|1|ustasından öğrenmek|Bir işi en iyi bilenden bellemek
+D|2|altın bilezik|Kişiye her zaman para kazandıracak meslek
+D|3|ne iş olsa yapmak|Belirli bir uzmanlığı olmadan her işe girmek
+E|işçi|emekçi
+E|çevirmen|mütercim
+Z|usta|acemi
+Z|işveren|işçi

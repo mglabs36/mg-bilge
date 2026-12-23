@@ -1,0 +1,231 @@
+{
+ "schema": 1,
+ "id": "zit-anlam",
+ "version": 1,
+ "title": "Zıt Anlam Hazinesi",
+ "words": [
+  {
+   "category": "fiil",
+   "level": 2,
+   "words": "ayrılmak barışmak bağlamak birleşmek gerilemek ilerlemek inmek itmek küsmek kısaltmak tüketmek uzaklaşmak uzatmak yaklaşmak çekmek çözmek çıkmak üretmek"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "acemi aktif aleyhte amatör ast aydın açılış basit bağımlı bağımsız bilinçli bilinçsiz bol cahil derin dik dinamik dolaylı doğrudan doğum düşüş dış dışbükey efendi esnek galip gevşek geçici gizli gurbet görünen günah hain haklı haksız hantal hüzün ilk içbükey kalabalık kaliteli kalitesiz kapanış karmaşık katı konuşkan köle kıt kıvrak lehte maddi manevi mağlup neşe opak pasif sadık saydam sağ sevap sol son statik suskun sürekli sıkı sıla takdir teklik tenha usta uyumlu uyumsuz uğurlu uğursuz yatık yergi yükseliş yüzeysel zayıf çokluk ölüm üst şişman"
+  }
+ ],
+ "meanings": [],
+ "idioms": [],
+ "synonyms": [],
+ "antonyms": [
+  {
+   "a": "acemi",
+   "b": "usta"
+  },
+  {
+   "a": "aktif",
+   "b": "pasif"
+  },
+  {
+   "a": "amatör",
+   "b": "profesyonel"
+  },
+  {
+   "a": "ast",
+   "b": "üst"
+  },
+  {
+   "a": "aydın",
+   "b": "cahil"
+  },
+  {
+   "a": "ayrılmak",
+   "b": "birleşmek"
+  },
+  {
+   "a": "bağımlı",
+   "b": "bağımsız"
+  },
+  {
+   "a": "barışmak",
+   "b": "küsmek"
+  },
+  {
+   "a": "basit",
+   "b": "karmaşık"
+  },
+  {
+   "a": "bilinçli",
+   "b": "bilinçsiz"
+  },
+  {
+   "a": "bol",
+   "b": "kıt"
+  },
+  {
+   "a": "çözmek",
+   "b": "bağlamak"
+  },
+  {
+   "a": "dik",
+   "b": "yatık"
+  },
+  {
+   "a": "dinamik",
+   "b": "statik"
+  },
+  {
+   "a": "dolaylı",
+   "b": "doğrudan"
+  },
+  {
+   "a": "efendi",
+   "b": "köle"
+  },
+  {
+   "a": "esnek",
+   "b": "katı"
+  },
+  {
+   "a": "galip",
+   "b": "mağlup"
+  },
+  {
+   "a": "gerilemek",
+   "b": "ilerlemek"
+  },
+  {
+   "a": "görünen",
+   "b": "gizli"
+  },
+  {
+   "a": "gurbet",
+   "b": "sıla"
+  },
+  {
+   "a": "haklı",
+   "b": "haksız"
+  },
+  {
+   "a": "hüzün",
+   "b": "neşe"
+  },
+  {
+   "a": "içbükey",
+   "b": "dışbükey"
+  },
+  {
+   "a": "iç",
+   "b": "dış"
+  },
+  {
+   "a": "ilk",
+   "b": "son"
+  },
+  {
+   "a": "inmek",
+   "b": "çıkmak"
+  },
+  {
+   "a": "itmek",
+   "b": "çekmek"
+  },
+  {
+   "a": "kaliteli",
+   "b": "kalitesiz"
+  },
+  {
+   "a": "kalabalık",
+   "b": "tenha"
+  },
+  {
+   "a": "kapanış",
+   "b": "açılış"
+  },
+  {
+   "a": "kısaltmak",
+   "b": "uzatmak"
+  },
+  {
+   "a": "kıvrak",
+   "b": "hantal"
+  },
+  {
+   "a": "lehte",
+   "b": "aleyhte"
+  },
+  {
+   "a": "maddi",
+   "b": "manevi"
+  },
+  {
+   "a": "ölüm",
+   "b": "doğum"
+  },
+  {
+   "a": "sağ",
+   "b": "sol"
+  },
+  {
+   "a": "sadık",
+   "b": "hain"
+  },
+  {
+   "a": "saydam",
+   "b": "opak"
+  },
+  {
+   "a": "sevap",
+   "b": "günah"
+  },
+  {
+   "a": "sıkı",
+   "b": "gevşek"
+  },
+  {
+   "a": "suskun",
+   "b": "konuşkan"
+  },
+  {
+   "a": "sürekli",
+   "b": "geçici"
+  },
+  {
+   "a": "şişman",
+   "b": "zayıf"
+  },
+  {
+   "a": "takdir",
+   "b": "yergi"
+  },
+  {
+   "a": "teklik",
+   "b": "çokluk"
+  },
+  {
+   "a": "tüketmek",
+   "b": "üretmek"
+  },
+  {
+   "a": "uğurlu",
+   "b": "uğursuz"
+  },
+  {
+   "a": "uyumlu",
+   "b": "uyumsuz"
+  },
+  {
+   "a": "yaklaşmak",
+   "b": "uzaklaşmak"
+  },
+  {
+   "a": "yükseliş",
+   "b": "düşüş"
+  },
+  {
+   "a": "yüzeysel",
+   "b": "derin"
+  }
+ ]
+}

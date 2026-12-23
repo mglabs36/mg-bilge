@@ -1,0 +1,29 @@
+# Hukuk ve Devlet | scalemass.fill | Mahkeme, meclis ve hak sözcükleri.
+T|1|isim|yasa|Devletin koyduğu, herkesin uyması gereken kural
+T|1|isim|mahkeme|Davalara bakılan ve karar verilen yer
+T|1|isim|ceza|Suç işleyene uygulanan yaptırım
+T|1|isim|seçim|Oy vererek yöneticileri belirleme işi
+T|2|isim|sanık|Suç işlediği savıyla yargılanan kişi
+T|2|isim|davacı|Hakkını aramak için dava açan kişi
+T|2|isim|savcı|Kamu adına suçu soruşturup dava açan görevli
+T|2|isim|kefalet|Birinin borcu ya da davranışı için güvence olma
+T|2|isim|vekalet|Birine kendi adına iş yapma yetkisi verme
+T|2|isim|anayasa|Devletin temel düzenini belirleyen en üst yasa
+T|2|isim|tazminat|Verilen zarara karşılık ödenen para
+T|2|isim|beraat|Yargılanan kişinin suçsuz bulunması
+T|2|isim|vasiyet|Kişinin ölümünden sonrası için bıraktığı istek
+T|2|isim|müzakere|Bir konuyu anlaşmak için karşılıklı görüşme
+T|3|isim|içtihat|Mahkeme kararlarıyla oluşan yol gösterici yorum
+T|3|isim|temyiz|Kararın üst mahkemede yeniden incelenmesini isteme
+T|3|isim|iddianame|Savcının suçlamaları yazdığı resmi belge
+T|3|sifat|ihtiyati|Önlem olarak yapılan
+T|3|isim|mülkiyet|Bir şeyin sahibi olma hakkı
+T|3|isim|egemenlik|Devletin kendi ülkesinde en üstün güç olması
+T|3|isim|referandum|Bir konunun doğrudan halkın oyuna sunulması
+D|2|adalet yerini bulmak|Haklı olanın hakkını sonunda alması
+D|3|suçüstü yakalamak|Birini suçu işlerken ele geçirmek
+E|suçsuz|masum
+E|sözleşme|kontrat
+E|egemenlik|hakimiyet
+Z|suçlu|suçsuz
+Z|haklı|haksız

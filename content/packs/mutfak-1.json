@@ -1,0 +1,214 @@
+{
+ "schema": 1,
+ "id": "mutfak",
+ "version": 1,
+ "title": "Mutfak ve Sofra",
+ "words": [
+  {
+   "category": "fiil",
+   "level": 2,
+   "words": "haşlamak kavurmak"
+  },
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "baharat kepçe oklava simit tencere yoğurt"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "bulgur garnitür havan pekmez rende sahur tarhana turşu"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "kaymak lokum meze sahan sini"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "kekremsi"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "tencere",
+   "category": "isim",
+   "level": 1,
+   "text": "İçinde yemek pişirilen derin ve kapaklı kap"
+  },
+  {
+   "word": "kepçe",
+   "category": "isim",
+   "level": 1,
+   "text": "Sulu yemek dağıtmaya yarayan uzun saplı derin kaşık"
+  },
+  {
+   "word": "oklava",
+   "category": "isim",
+   "level": 1,
+   "text": "Hamur açmakta kullanılan ince uzun değnek"
+  },
+  {
+   "word": "simit",
+   "category": "isim",
+   "level": 1,
+   "text": "Halka biçiminde, üzeri susamlı fırın ürünü"
+  },
+  {
+   "word": "baharat",
+   "category": "isim",
+   "level": 1,
+   "text": "Yemeğe tat ve koku veren kurutulmuş bitkisel madde"
+  },
+  {
+   "word": "yoğurt",
+   "category": "isim",
+   "level": 1,
+   "text": "Mayalanmış sütten elde edilen koyu kıvamlı besin"
+  },
+  {
+   "word": "rende",
+   "category": "isim",
+   "level": 2,
+   "text": "Peynir ve sebzeyi ince ince ufalayan delikli araç"
+  },
+  {
+   "word": "havan",
+   "category": "isim",
+   "level": 2,
+   "text": "İçinde sarımsak, baharat gibi şeylerin dövüldüğü kap"
+  },
+  {
+   "word": "turşu",
+   "category": "isim",
+   "level": 2,
+   "text": "Tuzlu ya da sirkeli suda bekletilmiş sebze"
+  },
+  {
+   "word": "pekmez",
+   "category": "isim",
+   "level": 2,
+   "text": "Üzüm suyunun kaynatılıp koyulaştırılmasıyla yapılan tatlı besin"
+  },
+  {
+   "word": "tarhana",
+   "category": "isim",
+   "level": 2,
+   "text": "Yoğurt, un ve sebzeyle hazırlanıp kurutulan çorbalık"
+  },
+  {
+   "word": "bulgur",
+   "category": "isim",
+   "level": 2,
+   "text": "Kaynatılıp kurutulduktan sonra kırılmış buğday"
+  },
+  {
+   "word": "sahur",
+   "category": "isim",
+   "level": 2,
+   "text": "Oruç tutanların gün doğmadan yediği yemek"
+  },
+  {
+   "word": "garnitür",
+   "category": "isim",
+   "level": 2,
+   "text": "Ana yemeğin yanında sunulan sebze ya da ek yiyecek"
+  },
+  {
+   "word": "haşlamak",
+   "category": "fiil",
+   "level": 2,
+   "text": "Yiyeceği kaynar suda pişirmek"
+  },
+  {
+   "word": "kavurmak",
+   "category": "fiil",
+   "level": 2,
+   "text": "Yiyeceği az yağla karıştırarak pişirmek"
+  },
+  {
+   "word": "sini",
+   "category": "isim",
+   "level": 3,
+   "text": "Üzerinde yemek yenen büyük yuvarlak tepsi"
+  },
+  {
+   "word": "sahan",
+   "category": "isim",
+   "level": 3,
+   "text": "İçinde yumurta pişirilen kulplu yayvan küçük kap"
+  },
+  {
+   "word": "lokum",
+   "category": "isim",
+   "level": 3,
+   "text": "Nişasta ve şekerle yapılan, küp kesilmiş yumuşak şekerleme"
+  },
+  {
+   "word": "kaymak",
+   "category": "isim",
+   "level": 3,
+   "text": "Sütün yüzünde toplanan yağlı koyu tabaka"
+  },
+  {
+   "word": "meze",
+   "category": "isim",
+   "level": 3,
+   "text": "Sofrada ana yemekten önce azar azar yenen yiyecek"
+  },
+  {
+   "word": "kekremsi",
+   "category": "sifat",
+   "level": 3,
+   "text": "Hafif acı ve ekşi arası, ağız buran tatta olan"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "tadı damağında kalmak",
+   "level": 1,
+   "meaning": "Bir yiyeceğin ya da anın hoşluğunu unutamamak"
+  },
+  {
+   "phrase": "ekmeğine yağ sürmek",
+   "level": 2,
+   "meaning": "İstemeden birinin işine yarayacak biçimde davranmak"
+  },
+  {
+   "phrase": "çorbada tuzu bulunmak",
+   "level": 2,
+   "meaning": "Ortak bir işe az da olsa katkı yapmak"
+  },
+  {
+   "phrase": "tuz biber ekmek",
+   "level": 2,
+   "meaning": "Zaten kötü olan bir durumu daha da ağırlaştırmak"
+  },
+  {
+   "phrase": "pişmiş aşa su katmak",
+   "level": 3,
+   "meaning": "Yoluna girmiş bir işi bozmak"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "aşçı",
+   "b": "ahçı"
+  },
+  {
+   "a": "yemek",
+   "b": "aş"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "tuzlu",
+   "b": "tuzsuz"
+  },
+  {
+   "a": "pişmiş",
+   "b": "çiğ"
+  }
+ ]
+}

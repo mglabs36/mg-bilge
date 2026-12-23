@@ -1,0 +1,30 @@
+# Giyim ve Takı | tshirt.fill | Kumaşlar, giysiler ve takılar.
+T|1|isim|kazak|Yünden örülen, baştan geçirilerek giyilen üst giysi
+T|1|isim|eldiven|Eli soğuktan ya da kirden koruyan giyecek
+T|1|isim|kemer|Pantolonun düşmesini önleyen bel kuşağı
+T|1|isim|küpe|Kulağa takılan süs eşyası
+T|1|isim|terlik|Evde giyilen hafif ayakkabı
+T|1|isim|fermuar|Dişleri birbirine geçerek açılıp kapanan bağlama düzeni
+T|2|isim|terzi|Giysi biçen ve diken kişi
+T|2|isim|kadife|Yüzü kısa ve sık tüylü yumuşak kumaş
+T|2|isim|ipek|Bir böceğin kozasından elde edilen parlak lif
+T|2|isim|gerdanlık|Boyna takılan değerli süs
+T|2|isim|bilezik|Kola takılan halka biçimli takı
+T|2|isim|yelek|Kolsuz üst giysisi
+T|2|isim|manto|Kadınların soğukta giydiği uzun üst giysi
+T|2|isim|prova|Dikilen giysiyi bitmeden üzerinde deneme
+T|3|isim|kaftan|Eskiden giyilen, uzun ve süslü üst giysi
+T|3|isim|yemeni|Başa bağlanan, kalıpla basılmış ince kumaş
+T|3|isim|oya|İğne ya da tığla yapılan ince dantel işi
+T|3|isim|cepken|Kolları yırtmaçlı, işlemeli kısa ceket
+T|3|isim|astar|Giysinin iç yüzüne dikilen ince kumaş
+T|3|isim|kakma|Ahşap ya da metal içine başka madde gömerek süsleme
+T|3|isim|çarık|Ham deriden yapılan bağcıklı köy ayakkabısı
+D|1|iki dirhem bir çekirdek|Çok şık ve özenli giyinmiş
+D|2|kırk yamalı bohça|Birbirine uymayan parçalardan oluşan şey
+D|2|dikiş tutturamamak|Hiçbir işte uzun süre kalamamak
+D|3|üstüne tüy dikmek|Kötü bir durumu daha da kötü yapacak bir şey eklemek
+E|giysi|elbise
+E|gerdanlık|kolye
+Z|bol|dar
+Z|giymek|çıkarmak

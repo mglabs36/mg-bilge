@@ -1,0 +1,29 @@
+# Para ve Ticaret | banknote.fill | Alışverişten piyasaya para sözcükleri.
+T|1|isim|fatura|Satılan malın ya da hizmetin tutarını gösteren belge
+T|1|isim|indirim|Fiyatta yapılan düşürme
+T|1|isim|banka|Para yatırma, çekme ve kredi işlerinin yapıldığı kurum
+T|1|isim|borç|Geri verilmek üzere alınan para
+T|1|isim|müşteri|Mal ya da hizmet satın alan kişi
+T|2|isim|enflasyon|Fiyatların sürekli artmasıyla paranın değer yitirmesi
+T|2|isim|bütçe|Gelir ve giderleri önceden gösteren plan
+T|2|isim|taksit|Borcun belirli aralıklarla ödenen parçalarından biri
+T|2|isim|kapora|Alışverişin kesinleşmesi için önceden verilen para
+T|2|isim|iflas|Borçlarını ödeyemez duruma düşme
+T|2|isim|toptancı|Malı büyük miktarlarda satan tüccar
+T|2|isim|döviz|Yabancı ülkelerin parası
+T|2|isim|tasarruf|Harcamayı kısıp para ya da kaynak biriktirme
+T|2|isim|ihale|İşi en uygun teklifi verene bırakma yöntemi
+T|3|isim|konkordato|Borçlunun alacaklılarla ödeme planında anlaşması
+T|3|isim|amortisman|Malın yıpranma payının yıllara bölünmesi
+T|3|isim|mahsup|Borç ve alacağı karşılıklı düşme
+T|3|isim|resesyon|Ekonominin bir süre küçülmesi, durgunluk
+T|3|isim|ciro|İşletmenin belirli sürede yaptığı toplam satış tutarı
+T|3|isim|senet|Borcu ve ödeme tarihini gösteren imzalı belge
+T|3|isim|tekel|Bir malın üretim ya da satışının tek elde toplanması
+D|1|bedavaya getirmek|Bir şeyi para ödemeden elde etmek
+D|2|eli dar olmak|Para sıkıntısı çekmek
+D|2|kemerleri sıkmak|Giderleri kısıp tutumlu yaşamak
+D|3|borç gırtlağa çıkmak|Ödenemeyecek kadar çok borçlanmak
+E|ücret|bedel
+Z|alacak|borç
+Z|peşin|veresiye

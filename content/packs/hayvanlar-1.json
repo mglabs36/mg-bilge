@@ -1,0 +1,210 @@
+{
+ "schema": 1,
+ "id": "hayvanlar",
+ "version": 1,
+ "title": "Hayvanlar Alemi",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "ahtapot kaplumbağa kirpi leylek penguen yarasa zürafa"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "akrep bukalemun kanguru kartal kuluçka kunduz sürüngen tırtıl"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "doru enik malak samur turna vaşak"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "zürafa",
+   "category": "isim",
+   "level": 1,
+   "text": "Uzun boynuyla ağaç yapraklarını yiyen Afrika memelisi"
+  },
+  {
+   "word": "kaplumbağa",
+   "category": "isim",
+   "level": 1,
+   "text": "Sert kabuğuna çekilebilen, yavaş yürüyen sürüngen"
+  },
+  {
+   "word": "yarasa",
+   "category": "isim",
+   "level": 1,
+   "text": "Uçabilen, gece avlanan tek memeli"
+  },
+  {
+   "word": "penguen",
+   "category": "isim",
+   "level": 1,
+   "text": "Uçamayan ama çok iyi yüzen soğuk iklim kuşu"
+  },
+  {
+   "word": "kirpi",
+   "category": "isim",
+   "level": 1,
+   "text": "Sırtı dikenlerle kaplı küçük memeli"
+  },
+  {
+   "word": "ahtapot",
+   "category": "isim",
+   "level": 1,
+   "text": "Sekiz kollu, mürekkep püskürten deniz canlısı"
+  },
+  {
+   "word": "leylek",
+   "category": "isim",
+   "level": 1,
+   "text": "Baharda gelen, uzun gagalı ve uzun bacaklı göçmen kuş"
+  },
+  {
+   "word": "bukalemun",
+   "category": "isim",
+   "level": 2,
+   "text": "Rengini çevresine göre değiştirebilen sürüngen"
+  },
+  {
+   "word": "kunduz",
+   "category": "isim",
+   "level": 2,
+   "text": "Kemirdiği ağaçlarla akarsuda baraj kuran memeli"
+  },
+  {
+   "word": "kartal",
+   "category": "isim",
+   "level": 2,
+   "text": "Keskin gözlü, güçlü pençeli yırtıcı kuş"
+  },
+  {
+   "word": "akrep",
+   "category": "isim",
+   "level": 2,
+   "text": "Kuyruğunun ucunda zehirli iğnesi olan eklem bacaklı"
+  },
+  {
+   "word": "kanguru",
+   "category": "isim",
+   "level": 2,
+   "text": "Yavrusunu karnındaki kesede taşıyan Avustralya memelisi"
+  },
+  {
+   "word": "tırtıl",
+   "category": "isim",
+   "level": 2,
+   "text": "Kelebeğe dönüşmeden önceki kurtçuk evresi"
+  },
+  {
+   "word": "kuluçka",
+   "category": "isim",
+   "level": 2,
+   "text": "Kuşun yumurtaları ısıtarak yavru çıkmasını beklemesi"
+  },
+  {
+   "word": "sürüngen",
+   "category": "isim",
+   "level": 2,
+   "text": "Vücudu pullu, soğukkanlı omurgalı hayvan sınıfı"
+  },
+  {
+   "word": "vaşak",
+   "category": "isim",
+   "level": 3,
+   "text": "Kulak uçları püsküllü yabani kedi"
+  },
+  {
+   "word": "samur",
+   "category": "isim",
+   "level": 3,
+   "text": "Kürkü çok değerli küçük etobur memeli"
+  },
+  {
+   "word": "doru",
+   "category": "isim",
+   "level": 3,
+   "text": "Gövdesi kızıl, yelesi ve kuyruğu kara at"
+  },
+  {
+   "word": "enik",
+   "category": "isim",
+   "level": 3,
+   "text": "Kedi ya da köpek gibi etoburların yavrusu"
+  },
+  {
+   "word": "malak",
+   "category": "isim",
+   "level": 3,
+   "text": "Mandanın yavrusu"
+  },
+  {
+   "word": "turna",
+   "category": "isim",
+   "level": 3,
+   "text": "Toplu halde göç eden, uzun boyunlu zarif kuş"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "karınca kararınca",
+   "level": 1,
+   "meaning": "Elinden geldiği kadar, gücü ölçüsünde"
+  },
+  {
+   "phrase": "kedi gibi dört ayak üstüne düşmek",
+   "level": 1,
+   "meaning": "Zor durumdan zarar görmeden kurtulmak"
+  },
+  {
+   "phrase": "tilki gibi olmak",
+   "level": 1,
+   "meaning": "Çok kurnaz davranmak"
+  },
+  {
+   "phrase": "keçileri kaçırmak",
+   "level": 2,
+   "meaning": "Akıl sağlığını yitirecek kadar bunalmak"
+  },
+  {
+   "phrase": "kuş beyinli",
+   "level": 2,
+   "meaning": "Akılsız, düşünmeden davranan"
+  },
+  {
+   "phrase": "horozlanmak",
+   "level": 2,
+   "meaning": "Kabadayıca, meydan okur gibi davranmak"
+  },
+  {
+   "phrase": "kaz gelecek yerden tavuk esirgenmez",
+   "level": 2,
+   "meaning": "Büyük kazanç beklenen yerde küçük giderden kaçınılmaz"
+  },
+  {
+   "phrase": "aslan payı",
+   "level": 3,
+   "meaning": "Bölüşülen şeyin en büyük bölümü"
+  },
+  {
+   "phrase": "timsah gözyaşları",
+   "level": 3,
+   "meaning": "İçten olmayan, yalancı üzüntü"
+  },
+  {
+   "phrase": "deve kuşu gibi başını kuma sokmak",
+   "level": 3,
+   "meaning": "Gerçeği görmezden gelip sorundan kaçmak"
+  },
+  {
+   "phrase": "eşek inadı",
+   "level": 3,
+   "meaning": "Hiçbir gerekçeyle yumuşamayan aşırı direnme"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": []
+}

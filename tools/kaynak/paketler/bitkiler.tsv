@@ -1,0 +1,28 @@
+# Bitkiler ve Bahçe | leaf.fill | Ağaçlar, çiçekler ve toprak işleri.
+T|1|isim|papatya|Beyaz taç yapraklı, ortası sarı kır çiçeği
+T|1|isim|lale|Soğanla çoğalan, kadeh biçimli bahar çiçeği
+T|1|isim|fidan|Yeni dikilmiş genç ağaç
+T|1|isim|tohum|Toprağa ekilince yeni bitki veren tane
+T|1|isim|gübre|Toprağı verimli kılmak için katılan madde
+T|1|isim|çam|Yapraklarını dökmeyen, iğne yapraklı kozalaklı ağaç
+T|1|isim|diken|Bitkilerin üzerindeki sivri ve batan uzantı
+T|2|isim|kaktüs|Su depolayan, dikenli çöl bitkisi
+T|2|isim|sarmaşık|Duvar ve ağaçlara tutunarak tırmanan bitki
+T|2|isim|ıhlamur|Kokulu çiçekleri kurutulup çay gibi içilen ağaç
+T|2|isim|zambak|İri ve güzel kokulu, çoğunlukla beyaz çiçek
+T|2|isim|sera|Bitkilerin soğuktan korunarak yetiştirildiği cam ya da naylon yapı
+T|2|isim|aşı|Bir ağaca başka türden dal ekleyerek ürünü değiştirme işi
+T|2|isim|hasat|Olgunlaşan ürünün toplanması
+T|2|isim|kök|Bitkiyi toprağa bağlayan ve su emen bölüm
+T|3|isim|klorofil|Yapraklara yeşil renk veren madde
+T|3|isim|fotosentez|Bitkinin ışıkla kendi besinini üretmesi
+T|3|isim|nadas|Toprağı dinlendirmek için bir süre ekmeden bırakma
+T|3|isim|ardıç|Mavi kara kozalakları kokulu, dağlarda yetişen ağaç
+T|3|isim|menekşe|Mor renkli, kadifemsi yapraklı küçük çiçek
+T|3|isim|çalı|Gövdesi olmayan, dipten dallanan odunsu bitki
+T|3|sifat|solgun|Rengini ve canlılığını yitirmiş
+D|1|kök salmak|Bir yere iyice yerleşmek
+D|2|bir çuval inciri berbat etmek|İyi giden bir işi tek yanlışla bozmak
+D|3|armudun sapı üzümün çöpü demek|Her şeyde kusur bulup hiçbirini beğenmemek
+Z|solmak|açmak
+Z|ekmek|biçmek

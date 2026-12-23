@@ -1,0 +1,28 @@
+# Güvenlik ve Vardiya | shield.lefthalf.filled | Güvenlik mesleğinin günlük sözcükleri.
+T|1|isim|vardiya|Çalışanların sırayla iş başında bulunduğu zaman dilimi
+T|1|isim|nöbet|Bir yeri belirli süre, sırayla bekleyip koruma görevi
+T|1|isim|telsiz|Kablo olmadan karşılıklı konuşmayı sağlayan el aygıtı
+T|1|isim|kamera|Görüntü kaydeden ya da aktaran aygıt
+T|1|isim|yangın|Zarara yol açan, denetimden çıkmış büyük ateş
+T|1|isim|kimlik|Kişinin kim olduğunu gösteren belge
+T|2|isim|devriye|Güvenliği sağlamak için bölgeyi dolaşan görevli ya da ekip
+T|2|isim|tutanak|Bir olayı ayrıntısıyla yazıya döken imzalı belge
+T|2|isim|tahliye|Tehlike anında bir yeri düzenli biçimde boşaltma
+T|2|isim|tatbikat|Gerçek durum varmış gibi yapılan hazırlık çalışması
+T|2|isim|ihbar|Suçu ya da tehlikeyi yetkililere haber verme
+T|2|isim|alarm|Tehlikeyi sesle ya da ışıkla duyuran uyarı
+T|2|isim|bariyer|Araçların geçişini denetleyen açılır kapanır engel
+T|2|isim|refakat|Bir kişiye güvenliği ya da yardımı için eşlik etme
+T|2|isim|dedektör|Gizli metal ya da maddeyi algılayan aygıt
+T|3|isim|teyakkuz|Tehlikeye karşı uyanık ve hazır durumda olma
+T|3|sifat|mütemadi|Aralıksız süregelen
+T|3|isim|müdahale|Bir olaya gidişatını değiştirmek için el atma
+T|3|isim|sirkülasyon|Bir yerdeki insan ya da araç gidiş gelişi
+T|3|isim|sabotaj|Bir işi ya da tesisi bilerek bozma eylemi
+T|3|fiil|intikal etmek|Olay yerine doğru yola çıkıp ulaşmak
+D|1|gözünü dört açmak|Çok dikkatli ve uyanık olmak
+D|2|kuş uçurtmamak|Hiçbir şeyin gözden kaçmasına izin vermemek
+D|2|tetikte olmak|Her an bir şey olacakmış gibi hazır beklemek
+E|nöbetçi|bekçi
+E|güvenlik|emniyet
+Z|güvenli|tehlikeli

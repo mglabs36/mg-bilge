@@ -1,0 +1,27 @@
+# Coğrafya | globe.europe.africa.fill | Dağlar, ovalar, iklim ve haritalar.
+T|1|isim|ada|Dört yanı suyla çevrili kara parçası
+T|1|isim|nehir|Denize ya da göle dökülen büyük akarsu
+T|1|isim|çöl|Çok az yağış alan, kumla kaplı kurak bölge
+T|1|isim|volkan|Yer altındaki lavları püskürten dağ
+T|1|isim|kıta|Yeryüzünün büyük kara parçalarından her biri
+T|2|isim|ova|Çevresine göre alçakta kalan geniş düzlük
+T|2|isim|plato|Akarsularla yarılmış yüksek düzlük
+T|2|isim|kanyon|Akarsuyun oyduğu dik yamaçlı derin vadi
+T|2|isim|boğaz|İki denizi birleştiren dar su yolu
+T|2|isim|iklim|Bir bölgenin uzun yıllardaki hava özellikleri
+T|2|isim|ekvator|Dünyayı iki eşit yarıya bölen sanal çember
+T|2|isim|enlem|Bir yerin ekvatora açısal uzaklığı
+T|2|isim|boylam|Bir yerin başlangıç meridyenine açısal uzaklığı
+T|2|isim|göç|İnsanların yaşamak için başka yere taşınması
+T|3|isim|fay|Yer kabuğunda oluşan kırık çizgisi
+T|3|isim|buzul|Yüksek dağlarda ve kutuplarda yavaşça kayan buz kütlesi
+T|3|isim|peribacası|Rüzgar ve yağmurun oyduğu külah biçimli kaya
+T|3|isim|kıstak|İki kara parçasını birleştiren dar toprak
+T|3|isim|traverten|Sıcak suların kireciyle oluşan basamaklı beyaz yapı
+T|3|isim|muson|Yazın denizden esip bol yağmur getiren mevsim rüzgarı
+T|3|isim|izohips|Haritada aynı yükseklikteki noktaları birleştiren eğri
+D|2|dağ gibi yığılmak|Çok büyük miktarda birikmek
+D|3|yedi iklim dört bucak|Dünyanın her yanı
+E|volkan|yanardağ
+E|deprem|zelzele
+Z|ova|dağ

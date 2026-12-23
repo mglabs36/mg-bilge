@@ -1,0 +1,192 @@
+{
+ "schema": 1,
+ "id": "hukuk",
+ "version": 1,
+ "title": "Hukuk ve Devlet",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "ceza mahkeme seçim yasa"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "anayasa beraat davacı kefalet müzakere sanık savcı tazminat vasiyet vekalet"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "egemenlik iddianame içtihat mülkiyet referandum temyiz"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "ihtiyati"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "yasa",
+   "category": "isim",
+   "level": 1,
+   "text": "Devletin koyduğu, herkesin uyması gereken kural"
+  },
+  {
+   "word": "mahkeme",
+   "category": "isim",
+   "level": 1,
+   "text": "Davalara bakılan ve karar verilen yer"
+  },
+  {
+   "word": "ceza",
+   "category": "isim",
+   "level": 1,
+   "text": "Suç işleyene uygulanan yaptırım"
+  },
+  {
+   "word": "seçim",
+   "category": "isim",
+   "level": 1,
+   "text": "Oy vererek yöneticileri belirleme işi"
+  },
+  {
+   "word": "sanık",
+   "category": "isim",
+   "level": 2,
+   "text": "Suç işlediği savıyla yargılanan kişi"
+  },
+  {
+   "word": "davacı",
+   "category": "isim",
+   "level": 2,
+   "text": "Hakkını aramak için dava açan kişi"
+  },
+  {
+   "word": "savcı",
+   "category": "isim",
+   "level": 2,
+   "text": "Kamu adına suçu soruşturup dava açan görevli"
+  },
+  {
+   "word": "kefalet",
+   "category": "isim",
+   "level": 2,
+   "text": "Birinin borcu ya da davranışı için güvence olma"
+  },
+  {
+   "word": "vekalet",
+   "category": "isim",
+   "level": 2,
+   "text": "Birine kendi adına iş yapma yetkisi verme"
+  },
+  {
+   "word": "anayasa",
+   "category": "isim",
+   "level": 2,
+   "text": "Devletin temel düzenini belirleyen en üst yasa"
+  },
+  {
+   "word": "tazminat",
+   "category": "isim",
+   "level": 2,
+   "text": "Verilen zarara karşılık ödenen para"
+  },
+  {
+   "word": "beraat",
+   "category": "isim",
+   "level": 2,
+   "text": "Yargılanan kişinin suçsuz bulunması"
+  },
+  {
+   "word": "vasiyet",
+   "category": "isim",
+   "level": 2,
+   "text": "Kişinin ölümünden sonrası için bıraktığı istek"
+  },
+  {
+   "word": "müzakere",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir konuyu anlaşmak için karşılıklı görüşme"
+  },
+  {
+   "word": "içtihat",
+   "category": "isim",
+   "level": 3,
+   "text": "Mahkeme kararlarıyla oluşan yol gösterici yorum"
+  },
+  {
+   "word": "temyiz",
+   "category": "isim",
+   "level": 3,
+   "text": "Kararın üst mahkemede yeniden incelenmesini isteme"
+  },
+  {
+   "word": "iddianame",
+   "category": "isim",
+   "level": 3,
+   "text": "Savcının suçlamaları yazdığı resmi belge"
+  },
+  {
+   "word": "ihtiyati",
+   "category": "sifat",
+   "level": 3,
+   "text": "Önlem olarak yapılan"
+  },
+  {
+   "word": "mülkiyet",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir şeyin sahibi olma hakkı"
+  },
+  {
+   "word": "egemenlik",
+   "category": "isim",
+   "level": 3,
+   "text": "Devletin kendi ülkesinde en üstün güç olması"
+  },
+  {
+   "word": "referandum",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir konunun doğrudan halkın oyuna sunulması"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "adalet yerini bulmak",
+   "level": 2,
+   "meaning": "Haklı olanın hakkını sonunda alması"
+  },
+  {
+   "phrase": "suçüstü yakalamak",
+   "level": 3,
+   "meaning": "Birini suçu işlerken ele geçirmek"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "suçsuz",
+   "b": "masum"
+  },
+  {
+   "a": "sözleşme",
+   "b": "kontrat"
+  },
+  {
+   "a": "egemenlik",
+   "b": "hakimiyet"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "suçlu",
+   "b": "suçsuz"
+  },
+  {
+   "a": "haklı",
+   "b": "haksız"
+  }
+ ]
+}

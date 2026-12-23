@@ -1,0 +1,27 @@
+# Teknoloji | desktopcomputer | Bilgisayar, internet ve icatlar.
+T|1|isim|şifre|Hesaba girmek için kullanılan gizli karakter dizisi
+T|1|isim|ekran|Görüntünün yansıdığı yüzey
+T|1|isim|klavye|Tuşlarına basarak yazı yazılan aygıt
+T|1|isim|yazıcı|Bilgisayardaki belgeyi kağıda döken aygıt
+T|1|isim|robot|Programlandığı işleri kendi başına yapan makine
+T|2|isim|yazılım|Bilgisayarın çalışmasını sağlayan programların tümü
+T|2|isim|donanım|Bilgisayarın elle tutulan fiziksel parçaları
+T|2|isim|sunucu|Ağdaki öteki bilgisayarlara hizmet veren bilgisayar
+T|2|isim|tarayıcı|İnternet sayfalarını gösteren program
+T|2|isim|yedekleme|Verilerin kaybolmasına karşı kopyasını saklama
+T|2|isim|algoritma|Bir sorunu çözen adımların sıralı bütünü
+T|2|isim|bağlantı|Bir sayfadan ötekine geçmeyi sağlayan adres
+T|2|isim|işlemci|Bilgisayarda hesaplamaları yapan ana parça
+T|2|isim|pil|Kimyasal enerjiyi elektriğe çeviren küçük güç kaynağı
+T|3|isim|kriptografi|Bilgiyi başkasının okuyamayacağı biçime sokma bilimi
+T|3|isim|arayüz|Kullanıcının programla iletişim kurduğu görünüm
+T|3|isim|patent|Buluşun haklarını sahibine tanıyan belge
+T|3|isim|yarı iletken|Elektriği koşula göre ileten, çip yapımında kullanılan madde
+T|3|isim|simülasyon|Gerçek bir olayın bilgisayarda taklit edilmesi
+T|3|isim|piksel|Ekrandaki görüntüyü oluşturan en küçük nokta
+T|3|isim|otomasyon|İşlerin insan eli değmeden makinelerle yürütülmesi
+E|bilgisayar korsanı|hacker
+E|genel ağ|internet
+Z|çevrimiçi|çevrimdışı
+Z|indirmek|yüklemek
+Z|dijital|analog

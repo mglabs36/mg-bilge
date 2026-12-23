@@ -1,0 +1,30 @@
+# Düşünce ve Felsefe | brain.head.profile | Mantık, bilgi ve düşünce kavramları.
+T|1|isim|fikir|Bir konu üzerine zihinde oluşan görüş
+T|1|sifat|gerçek|Varlığı yadsınamayan, düş ürünü olmayan
+T|1|isim|merak|Bir şeyi öğrenme isteği
+T|2|isim|mantık|Doğru düşünmenin yollarını inceleyen bilim
+T|2|isim|etik|Doğru ve yanlış davranışı araştıran felsefe dalı
+T|2|isim|filozof|Varlık ve yaşam üzerine derin düşünen kişi
+T|2|isim|kavram|Varlıkların ortak özelliklerini kapsayan genel düşünce
+T|2|isim|önyargı|Yeterince bilmeden önceden edinilen olumsuz kanı
+T|2|isim|çelişki|İki düşüncenin birbirini tutmaması
+T|2|isim|irade|Bir şeyi yapma ya da yapmama gücü
+T|2|isim|bilinç|Kişinin kendini ve çevresini tanıma yetisi
+T|2|sifat|soyut|Beş duyuyla algılanamayan
+T|2|sifat|somut|Duyularla algılanabilen
+T|2|sifat|öznel|Kişiden kişiye değişen görüşe dayanan
+T|3|isim|diyalektik|Karşıt düşüncelerin çatışmasıyla gerçeğe ulaşma yöntemi
+T|3|isim|estetik|Güzelliği ve sanatı inceleyen felsefe dalı
+T|3|isim|determinizm|Her olayın bir nedenin zorunlu sonucu olduğu görüşü
+T|3|isim|kuşkuculuk|Kesin bilgiye ulaşılamayacağını savunan görüş
+T|3|isim|tümevarım|Tek tek örneklerden genel sonuca varma
+T|3|isim|varoluş|Bir varlığın dünyada bulunması
+T|3|isim|töz|Değişen nitelikler altında değişmeden kalan şey
+D|2|kafa patlatmak|Bir sorunu çözmek için çok düşünmek
+D|2|aklına koymak|Bir şeyi yapmaya kesin karar vermek
+D|3|fikir yürütmek|Bir konuda düşünüp tahminde bulunmak
+E|düşünce|fikir
+E|ahlak|etik
+E|usavurma|muhakeme
+Z|tümevarım|tümdengelim
+Z|iyimserlik|kötümserlik

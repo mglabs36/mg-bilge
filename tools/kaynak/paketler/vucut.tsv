@@ -1,0 +1,29 @@
+# Vücudumuz ve Sağlık | heart.fill | Organlar, sağlık ve ilk yardım.
+T|1|isim|kalp|Kanı bütün vücuda pompalayan organ
+T|1|isim|akciğer|Göğüs boşluğunda bulunan, solunumu sağlayan organ
+T|1|isim|dirsek|Kolun ortasındaki bükülme yeri
+T|1|isim|nabız|Kalp atışının damarda duyulan vuruşu
+T|1|isim|ilaç|Hastalığı iyileştirmek ya da önlemek için kullanılan madde
+T|1|isim|eczane|Reçeteli ve reçetesiz ilaçların satıldığı yer
+T|2|isim|böbrek|Kanı süzüp idrar oluşturan bir çift organ
+T|2|isim|karaciğer|Safra üreten ve zararlı maddeleri arıtan en büyük iç organ
+T|2|isim|omurga|Sırt boyunca uzanan kemik dizisi
+T|2|isim|bağışıklık|Vücudun hastalıklara karşı koyabilme gücü
+T|2|isim|alerji|Vücudun kimi maddelere gösterdiği aşırı tepki
+T|2|isim|reçete|Hekimin yazdığı, ilaçların adını gösteren belge
+T|2|isim|sedye|Hasta ya da yaralı taşımaya yarayan kollu yatak
+T|2|isim|turnike|Kanamayı durdurmak için uzvu sıkan bağ
+T|2|isim|teşhis|Hastalığın ne olduğunu belirleme
+T|3|isim|retina|Gözün arkasında ışığı algılayan ince tabaka
+T|3|isim|kıkırdak|Eklemlerde kemik uçlarını koruyan esnek doku
+T|3|isim|kılcal|Kıl gibi ince olan en küçük damar
+T|3|isim|anestezi|Ameliyatta acı duymamak için hissin geçici yok edilmesi
+T|3|isim|epidemi|Bir bölgede hızla yayılan bulaşıcı hastalık salgını
+T|3|isim|metabolizma|Canlıda madde ve enerji dönüşümlerinin tümü
+D|1|turp gibi olmak|Çok sağlıklı olmak
+D|2|dizlerinin bağı çözülmek|Korku ya da heyecandan ayakta duramaz olmak
+E|kalp|yürek
+E|hastalık|maraz
+E|tedavi|sağaltım
+Z|sağlıklı|hasta
+Z|bulaşıcı|bulaşmaz

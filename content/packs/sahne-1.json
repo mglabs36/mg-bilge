@@ -1,0 +1,170 @@
+{
+ "schema": 1,
+ "id": "sahne",
+ "version": 1,
+ "title": "Sahne ve Sinema",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "alkış kostüm perde seyirci yönetmen"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "dekor dublör figüran fragman komedi kulis prova senaryo trajedi"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "jenerik karagöz matine meddah pandomim replik suflör"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "perde",
+   "category": "isim",
+   "level": 1,
+   "text": "Sahneyi seyirciden ayıran büyük kumaş"
+  },
+  {
+   "word": "kostüm",
+   "category": "isim",
+   "level": 1,
+   "text": "Oyuncunun rolüne uygun olarak giydiği kıyafet"
+  },
+  {
+   "word": "yönetmen",
+   "category": "isim",
+   "level": 1,
+   "text": "Film ya da oyunun çekimini ve oyuncuları yöneten kişi"
+  },
+  {
+   "word": "seyirci",
+   "category": "isim",
+   "level": 1,
+   "text": "Bir gösteriyi izleyen kişi"
+  },
+  {
+   "word": "alkış",
+   "category": "isim",
+   "level": 1,
+   "text": "Beğeniyi belirtmek için elleri birbirine vurma"
+  },
+  {
+   "word": "senaryo",
+   "category": "isim",
+   "level": 2,
+   "text": "Filmin sahnelerini ve konuşmalarını içeren yazılı metin"
+  },
+  {
+   "word": "dublör",
+   "category": "isim",
+   "level": 2,
+   "text": "Tehlikeli sahnelerde oyuncunun yerine geçen kişi"
+  },
+  {
+   "word": "fragman",
+   "category": "isim",
+   "level": 2,
+   "text": "Filmi tanıtmak için hazırlanan kısa görüntüler"
+  },
+  {
+   "word": "dekor",
+   "category": "isim",
+   "level": 2,
+   "text": "Sahnede olayın geçtiği yeri canlandıran düzenleme"
+  },
+  {
+   "word": "kulis",
+   "category": "isim",
+   "level": 2,
+   "text": "Oyuncuların sahneye çıkmadan beklediği arka bölüm"
+  },
+  {
+   "word": "prova",
+   "category": "isim",
+   "level": 2,
+   "text": "Gösteriden önce yapılan hazırlık çalışması"
+  },
+  {
+   "word": "komedi",
+   "category": "isim",
+   "level": 2,
+   "text": "İzleyiciyi güldürmeyi amaçlayan oyun"
+  },
+  {
+   "word": "trajedi",
+   "category": "isim",
+   "level": 2,
+   "text": "Acıklı olayları işleyen, kötü sonla biten oyun"
+  },
+  {
+   "word": "figüran",
+   "category": "isim",
+   "level": 2,
+   "text": "Kalabalık sahnelerde konuşmadan görünen kişi"
+  },
+  {
+   "word": "suflör",
+   "category": "isim",
+   "level": 3,
+   "text": "Oyuncuya unuttuğu sözü fısıldayan görevli"
+  },
+  {
+   "word": "meddah",
+   "category": "isim",
+   "level": 3,
+   "text": "Tek başına taklitler yaparak öykü anlatan geleneksel sanatçı"
+  },
+  {
+   "word": "karagöz",
+   "category": "isim",
+   "level": 3,
+   "text": "Deriden tasvirlerle perdede oynatılan gölge oyunu"
+  },
+  {
+   "word": "pandomim",
+   "category": "isim",
+   "level": 3,
+   "text": "Söz kullanmadan yalnızca hareketle anlatım"
+  },
+  {
+   "word": "replik",
+   "category": "isim",
+   "level": 3,
+   "text": "Oyuncunun karşısındakine söylediği söz"
+  },
+  {
+   "word": "jenerik",
+   "category": "isim",
+   "level": 3,
+   "text": "Filmde emeği geçenlerin adlarının aktığı bölüm"
+  },
+  {
+   "word": "matine",
+   "category": "isim",
+   "level": 3,
+   "text": "Gündüz saatlerinde yapılan gösterim"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "rol yapmak",
+   "level": 1,
+   "meaning": "Gerçek duygusunu gizleyip başka türlü davranmak"
+  },
+  {
+   "phrase": "sahneden çekilmek",
+   "level": 2,
+   "meaning": "Etkin olduğu işi bırakıp geri plana geçmek"
+  },
+  {
+   "phrase": "perde arkasından yönetmek",
+   "level": 3,
+   "meaning": "Kendini göstermeden işleri yönlendirmek"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": []
+}
