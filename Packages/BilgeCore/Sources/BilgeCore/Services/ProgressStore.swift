@@ -8,7 +8,7 @@ public protocol ProgressPersisting: Sendable {
 }
 
 extension ProgressPersisting {
-    public func loadIfPresent() -> PlayerProgress? { loadIfPresent() ?? PlayerProgress() }
+    public func load() -> PlayerProgress { loadIfPresent() ?? PlayerProgress() }
 }
 
 /// Yedek dosyasını açar ve kapatır.
@@ -27,7 +27,7 @@ public struct ProgressStore: ProgressPersisting {
 
     public init(directory: URL) { file = directory.appendingPathComponent("ilerleme.json") }
 
-    public func load() -> PlayerProgress {
+    public func loadIfPresent() -> PlayerProgress? {
         for url in [file, backup] {
             if let data = try? Data(contentsOf: url), let p = try? JSONDecoder().decode(PlayerProgress.self, from: data) { return p }
         }

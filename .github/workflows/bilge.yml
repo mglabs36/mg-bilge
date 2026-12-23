@@ -37,6 +37,7 @@ jobs:
       - name: Çekirdek testleri
         run: scripts/test.sh cekirdek
       - name: Birim testleri
+        if: ${{ !cancelled() }}
         run: scripts/test.sh birim
       - name: Arayüz testleri
         if: ${{ !cancelled() }}
