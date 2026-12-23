@@ -5,8 +5,8 @@
 Türkçe kelime oyunu. iPhone ve iPad, iOS 16 ve üstü. Swift, SwiftUI, MVVM. Reklam, hesap ve ücretli hizmet yoktur; oyun internetsiz çalışır.
 
 <p align="center">
-<img src="docs/ekran/ana-ekran.jpg" width="180"> <img src="docs/ekran/harf-cemberi.jpg" width="180">
-<img src="docs/ekran/gizli-kelime.jpg" width="180"> <img src="docs/ekran/bilgi-turu.jpg" width="180">
+<img src="docs/ekran/ana-ekran.jpg" width="180"> <img src="docs/ekran/soz-savasi.jpg" width="180">
+<img src="docs/ekran/gizli-kelime.jpg" width="180"> <img src="docs/ekran/kelime-avi.jpg" width="180">
 </p>
 
 ## Oyun

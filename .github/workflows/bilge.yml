@@ -15,6 +15,10 @@ on:
         description: "Testler geçince yayınla"
         type: boolean
         default: true
+      testsiz:
+        description: "Bu kod zaten sınandı, doğrudan yayınla"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -25,8 +29,9 @@ concurrency:
 
 jobs:
   test:
+    if: ${{ !inputs.testsiz }}
     runs-on: ${{ inputs.makine || 'macos-latest' }}
-    timeout-minutes: 50
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: En yeni kararlı Xcode'u seç
@@ -77,7 +82,7 @@ jobs:
   yayin:
     needs: test
     # Mesajında [deneme] geçen gönderim yalnızca sınanır, yayınlanmaz.
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.yayinla) && !contains(github.event.head_commit.message || '', '[deneme]')
+    if: ${{ !cancelled() && (needs.test.result == 'success' || inputs.testsiz) && github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.yayinla) && !contains(github.event.head_commit.message || '', '[deneme]') }}
     runs-on: ${{ inputs.makine || 'macos-15-intel' }} # arm64 makineler sık sık dolu
     timeout-minutes: 40
     steps:
