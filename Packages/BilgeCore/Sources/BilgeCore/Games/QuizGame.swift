@@ -2,7 +2,7 @@ import Foundation
 
 public struct QuizQuestion: Equatable, Sendable {
     public enum Kind: String, CaseIterable, Sendable {
-        case meaning = "Tanımı verilen kelime", idiom = "Deyimin anlamı", synonym = "Eş anlamlısı", antonym = "Zıt anlamlısı"
+        case meaning = "Tanımı verilen kelime", idiom = "Ne anlama gelir?", synonym = "Eş anlamlısı", antonym = "Zıt anlamlısı"
     }
 
     public let kind: Kind

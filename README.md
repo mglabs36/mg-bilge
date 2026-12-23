@@ -22,6 +22,7 @@ Türkçe kelime oyunu. iPhone ve iPad, iOS 16 ve üstü. Swift, SwiftUI, MVVM. R
 Her tur puan ve seviye kazandırır. Günlük üç görev, 16 başarım ve seriler **tüy** verir; tüyler ipucunda harcanır.
 
 Sözlükte 7.945 kelime (isim, fiil, sıfat, zarf; kolay, orta, zor), 303 tanım, 104 deyim, 201 eş ve zıt anlam çifti var.
+Uygulamanın içinden indirilen 31 konu paketi buna 950 yeni içerik ekler: atasözleri, tarih, mutfak, bilim, müzik, hukuk...
 Ayrıca 6.962 kelime oyuncu yazdığında geçerli sayılır. Kaynaklar: [VERI-LISANSI.md](VERI-LISANSI.md).
 
 ## Çalıştırma
@@ -34,7 +35,7 @@ xcodegen generate
 open Bilge.xcodeproj
 ```
 
-Mac'in yoksa bir şey kurman gerekmez: `main` dalına her gönderimde GitHub Actions testleri çalıştırır ve imzalı IPA'yı üretir.
+Mac'in yoksa bir şey kurman gerekmez: `main` dalına her gönderimde GitHub Actions testleri çalıştırır; geçerse yeni sürümü yayınlar.
 
 ## Testler
 
@@ -47,31 +48,18 @@ scripts/test.sh arayuz     # simülatörde baştan sona oyun
 
 Arayüz testleri her ekranın görüntüsünü alır; son görüntüler `ekran` dalındadır.
 
-## Ad Hoc IPA
+## Kurulum
 
-GitHub → Settings → Secrets and variables → Actions altında şunlar olmalı:
-
-| Secret | İçerik |
-|---|---|
-| `ASC_KEY_P8` | App Store Connect API anahtarının (.p8) bütün içeriği |
-| `ASC_KEY_ID`, `ASC_ISSUER_ID` | Anahtarın kimlikleri |
-| `DEVICE_UDID` | Telefonun UDID'si; birden çok telefon için her satıra bir tane |
-
-`scripts/adhoc.sh` sırayla telefonları ve `com.mglabs.bilge` kimliğini Apple hesabına kaydeder, arşivler, `ExportOptions.plist`
-ile Ad Hoc profilini oluşturup imzalar ve sonucu denetler. Çıktı: `build/Bilge.ipa`. Mac'te aynı değişkenlerle elle de çalışır.
-
-Kurulum: iPhone'da Safari ile https://mglabs36.github.io/mg-bilge/ sayfasını aç ve **Yükle**'ye dokun. Sayfa ve
-**Releases** bölümündeki IPA her derlemede güncellenir. IPA herkese açıktır ve içinde kayıtlı telefonların UDID'si bulunur, ama
-yalnızca o telefonlara kurulur. Yeni telefon eklemek için `DEVICE_UDID` değerini güncelleyip iş akışını yeniden çalıştır.
+iPhone'da Safari ile https://mglabs36.github.io/mg-bilge/ adresini aç ve **Yükle**'ye bas.
 
 ## Kelime paketi yayınlama
 
 Uygulama, Ayarlar → **Güncellemeleri Kontrol Et** ile `content/manifest.json` dosyasına bakar. Yeni paket için uygulamayı
 yeniden kurmak gerekmez:
 
-1. `tools/kaynak/` içine `tanimlar-<ad>.tsv`, `deyimler-<ad>.tsv`, `es-<ad>.tsv`, `zit-<ad>.tsv` dosyalarını ekle.
-2. `tools/paket_uret.py` içindeki `PACKS` listesine paketi yaz (değişen pakette `version` artar).
-3. `python3 tools/paket_uret.py` çalıştır ve `main` dalına gönder.
+1. `tools/kaynak/paketler/<kimlik>.tsv` dosyasını ekle (biçim `tools/paket_uret.py` başında yazılı).
+2. `python3 tools/paket_uret.py` çalıştır. İçeriği değişen paketin sürümü kendiliğinden artar.
+3. `main` dalına gönder.
 
 İndirme yalnızca HTTPS ile aynı sunucudan yapılır; boyut, SHA-256 özeti ve içerik doğrulanmadan hiçbir şey kurulmaz. Yarıda kalan
 indirme oyunu etkilemez. Paketler imzalı değildir: depoya yazma yetkisi olan herkes içerik yayınlayabilir.
@@ -86,7 +74,7 @@ BilgeTests/            ViewModel testleri
 BilgeUITests/          Arayüz testleri
 content/               Uzaktan indirilen kelime paketleri
 design/                İkonun SVG kaynağı
-scripts/               Test, imzalama ve denetim betikleri
+scripts/               Test ve yayın betikleri
 tools/                 Kelime veritabanı, paket, ikon ve ses üreticileri
 project.yml            Xcode projesinin tanımı (XcodeGen)
 ```

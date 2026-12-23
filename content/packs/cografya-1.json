@@ -1,0 +1,179 @@
+{
+ "schema": 1,
+ "id": "cografya",
+ "version": 1,
+ "title": "Coğrafya",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "ada kıta nehir volkan çöl"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "boylam boğaz ekvator enlem göç iklim kanyon ova plato"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "buzul fay izohips kıstak muson peribacası traverten"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "ada",
+   "category": "isim",
+   "level": 1,
+   "text": "Dört yanı suyla çevrili kara parçası"
+  },
+  {
+   "word": "nehir",
+   "category": "isim",
+   "level": 1,
+   "text": "Denize ya da göle dökülen büyük akarsu"
+  },
+  {
+   "word": "çöl",
+   "category": "isim",
+   "level": 1,
+   "text": "Çok az yağış alan, kumla kaplı kurak bölge"
+  },
+  {
+   "word": "volkan",
+   "category": "isim",
+   "level": 1,
+   "text": "Yer altındaki lavları püskürten dağ"
+  },
+  {
+   "word": "kıta",
+   "category": "isim",
+   "level": 1,
+   "text": "Yeryüzünün büyük kara parçalarından her biri"
+  },
+  {
+   "word": "ova",
+   "category": "isim",
+   "level": 2,
+   "text": "Çevresine göre alçakta kalan geniş düzlük"
+  },
+  {
+   "word": "plato",
+   "category": "isim",
+   "level": 2,
+   "text": "Akarsularla yarılmış yüksek düzlük"
+  },
+  {
+   "word": "kanyon",
+   "category": "isim",
+   "level": 2,
+   "text": "Akarsuyun oyduğu dik yamaçlı derin vadi"
+  },
+  {
+   "word": "boğaz",
+   "category": "isim",
+   "level": 2,
+   "text": "İki denizi birleştiren dar su yolu"
+  },
+  {
+   "word": "iklim",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir bölgenin uzun yıllardaki hava özellikleri"
+  },
+  {
+   "word": "ekvator",
+   "category": "isim",
+   "level": 2,
+   "text": "Dünyayı iki eşit yarıya bölen sanal çember"
+  },
+  {
+   "word": "enlem",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir yerin ekvatora açısal uzaklığı"
+  },
+  {
+   "word": "boylam",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir yerin başlangıç meridyenine açısal uzaklığı"
+  },
+  {
+   "word": "göç",
+   "category": "isim",
+   "level": 2,
+   "text": "İnsanların yaşamak için başka yere taşınması"
+  },
+  {
+   "word": "fay",
+   "category": "isim",
+   "level": 3,
+   "text": "Yer kabuğunda oluşan kırık çizgisi"
+  },
+  {
+   "word": "buzul",
+   "category": "isim",
+   "level": 3,
+   "text": "Yüksek dağlarda ve kutuplarda yavaşça kayan buz kütlesi"
+  },
+  {
+   "word": "peribacası",
+   "category": "isim",
+   "level": 3,
+   "text": "Rüzgar ve yağmurun oyduğu külah biçimli kaya"
+  },
+  {
+   "word": "kıstak",
+   "category": "isim",
+   "level": 3,
+   "text": "İki kara parçasını birleştiren dar toprak"
+  },
+  {
+   "word": "traverten",
+   "category": "isim",
+   "level": 3,
+   "text": "Sıcak suların kireciyle oluşan basamaklı beyaz yapı"
+  },
+  {
+   "word": "muson",
+   "category": "isim",
+   "level": 3,
+   "text": "Yazın denizden esip bol yağmur getiren mevsim rüzgarı"
+  },
+  {
+   "word": "izohips",
+   "category": "isim",
+   "level": 3,
+   "text": "Haritada aynı yükseklikteki noktaları birleştiren eğri"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "dağ gibi yığılmak",
+   "level": 2,
+   "meaning": "Çok büyük miktarda birikmek"
+  },
+  {
+   "phrase": "yedi iklim dört bucak",
+   "level": 3,
+   "meaning": "Dünyanın her yanı"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "volkan",
+   "b": "yanardağ"
+  },
+  {
+   "a": "deprem",
+   "b": "zelzele"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "ova",
+   "b": "dağ"
+  }
+ ]
+}

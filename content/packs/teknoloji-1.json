@@ -1,0 +1,176 @@
+{
+ "schema": 1,
+ "id": "teknoloji",
+ "version": 1,
+ "title": "Teknoloji",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "ekran klavye robot yazıcı şifre"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "algoritma bağlantı donanım işlemci pil sunucu tarayıcı yazılım yedekleme"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "arayüz otomasyon patent piksel simülasyon"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "şifre",
+   "category": "isim",
+   "level": 1,
+   "text": "Hesaba girmek için kullanılan gizli karakter dizisi"
+  },
+  {
+   "word": "ekran",
+   "category": "isim",
+   "level": 1,
+   "text": "Görüntünün yansıdığı yüzey"
+  },
+  {
+   "word": "klavye",
+   "category": "isim",
+   "level": 1,
+   "text": "Tuşlarına basarak yazı yazılan aygıt"
+  },
+  {
+   "word": "yazıcı",
+   "category": "isim",
+   "level": 1,
+   "text": "Bilgisayardaki belgeyi kağıda döken aygıt"
+  },
+  {
+   "word": "robot",
+   "category": "isim",
+   "level": 1,
+   "text": "Programlandığı işleri kendi başına yapan makine"
+  },
+  {
+   "word": "yazılım",
+   "category": "isim",
+   "level": 2,
+   "text": "Bilgisayarın çalışmasını sağlayan programların tümü"
+  },
+  {
+   "word": "donanım",
+   "category": "isim",
+   "level": 2,
+   "text": "Bilgisayarın elle tutulan fiziksel parçaları"
+  },
+  {
+   "word": "sunucu",
+   "category": "isim",
+   "level": 2,
+   "text": "Ağdaki öteki bilgisayarlara hizmet veren bilgisayar"
+  },
+  {
+   "word": "tarayıcı",
+   "category": "isim",
+   "level": 2,
+   "text": "İnternet sayfalarını gösteren program"
+  },
+  {
+   "word": "yedekleme",
+   "category": "isim",
+   "level": 2,
+   "text": "Verilerin kaybolmasına karşı kopyasını saklama"
+  },
+  {
+   "word": "algoritma",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir sorunu çözen adımların sıralı bütünü"
+  },
+  {
+   "word": "bağlantı",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir sayfadan ötekine geçmeyi sağlayan adres"
+  },
+  {
+   "word": "işlemci",
+   "category": "isim",
+   "level": 2,
+   "text": "Bilgisayarda hesaplamaları yapan ana parça"
+  },
+  {
+   "word": "pil",
+   "category": "isim",
+   "level": 2,
+   "text": "Kimyasal enerjiyi elektriğe çeviren küçük güç kaynağı"
+  },
+  {
+   "word": "kriptografi",
+   "category": "isim",
+   "level": 3,
+   "text": "Bilgiyi başkasının okuyamayacağı biçime sokma bilimi"
+  },
+  {
+   "word": "arayüz",
+   "category": "isim",
+   "level": 3,
+   "text": "Kullanıcının programla iletişim kurduğu görünüm"
+  },
+  {
+   "word": "patent",
+   "category": "isim",
+   "level": 3,
+   "text": "Buluşun haklarını sahibine tanıyan belge"
+  },
+  {
+   "word": "yarı iletken",
+   "category": "isim",
+   "level": 3,
+   "text": "Elektriği koşula göre ileten, çip yapımında kullanılan madde"
+  },
+  {
+   "word": "simülasyon",
+   "category": "isim",
+   "level": 3,
+   "text": "Gerçek bir olayın bilgisayarda taklit edilmesi"
+  },
+  {
+   "word": "piksel",
+   "category": "isim",
+   "level": 3,
+   "text": "Ekrandaki görüntüyü oluşturan en küçük nokta"
+  },
+  {
+   "word": "otomasyon",
+   "category": "isim",
+   "level": 3,
+   "text": "İşlerin insan eli değmeden makinelerle yürütülmesi"
+  }
+ ],
+ "idioms": [],
+ "synonyms": [
+  {
+   "a": "bilgisayar korsanı",
+   "b": "hacker"
+  },
+  {
+   "a": "genel ağ",
+   "b": "internet"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "çevrimiçi",
+   "b": "çevrimdışı"
+  },
+  {
+   "a": "indirmek",
+   "b": "yüklemek"
+  },
+  {
+   "a": "dijital",
+   "b": "analog"
+  }
+ ]
+}

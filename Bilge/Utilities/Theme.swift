@@ -1,25 +1,62 @@
+import BilgeCore
 import SwiftUI
 
-/// İznik çinisinden alınan renkler. Açık ve koyu karşılıkları Assets.xcassets içindedir.
+/// Uygulama simgesindeki dünya: zümrüt gece, altın harf karosu, fildişi tüyler.
+/// Açık ve koyu karşılıklar Assets.xcassets içindedir.
 extension Color {
     static let zemin = Color("Zemin"), yuzey = Color("Yuzey"), cizgi = Color("Cizgi")
     static let murekkep = Color("Murekkep"), soluk = Color("Soluk")
-    static let kobalt = Color("Kobalt"), kobaltUstu = Color("KobaltUstu")
-    static let turkuaz = Color("Turkuaz"), turkuazUstu = Color("TurkuazUstu")
-    static let kehribar = Color("Kehribar"), kehribarUstu = Color("KehribarUstu")
-    static let mercan = Color("Mercan"), pasif = Color("Pasif")
+    static let ana = Color("Ana"), anaUstu = Color("AnaUstu"), dogru = Color("Dogru")
+    static let kehribar = Color("Kehribar"), kehribarUstu = Color("KehribarUstu"), kehribarAlt = Color("KehribarAlt")
+    static let mercan = Color("Mercan")
+
+    init(hex: UInt32) {
+        self.init(red: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
+    }
 }
 
 extension Font {
     /// Harf karoları ve başlıklar.
-    static func karo(_ style: Font.TextStyle) -> Font { .system(style, design: .rounded).weight(.bold) }
+    static func karo(_ style: Font.TextStyle) -> Font { .system(style, design: .rounded).weight(.heavy) }
     /// Sözlük maddesi havası veren tanım yazısı.
     static func sozluk(_ style: Font.TextStyle) -> Font { .system(style, design: .serif) }
 }
 
+/// Her oyun modunun kendi sahnesi vardır; beyaz yazı üst renkte de okunur (en az 4,5:1).
+struct Palette {
+    let top: Color
+    let bottom: Color
+    let depth: Color
+    var gradient: LinearGradient { LinearGradient(colors: [top, bottom], startPoint: .top, endPoint: .bottom) }
+}
+
+extension GameMode {
+    var palette: Palette {
+        switch self {
+        case .wheel: return Palette(top: Color(hex: 0x0B7D6C), bottom: Color(hex: 0x043F41), depth: Color(hex: 0x032E30))
+        case .hidden: return Palette(top: Color(hex: 0x2B67C9), bottom: Color(hex: 0x152F6E), depth: Color(hex: 0x0F2350))
+        case .quiz: return Palette(top: Color(hex: 0xC4412E), bottom: Color(hex: 0x7A1F2B), depth: Color(hex: 0x5A1420))
+        case .chain: return Palette(top: Color(hex: 0xB45C08), bottom: Color(hex: 0x6B2E06), depth: Color(hex: 0x4E2003))
+        case .match: return Palette(top: Color(hex: 0x7E48BA), bottom: Color(hex: 0x40226F), depth: Color(hex: 0x2E1752))
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .wheel: return "circle.hexagongrid.fill"
+        case .hidden: return "lock.fill"
+        case .quiz: return "book.fill"
+        case .chain: return "link"
+        case .match: return "rectangle.2.swap"
+        }
+    }
+}
+
 enum Layout {
-    static let corner: CGFloat = 16
+    static let corner: CGFloat = 20
     static let maxWidth: CGFloat = 560
+
+    static func shape(_ radius: CGFloat = corner) -> RoundedRectangle { RoundedRectangle(cornerRadius: radius, style: .continuous) }
 
     /// Çember üzerinde, tepeden başlayıp saat yönünde sıralanan yerin merkeze uzaklığı.
     static func circleOffset(slot: Int, count: Int, radius: CGFloat) -> CGSize {
@@ -30,67 +67,11 @@ enum Layout {
     }
 }
 
-/// Ana eylem düğmesi.
-struct PrimaryButtonStyle: ButtonStyle {
-    @Environment(\.isEnabled) private var isEnabled
-
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.karo(.headline))
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .padding(.horizontal, 16)
-            .foregroundColor(isEnabled ? .kobaltUstu : .soluk)
-            .background(isEnabled ? Color.kobalt : Color.cizgi, in: RoundedRectangle(cornerRadius: Layout.corner, style: .continuous))
-            .opacity(configuration.isPressed ? 0.8 : 1)
-    }
-}
-
-/// İkincil eylem düğmesi.
-struct SecondaryButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .font(.karo(.headline))
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .padding(.horizontal, 16)
-            .foregroundColor(.kobalt)
-            .background(Color.yuzey, in: RoundedRectangle(cornerRadius: Layout.corner, style: .continuous))
-            .overlay(RoundedRectangle(cornerRadius: Layout.corner, style: .continuous).strokeBorder(Color.cizgi, lineWidth: 1.5))
-            .opacity(configuration.isPressed ? 0.7 : 1)
-    }
-}
-
-/// Oyun karoları için: devre dışıyken soluklaşmaz, çünkü rengi zaten sonucu (doğru, eşleşti) anlatır.
-struct TileButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.opacity(configuration.isPressed ? 0.7 : 1)
-    }
-}
-
-struct Shake: GeometryEffect {
-    var animatableData: CGFloat
-    init(count: Int) { animatableData = CGFloat(count) }
-    func effectValue(size: CGSize) -> ProjectionTransform {
-        ProjectionTransform(CGAffineTransform(translationX: 8 * sin(animatableData * .pi * 4), y: 0))
-    }
-}
-
-private struct ShakeModifier: ViewModifier {
-    let count: Int
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    func body(content: Content) -> some View {
-        content.modifier(Shake(count: reduceMotion ? 0 : count)).animation(.linear(duration: 0.35), value: count)
-    }
-}
-
 extension View {
-    /// Yanlış denemede içeriği kısa süre sallar; "Hareketi Azalt" açıksa sallamaz.
-    func shake(on count: Int) -> some View { modifier(ShakeModifier(count: count)) }
-
-    func panel(padding: CGFloat = 16) -> some View {
+    func panel(padding: CGFloat = 18) -> some View {
         self.padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(Color.yuzey, in: RoundedRectangle(cornerRadius: Layout.corner, style: .continuous))
+            .background(Color.yuzey, in: Layout.shape())
     }
 
     /// iPad'de satırların aşırı uzamasını önler.

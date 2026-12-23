@@ -83,14 +83,16 @@ public struct HiddenGame: Codable, Equatable, Sendable {
 
 public struct HiddenGenerator {
     private let answers: [String]
+    private let dailyAnswers: [String]
 
     public init(bank: WordBank) {
+        dailyAnswers = bank.dailyWords
         answers = bank.words(length: HiddenGame.length).filter { $0.category != .verb && $0.level <= .medium }.map(\.text)
     }
 
     public func daily(_ day: DayKey) -> HiddenGame? {
         var rng = SeededGenerator(text: "gizli-" + day.description)
-        return answers.randomElement(using: &rng).map { HiddenGame(answer: $0, isDaily: true) }
+        return dailyAnswers.randomElement(using: &rng).map { HiddenGame(answer: $0, isDaily: true) }
     }
 
     public func practice(using rng: inout some RandomNumberGenerator) -> HiddenGame? {

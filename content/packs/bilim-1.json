@@ -1,0 +1,190 @@
+{
+ "schema": 1,
+ "id": "bilim",
+ "version": 1,
+ "title": "Bilim",
+ "words": [
+  {
+   "category": "fiil",
+   "level": 2,
+   "words": "çözünmek"
+  },
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "buhar enerji mikroskop mıknatıs"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "atom bileşik evrim hücre ivme kuram molekül sürtünme yerçekimi"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "entropi izotop katalizör osmoz spektrum"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "ampirik"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "mıknatıs",
+   "category": "isim",
+   "level": 1,
+   "text": "Demiri kendine çeken cisim"
+  },
+  {
+   "word": "laboratuvar",
+   "category": "isim",
+   "level": 1,
+   "text": "Bilimsel deneylerin yapıldığı donanımlı yer"
+  },
+  {
+   "word": "mikroskop",
+   "category": "isim",
+   "level": 1,
+   "text": "Gözle görülemeyen küçük varlıkları büyüten araç"
+  },
+  {
+   "word": "enerji",
+   "category": "isim",
+   "level": 1,
+   "text": "İş yapabilme gücü"
+  },
+  {
+   "word": "buhar",
+   "category": "isim",
+   "level": 1,
+   "text": "Suyun ısınınca dönüştüğü gaz hali"
+  },
+  {
+   "word": "atom",
+   "category": "isim",
+   "level": 2,
+   "text": "Elementin bütün özelliklerini taşıyan en küçük parçası"
+  },
+  {
+   "word": "molekül",
+   "category": "isim",
+   "level": 2,
+   "text": "Birden çok atomun bağlanmasıyla oluşan yapı"
+  },
+  {
+   "word": "hücre",
+   "category": "isim",
+   "level": 2,
+   "text": "Canlının en küçük yapı ve görev birimi"
+  },
+  {
+   "word": "yerçekimi",
+   "category": "isim",
+   "level": 2,
+   "text": "Dünyanın cisimleri kendine doğru çekmesi"
+  },
+  {
+   "word": "sürtünme",
+   "category": "isim",
+   "level": 2,
+   "text": "Birbirine değen yüzeylerin harekete karşı koyması"
+  },
+  {
+   "word": "evrim",
+   "category": "isim",
+   "level": 2,
+   "text": "Canlı türlerinin kuşaklar boyunca değişimi"
+  },
+  {
+   "word": "kuram",
+   "category": "isim",
+   "level": 2,
+   "text": "Olguları açıklayan, kanıtlarla desteklenen bilimsel görüş"
+  },
+  {
+   "word": "ivme",
+   "category": "isim",
+   "level": 2,
+   "text": "Hızın birim zamandaki değişimi"
+  },
+  {
+   "word": "bileşik",
+   "category": "isim",
+   "level": 2,
+   "text": "Farklı elementlerin birleşmesiyle oluşan saf madde"
+  },
+  {
+   "word": "çözünmek",
+   "category": "fiil",
+   "level": 2,
+   "text": "Bir maddenin sıvı içinde dağılıp görünmez olması"
+  },
+  {
+   "word": "katalizör",
+   "category": "isim",
+   "level": 3,
+   "text": "Tepkimeyi hızlandıran ama kendisi değişmeyen madde"
+  },
+  {
+   "word": "entropi",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir düzendeki düzensizliğin ölçüsü"
+  },
+  {
+   "word": "izotop",
+   "category": "isim",
+   "level": 3,
+   "text": "Aynı elementin nötron sayısı farklı atomu"
+  },
+  {
+   "word": "osmoz",
+   "category": "isim",
+   "level": 3,
+   "text": "Suyun yarı geçirgen zardan yoğun ortama geçmesi"
+  },
+  {
+   "word": "ampirik",
+   "category": "sifat",
+   "level": 3,
+   "text": "Deney ve gözleme dayanan"
+  },
+  {
+   "word": "spektrum",
+   "category": "isim",
+   "level": 3,
+   "text": "Işığın renklerine ayrılmış hali"
+  }
+ ],
+ "idioms": [],
+ "synonyms": [
+  {
+   "a": "yerçekimi",
+   "b": "kütleçekim"
+  },
+  {
+   "a": "kuram",
+   "b": "teori"
+  },
+  {
+   "a": "deneysel",
+   "b": "ampirik"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "katı",
+   "b": "sıvı"
+  },
+  {
+   "a": "genleşmek",
+   "b": "büzülmek"
+  },
+  {
+   "a": "asit",
+   "b": "baz"
+  }
+ ]
+}

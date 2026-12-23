@@ -9,17 +9,11 @@ struct MatchView: View {
     var body: some View {
         GameScaffold(mode: .match, title: model.game?.relation.rawValue ?? GameMode.match.title, hasProgress: model.hasProgress,
                      hint: model.game == nil ? nil : .init(cost: HintCost.matchPair, title: "Bir çifti eşleştir", action: model.hint),
-                     reward: model.reward, learned: model.game.map { $0.left + $0.right } ?? [],
+                     reward: model.reward, resultDelay: 0.8, learned: model.game.map { $0.left + $0.right } ?? [],
                      replayTitle: "Yeni tur", replay: model.start) {
             if let game = model.game { board(game) } else {
                 StartPanel(mode: .match, start: model.start) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text("Ne eşleştirilsin?").font(.karo(.headline)).foregroundColor(.murekkep)
-                        Picker("Ne eşleştirilsin?", selection: $model.relation) {
-                            ForEach(MatchGame.Relation.allCases, id: \.self) { Text($0.rawValue).tag($0) }
-                        }
-                        .pickerStyle(.segmented)
-                    }
+                    ChoiceRow(title: "Ne eşleştirilsin?", choices: MatchGame.Relation.allCases.map { ($0, $0.rawValue) }, selection: $model.relation)
                 }
             }
         }
@@ -33,7 +27,7 @@ struct MatchView: View {
                     column(game.right, side: "sag", game: game, action: model.chooseRight)
                 }
                 Text(game.mistakes == 0 ? "Hatasız gidiyorsun" : "\(game.mistakes) hata")
-                    .font(.subheadline.weight(.semibold)).foregroundColor(game.mistakes == 0 ? .soluk : .mercan)
+                    .font(.subheadline.weight(.bold)).foregroundColor(.white)
             }
             .padding(20)
             .readableWidth()
@@ -41,23 +35,21 @@ struct MatchView: View {
     }
 
     private func column(_ words: [String], side: String, game: MatchGame, action: @escaping (String) -> Void) -> some View {
-        VStack(spacing: 10) {
-            ForEach(words, id: \.self) { word in
+        VStack(spacing: 11) {
+            ForEach(Array(words.enumerated()), id: \.element) { i, word in
                 let isMatched = game.isMatched(word), isSelected = model.selected == word, isWrong = model.wrong == word
-                let shape = RoundedRectangle(cornerRadius: 14, style: .continuous)
                 Button { action(word) } label: {
-                    Text(word)
-                        .font(.karo(.headline)).lineLimit(2).minimumScaleFactor(0.7)
-                        .foregroundColor(isMatched ? .turkuazUstu : isSelected ? .kobaltUstu : isWrong ? .mercan : .murekkep)
-                        .padding(.horizontal, 8)
-                        .frame(maxWidth: .infinity, minHeight: 64)
-                        .background(isMatched ? Color.turkuaz : isSelected ? Color.kobalt : Color.yuzey, in: shape)
-                        .overlay(shape.strokeBorder(isWrong ? Color.mercan : isMatched || isSelected ? Color.clear : Color.cizgi, lineWidth: isWrong ? 2.5 : 1.5))
+                    Text(word).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center)
                 }
-                .buttonStyle(TileButtonStyle())
-                .disabled(isMatched)
+                .buttonStyle(DepthButtonStyle(face: isMatched ? Color(hex: 0x16834A) : isSelected ? .kehribar : isWrong ? Color(hex: 0xC4412E) : .yuzey,
+                                              edge: isMatched ? Color(hex: 0x0C5A31) : isSelected ? .kehribarAlt : isWrong ? Color(hex: 0x7A1F2B) : .cizgi,
+                                              text: isMatched || isWrong ? .white : isSelected ? .kehribarUstu : .murekkep, minHeight: 62))
+                .allowsHitTesting(!isMatched)
+                .scaleEffect(isSelected ? 1.05 : isMatched ? 0.95 : 1)
                 .shake(on: isWrong ? game.mistakes : 0)
-                .animation(.easeOut(duration: 0.2), value: isMatched)
+                .animation(.spring(response: 0.3, dampingFraction: 0.55), value: isMatched)
+                .animation(.spring(response: 0.25, dampingFraction: 0.55), value: isSelected)
+                .entrance(i)
                 .accessibilityAddTraits(isSelected ? .isSelected : [])
                 .accessibilityValue(isMatched ? "eşleşti" : "")
                 .accessibilityIdentifier("\(side)-\(word)")

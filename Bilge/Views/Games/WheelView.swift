@@ -10,7 +10,7 @@ struct WheelView: View {
         GameScaffold(mode: .wheel, title: model.game.map { "Bölüm \($0.puzzle.level)" } ?? GameMode.wheel.title,
                      hasProgress: model.hasProgress,
                      hint: model.game == nil ? nil : .init(cost: HintCost.revealLetter, title: "Harf aç", action: model.hint),
-                     reward: model.reward, learned: model.game?.puzzle.targets ?? [],
+                     reward: model.reward, resultDelay: 1.0, learned: model.game?.puzzle.targets ?? [],
                      replayTitle: "Sonraki bölüm", replay: model.start) {
             if let game = model.game { board(game) } else {
                 EmptyState(text: "Bu bölüm hazırlanamadı. Ayarlar'dan kelime paketlerini güncellemeyi dene.")
@@ -24,7 +24,7 @@ struct WheelView: View {
                 TargetGrid(game: game).padding(.horizontal, 20).padding(.top, 8)
             }
             if !game.bonusFound.isEmpty {
-                Text("\(game.bonusFound.count) bonus kelime").font(.footnote.weight(.semibold)).foregroundColor(.turkuaz)
+                Text("\(game.bonusFound.count) bonus kelime").font(.footnote.weight(.bold)).foregroundColor(.kehribar)
             }
             wordRow
             LetterWheel(model: model)
@@ -42,9 +42,11 @@ struct WheelView: View {
                 .disabled(model.selection.isEmpty)
             Text(model.word.isEmpty ? "Harfleri birleştir" : Turkish.upper(model.word))
                 .font(model.word.isEmpty ? .body : .karo(.title))
-                .foregroundColor(model.word.isEmpty ? .soluk : .murekkep)
+                .foregroundColor(.white.opacity(model.word.isEmpty ? 0.85 : 1))
                 .lineLimit(1).minimumScaleFactor(0.6)
-                .frame(maxWidth: .infinity, minHeight: 48)
+                .frame(maxWidth: .infinity, minHeight: 50)
+                .background(.black.opacity(0.24), in: Capsule())
+                .animation(.spring(response: 0.25, dampingFraction: 0.6), value: model.word)
                 .shake(on: model.shakes)
                 .accessibilityIdentifier("secilen-kelime")
             Button(action: model.submit) { Image(systemName: "checkmark").frame(width: 48, height: 48) }
@@ -52,8 +54,10 @@ struct WheelView: View {
                 .accessibilityIdentifier("gonder")
                 .disabled(model.selection.isEmpty)
         }
-        .font(.title3.weight(.bold))
-        .padding(.horizontal, 20)
+        .font(.title3.weight(.heavy))
+        .foregroundColor(.white)
+        .buttonStyle(CardButtonStyle())
+        .padding(.horizontal, 16)
     }
 }
 
@@ -83,12 +87,14 @@ private struct TargetGrid: View {
                 let isOpen = game.isOpen(word, at: i)
                 Text(isOpen ? Turkish.upper(letter) : " ")
                     .font(.karo(.headline))
-                    .foregroundColor(isFound ? .turkuazUstu : .murekkep)
-                    .frame(width: 32, height: 36)
-                    .background(isFound ? Color.turkuaz : Color.yuzey, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
-                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).strokeBorder(isFound ? Color.clear : Color.cizgi, lineWidth: 1.5))
-                    .scaleEffect(isFound ? 1 : 0.96)
-                    .animation(.spring(response: 0.35, dampingFraction: 0.6).delay(Double(i) * 0.04), value: isFound)
+                    .foregroundColor(isFound ? .kehribarUstu : .white)
+                    .frame(width: 34, height: 38)
+                    .background(isFound ? Color.kehribar : Color.black.opacity(0.22), in: Layout.shape(10))
+                    .background(Layout.shape(10).fill(isFound ? Color.kehribarAlt : Color.clear).offset(y: 3))
+                    .overlay(Layout.shape(10).strokeBorder(.white.opacity(isFound ? 0 : 0.35), lineWidth: 1.5))
+                    .rotation3DEffect(.degrees(isFound ? 360 : 0), axis: (x: 1, y: 0, z: 0))
+                    .scaleEffect(isFound ? 1 : 0.94)
+                    .animation(.spring(response: 0.5, dampingFraction: 0.6).delay(Double(i) * 0.07), value: isFound)
             }
         }
         .frame(maxWidth: .infinity)
@@ -112,14 +118,15 @@ private struct LetterWheel: View {
             let tile = side * (model.letters.count > 6 ? 0.215 : 0.235)
             let radius = side / 2 - tile / 2 - 8
             ZStack {
-                Circle().fill(Color.yuzey).frame(width: side, height: side).position(center)
+                Circle().fill(.white.opacity(0.14)).overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 2))
+                    .frame(width: side, height: side).position(center)
                 path(center: center, radius: radius)
-                    .stroke(Color.turkuaz, style: StrokeStyle(lineWidth: 8, lineCap: .round, lineJoin: .round))
+                    .stroke(Color.kehribar, style: StrokeStyle(lineWidth: 11, lineCap: .round, lineJoin: .round))
                 ForEach(Array(model.order.enumerated()), id: \.element) { slot, index in
                     letter(index, size: tile).position(point(slot, center: center, radius: radius))
                 }
                 Button(action: model.shuffle) {
-                    Image(systemName: "shuffle").font(.title3.weight(.bold)).foregroundColor(.kobalt).frame(width: 52, height: 52)
+                    Image(systemName: "shuffle").font(.title3.weight(.bold)).foregroundColor(.white).frame(width: 56, height: 56)
                 }
                 .position(center)
                 .accessibilityLabel("Harfleri karıştır")
@@ -134,11 +141,13 @@ private struct LetterWheel: View {
     private func letter(_ index: Int, size: CGFloat) -> some View {
         let isSelected = model.selection.contains(index)
         return Text(Turkish.upper(model.letters[index]))
-            .font(.system(size: size * 0.52, weight: .bold, design: .rounded))
-            .foregroundColor(isSelected ? .kobaltUstu : .murekkep)
+            .font(.system(size: size * 0.54, weight: .black, design: .rounded))
+            .foregroundColor(isSelected ? .kehribarUstu : Color(hex: 0x0B3130))
             .frame(width: size, height: size)
-            .background(isSelected ? Color.kobalt : Color.zemin, in: Circle())
-            .scaleEffect(isSelected ? 1.08 : 1)
+            .background(isSelected ? Color.kehribar : Color(hex: 0xFFFBF0), in: Circle())
+            .background(Circle().fill(isSelected ? Color.kehribarAlt : Color(hex: 0xD9C7A0)).offset(y: 5))
+            .scaleEffect(isSelected ? 1.14 : 1)
+            .animation(.spring(response: 0.25, dampingFraction: 0.5), value: isSelected)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(Turkish.upper(model.letters[index]))
             .accessibilityIdentifier("harf-\(index)")

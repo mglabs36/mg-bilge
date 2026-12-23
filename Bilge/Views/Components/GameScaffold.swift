@@ -1,7 +1,7 @@
 import BilgeCore
 import SwiftUI
 
-/// Bütün oyunların ortak çerçevesi: kapatma, tüy, ipucu, kurallar ve sonuç ekranı.
+/// Bütün oyunların ortak sahnesi: arka plan, kapatma, tüy, ipucu, kurallar ve sonuç ekranı.
 struct GameScaffold<Content: View>: View {
     struct Hint { let cost: Int; let title: String; let action: () -> Void }
 
@@ -10,6 +10,9 @@ struct GameScaffold<Content: View>: View {
     let hasProgress: Bool
     var hint: Hint?
     let reward: RewardSummary?
+    /// Son hamlenin animasyonu bitsin diye sonuç bu kadar bekletilir.
+    var resultDelay: Double = 0.4
+    var resultNote: String?
     var learned: [String] = []
     let replayTitle: String
     let replay: () -> Void
@@ -19,20 +22,26 @@ struct GameScaffold<Content: View>: View {
     @Environment(\.dismiss) private var dismiss
     @State private var isAskingToLeave = false
     @State private var showsRules = false
+    @State private var shownReward: RewardSummary?
 
     var body: some View {
         VStack(spacing: 0) {
             header
-            if let reward {
-                ResultView(mode: mode, reward: reward, learned: learned, replayTitle: replayTitle, replay: replay) { dismiss() }
-                    .transition(.opacity)
+            if let shownReward {
+                ResultView(mode: mode, reward: shownReward, note: resultNote, learned: learned, replayTitle: replayTitle, replay: replay) { dismiss() }
+                    .transition(.scale(scale: 0.9).combined(with: .opacity))
             } else {
-                content.frame(maxWidth: .infinity, maxHeight: .infinity)
+                content.frame(maxWidth: .infinity, maxHeight: .infinity).allowsHitTesting(reward == nil)
             }
         }
-        .background(Color.zemin.ignoresSafeArea())
-        .animation(.easeInOut(duration: 0.25), value: reward)
+        .background(Backdrop(palette: mode.palette))
+        .overlay { if shownReward?.won == true { Confetti().ignoresSafeArea() } }
         .toasts()
+        .task(id: reward) {
+            if reward != nil { try? await Task.sleep(nanoseconds: UInt64(resultDelay * 1_000_000_000)) }
+            guard !Task.isCancelled else { return }
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.75)) { shownReward = reward }
+        }
         .confirmationDialog("Turdan çıkılsın mı?", isPresented: $isAskingToLeave, titleVisibility: .visible) {
             Button("Çık", role: .destructive) { dismiss() }
             Button("Oyna", role: .cancel) {}
@@ -41,11 +50,11 @@ struct GameScaffold<Content: View>: View {
     }
 
     private var header: some View {
-        HStack(spacing: 4) {
-            iconButton("xmark", "Kapat", "kapat") { hasProgress ? (isAskingToLeave = true) : dismiss() }
+        HStack(spacing: 2) {
+            iconButton("xmark", "Kapat", "kapat") { if hasProgress { isAskingToLeave = true } else { dismiss() } }
             iconButton("questionmark", "Nasıl oynanır?", "kurallar") { showsRules = true }
             Text(title)
-                .font(.karo(.headline)).foregroundColor(.murekkep)
+                .font(.karo(.headline)).foregroundColor(.white)
                 .lineLimit(1).minimumScaleFactor(0.6)
                 .frame(maxWidth: .infinity)
                 .accessibilityAddTraits(.isHeader)
@@ -53,10 +62,11 @@ struct GameScaffold<Content: View>: View {
                 Button(action: hint.action) {
                     Label("\(hint.cost)", systemImage: "lightbulb.fill")
                         .font(.karo(.subheadline))
-                        .foregroundColor(.kobalt)
-                        .padding(.horizontal, 12)
+                        .foregroundColor(.white)
+                        .padding(.horizontal, 10)
                         .frame(minHeight: 44)
                 }
+                .buttonStyle(CardButtonStyle())
                 .accessibilityLabel("\(hint.title), \(hint.cost) tüy")
                 .accessibilityIdentifier("ipucu")
             }
@@ -70,8 +80,9 @@ struct GameScaffold<Content: View>: View {
 
     private func iconButton(_ symbol: String, _ label: String, _ id: String, action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Image(systemName: symbol).font(.body.weight(.bold)).foregroundColor(.murekkep).frame(width: 44, height: 44)
+            Image(systemName: symbol).font(.body.weight(.heavy)).foregroundColor(.white).frame(width: 44, height: 44)
         }
+        .buttonStyle(CardButtonStyle())
         .accessibilityLabel(label)
         .accessibilityIdentifier(id)
     }
@@ -82,13 +93,19 @@ struct RulesSheet: View {
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
-            ScrollView { RulesList(mode: mode).padding(20) }
-                .background(Color.zemin.ignoresSafeArea())
-                .navigationTitle(mode.title)
-                .navigationBarTitleDisplayMode(.inline)
-                .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Tamam") { dismiss() } } }
+        ScrollView {
+            VStack(spacing: 20) {
+                OwlView(size: 120)
+                Text(mode.title).font(.karo(.title2)).foregroundColor(.murekkep)
+                RulesList(mode: mode)
+                Button("Anladım") { dismiss() }.buttonStyle(PrimaryButtonStyle())
+            }
+            .padding(24)
+            .padding(.top, 8)
+            .readableWidth()
         }
-        .presentationDetents([.medium, .large])
+        .background(Color.yuzey.ignoresSafeArea())
+        .presentationDetents([.fraction(0.7), .large])
+        .presentationDragIndicator(.visible)
     }
 }

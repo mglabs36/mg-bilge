@@ -8,6 +8,20 @@ struct Toast: Equatable, Identifiable {
     let style: Style
 }
 
+struct InstalledPack: Equatable, Identifiable {
+    let id: String
+    let title: String
+    let version: Int
+    let items: Int
+
+    init(_ pack: ContentPack) {
+        id = pack.id
+        title = pack.title
+        version = pack.version
+        items = pack.meanings.count + pack.idioms.count + pack.synonyms.count + pack.antonyms.count
+    }
+}
+
 /// Uygulama genelindeki durum: yüklü kelimeler, oyuncu ilerlemesi ve kısa bildirimler.
 @MainActor
 final class AppModel: ObservableObject {
@@ -16,6 +30,8 @@ final class AppModel: ObservableObject {
     @Published private(set) var phase: Phase = .loading
     @Published private(set) var progress: PlayerProgress
     @Published private(set) var toast: Toast?
+    /// Sonradan indirilen paketler.
+    @Published private(set) var installed: [InstalledPack] = []
 
     let settings: SettingsStore
     let feedback: FeedbackPlaying
@@ -46,14 +62,19 @@ final class AppModel: ObservableObject {
     /// Kelimeleri arka planda okur. Güncellemeden sonra da çağrılır; o sırada eski kelimeler kullanılmaya devam eder.
     func loadContent() async {
         let store = contentStore
-        let result = await Task.detached(priority: .userInitiated) { Result { WordBank(packs: try store.loadPacks()) } }.value
+        let result = await Task.detached(priority: .userInitiated) { 
+            Result { () -> (WordBank, [InstalledPack]) in
+                let packs = try store.loadPacks()
+                return (WordBank(packs: packs), packs.dropFirst().map(InstalledPack.init))
+            }
+        }.value
         switch result {
-        case .success(let bank): phase = .ready(bank)
+        case .success(let (bank, packs)):
+            installed = packs
+            withAnimation(.easeOut(duration: 0.35)) { phase = .ready(bank) }
         case .failure(let error): if bank == nil { phase = .failed(error.localizedDescription) } else { show(error.localizedDescription, .error) }
         }
     }
-
-    func installedPacks() -> [ContentPack] { contentStore.installedPacks() }
 
     // MARK: İlerleme
 

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <radialGradient id="zemin" cx="0.5" cy="0.36" r="0.8">
+      <stop offset="0" stop-color="#19B79B"/><stop offset="0.5" stop-color="#0A7A6D"/><stop offset="1" stop-color="#033B3C"/>
+    </radialGradient>
+    <linearGradient id="tuy" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/><stop offset="0.6" stop-color="#F6E9CD"/><stop offset="1" stop-color="#DDBF8D"/>
+    </linearGradient>
+    <linearGradient id="kanat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9CF9F"/><stop offset="1" stop-color="#B98A4E"/>
+    </linearGradient>
+    <radialGradient id="disk" cx="0.5" cy="0.4" r="0.62">
+      <stop offset="0" stop-color="#FFFFFF"/><stop offset="0.75" stop-color="#FFF8E8"/><stop offset="1" stop-color="#EBD2A3"/>
+    </radialGradient>
+    <radialGradient id="iris" cx="0.5" cy="0.72" r="0.72">
+      <stop offset="0" stop-color="#FFE36B"/><stop offset="0.5" stop-color="#FFB01F"/><stop offset="1" stop-color="#E06A00"/>
+    </radialGradient>
+    <linearGradient id="gaga" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9A5C"/><stop offset="1" stop-color="#E2492A"/>
+    </linearGradient>
+    <linearGradient id="karo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFD65C"/><stop offset="1" stop-color="#FFAE1A"/>
+    </linearGradient>
+    <filter id="golge" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="26"/></filter>
+    <filter id="ince" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#zemin)"/>
+  <ellipse cx="512" cy="640" rx="430" ry="420" fill="#012A2C" opacity="0.5" filter="url(#golge)"/>
+  <!-- gövde ve kulak tüyleri -->
+  <path d="M126 84 C178 172 262 190 392 196 C470 180 554 180 632 196 C762 190 846 172 898 84 C930 200 890 300 908 400 C940 540 936 760 896 1024 L128 1024 C88 760 84 540 116 400 C134 300 94 200 126 84 Z" fill="url(#tuy)"/>
+  <!-- kulak tüylerinin koyu uçları -->
+  <path d="M126 84 C178 172 262 190 392 196 C290 212 190 262 116 400 C134 300 94 200 126 84 Z" fill="url(#kanat)"/>
+  <path d="M898 84 C846 172 762 190 632 196 C734 212 834 262 908 400 C890 300 930 200 898 84 Z" fill="url(#kanat)"/>
+  <!-- kanatlar -->
+  <path d="M112 430 C60 640 74 860 134 1024 L300 1024 C214 880 214 660 112 430 Z" fill="url(#kanat)"/>
+  <path d="M912 430 C964 640 950 860 890 1024 L724 1024 C810 880 810 660 912 430 Z" fill="url(#kanat)"/>
+  <!-- alın tüyleri -->
+  <path d="M512 196 C474 230 456 272 460 326 L512 396 L564 326 C568 272 550 230 512 196 Z" fill="#D9B77F"/>
+  <!-- yüz diskleri -->
+  <ellipse cx="322" cy="432" rx="212" ry="206" fill="#8A5F2B" opacity="0.35" filter="url(#ince)"/>
+  <ellipse cx="702" cy="432" rx="212" ry="206" fill="#8A5F2B" opacity="0.35" filter="url(#ince)"/>
+  <circle cx="322" cy="420" r="204" fill="url(#disk)"/>
+  <circle cx="702" cy="420" r="204" fill="url(#disk)"/>
+  <!-- gözler -->
+  <circle cx="336" cy="426" r="138" fill="#5A2E00"/>
+  <circle cx="688" cy="426" r="138" fill="#5A2E00"/>
+  <circle cx="336" cy="426" r="126" fill="url(#iris)"/>
+  <circle cx="688" cy="426" r="126" fill="url(#iris)"/>
+  <circle cx="342" cy="430" r="80" fill="#1B0F0A"/>
+  <circle cx="682" cy="430" r="80" fill="#1B0F0A"/>
+  <circle cx="376" cy="396" r="32" fill="#FFFFFF"/>
+  <circle cx="716" cy="396" r="32" fill="#FFFFFF"/>
+  <circle cx="312" cy="466" r="14" fill="#FFFFFF" opacity="0.75"/>
+  <circle cx="652" cy="466" r="14" fill="#FFFFFF" opacity="0.75"/>
+  <!-- göz kapakları: sakin, bilge bakış -->
+  <path d="M204 366 C226 292 276 254 336 254 C396 254 446 292 468 366 C420 312 252 312 204 366 Z" fill="#E8CB97"/>
+  <path d="M820 366 C798 292 748 254 688 254 C628 254 578 292 556 366 C604 312 772 312 820 366 Z" fill="#E8CB97"/>
+  <path d="M204 366 C252 312 420 312 468 366" fill="none" stroke="#7A4A14" stroke-width="14" stroke-linecap="round"/>
+  <path d="M820 366 C772 312 604 312 556 366" fill="none" stroke="#7A4A14" stroke-width="14" stroke-linecap="round"/>
+  <!-- gaga -->
+  <path d="M512 486 C552 496 574 522 572 552 C566 596 536 628 512 650 C488 628 458 596 452 552 C450 522 472 496 512 486 Z" fill="url(#gaga)"/>
+  <path d="M512 498 C500 544 500 600 512 646" fill="none" stroke="#FFC79C" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+  <!-- göğüs tüyleri -->
+  <path d="M300 700 q28 34 56 0 M668 700 q28 34 56 0 M262 790 q28 34 56 0 M706 790 q28 34 56 0 M282 880 q28 34 56 0 M686 880 q28 34 56 0" fill="none" stroke="#C49A5C" stroke-width="16" stroke-linecap="round" opacity="0.7"/>
+  <!-- harf karosu -->
+  <g transform="translate(512 836) scale(0.86) translate(-512 -900)">
+  <rect x="338" y="746" width="348" height="348" rx="80" fill="#5B3500" opacity="0.45" filter="url(#ince)"/>
+  <rect x="342" y="750" width="340" height="340" rx="78" fill="#C46E00"/>
+  <rect x="342" y="722" width="340" height="340" rx="78" fill="url(#karo)"/>
+  <path d="M404 746 H620" stroke="#FFF3C4" stroke-width="13" stroke-linecap="round"/>
+  <path fill-rule="evenodd" fill="#05494A" d="M428 780 H532 C584 780 612 804 612 842 C612 868 598 886 576 894 C606 902 624 924 624 952 C624 992 592 1016 536 1016 H428 Z M484 824 V876 H526 C546 876 557 867 557 850 C557 833 546 824 526 824 Z M484 914 V972 H532 C556 972 568 962 568 943 C568 924 556 914 532 914 Z"/>
+  </g>
+</svg>

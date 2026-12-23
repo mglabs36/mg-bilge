@@ -1,0 +1,26 @@
+# Müzik | music.note | Çalgılar, türler ve müzik terimleri.
+T|1|isim|davul|Tokmakla vurularak çalınan büyük kasnaklı çalgı
+T|1|isim|gitar|Altı telli, parmakla ya da penayla çalınan çalgı
+T|1|isim|piyano|Siyah ve beyaz tuşlara basılarak çalınan büyük çalgı
+T|1|isim|şarkı|Sözleri ezgiyle söylenen müzik parçası
+T|1|isim|koro|Birlikte şarkı söyleyen insan topluluğu
+T|2|isim|bağlama|Türk halk müziğinin uzun saplı temel telli çalgısı
+T|2|isim|ney|Kamıştan yapılan, üflenerek çalınan çalgı
+T|2|isim|kemençe|Yayla çalınan küçük Karadeniz çalgısı
+T|2|isim|zurna|Davulla birlikte çalınan, tiz sesli üflemeli çalgı
+T|2|isim|türkü|Halkın ortak malı olmuş, ezgili halk şiiri
+T|2|isim|nakarat|Şarkıda kıta aralarında yinelenen bölüm
+T|2|isim|beste|Bir müzik yapıtının özgün ezgisi
+T|2|isim|orkestra|Çeşitli çalgıları birlikte çalan büyük topluluk
+T|2|isim|metronom|Çalışırken tempoyu vuruşlarla gösteren aygıt
+T|3|isim|udi|Ud çalan kişi
+T|3|isim|makam|Türk müziğinde ezginin uyduğu perde ve seyir düzeni
+T|3|isim|akor|Üç ya da daha çok notanın birlikte tınlaması
+T|3|isim|güfte|Bestelenmek için yazılmış şarkı sözü
+T|3|isim|solfej|Notaları adlarıyla ve sesiyle okuma çalışması
+T|3|isim|mızrap|Telli çalgıları çalmakta kullanılan küçük araç
+T|3|isim|perküsyon|Vurularak çalınan çalgıların ortak adı
+D|1|ağız birliği etmek|Önceden anlaşıp aynı şeyi söylemek
+D|2|çalıp oynamak|Bir işi kendi başına, dilediği gibi yürütmek
+D|2|davul çalsan duymaz|Çok derin uyuyan ya da çok dalgın olan
+Z|tiz|pes

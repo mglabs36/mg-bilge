@@ -3,143 +3,201 @@ import SwiftUI
 
 struct HomeView: View {
     @EnvironmentObject private var app: AppModel
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var active: GameMode?
+
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: typeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         ScrollView {
-            VStack(alignment: .leading, spacing: 16) {
-                header
-                LevelBar(level: app.progress.level)
-                wheelCard
-                hiddenCard
-                VStack(spacing: 0) {
-                    ForEach([GameMode.quiz, .chain, .match]) { mode in
-                        modeRow(mode)
-                        if mode != .match { Divider().overlay(Color.cizgi).padding(.leading, 68) }
-                    }
+            VStack(spacing: 16) {
+                hero
+                LazyVGrid(columns: columns, spacing: 14) {
+                    card(.hidden, status: hiddenStatus, order: 1) { HiddenMotif(game: app.dailyHidden) }
+                    card(.quiz, status: "Anlamı bul", order: 2) { QuizMotif() }
+                    card(.chain, status: "Son harften devam", order: 3) { ChainMotif() }
+                    card(.match, status: "Eş ve zıt anlam", order: 4) { MatchMotif() }
                 }
-                .background(Color.yuzey, in: RoundedRectangle(cornerRadius: Layout.corner, style: .continuous))
+                .padding(.horizontal, 16)
             }
-            .padding(20)
+            .padding(.bottom, 24)
             .readableWidth()
         }
-        .background(Color.zemin.ignoresSafeArea())
+        .background(alignment: .top) {
+            // Yukarı çekince de sahnenin rengi sürsün.
+            VStack(spacing: 0) { GameMode.wheel.palette.top.frame(height: 300); Color.zemin }.ignoresSafeArea()
+        }
         .fullScreenCover(item: $active) { mode in
             GameHost(mode: mode, app: app).preferredColorScheme(app.settings.theme.colorScheme)
         }
     }
 
-    private var header: some View {
-        HStack(spacing: 12) {
-            AppLogo(size: 44)
-            Text("Bilge").font(.karo(.largeTitle)).foregroundColor(.murekkep).accessibilityAddTraits(.isHeader)
-            Spacer()
-            if app.streak > 0 {
-                Label("\(app.streak)", systemImage: "flame.fill")
-                    .font(.karo(.subheadline)).foregroundColor(.mercan)
-                    .accessibilityLabel("\(app.streak) günlük seri")
-            }
-            FeatherBadge(count: app.progress.feathers)
-        }
+    private var hiddenStatus: String {
+        guard let game = app.dailyHidden, !game.guesses.isEmpty else { return "Günün kelimesi hazır" }
+        return game.isOver ? "Bugünkü bitti, alıştır" : "\(HiddenGame.maxGuesses - game.guesses.count) denemen kaldı"
     }
 
-    /// Ana mod: kapalı kobalt karo üzerinde çemberin kendisi.
-    private var wheelCard: some View {
-        Button { active = .wheel } label: {
-            HStack(spacing: 16) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(GameMode.wheel.title).font(.karo(.title2))
-                    Text("Bölüm \(app.progress.wheelLevel)").font(.karo(.headline)).foregroundColor(.kehribar)
-                    Text(GameMode.wheel.summary).font(.subheadline).opacity(0.9).multilineTextAlignment(.leading)
+    // MARK: Sahne
+
+    private var hero: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 10) {
+                LevelRing(level: app.progress.level)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(app.progress.level.title).font(.karo(.headline)).foregroundColor(.white)
+                    Text("\(app.progress.level.xpForNext - app.progress.level.xpInLevel) puan sonra seviye \(app.progress.level.number + 1)")
+                        .font(.caption.weight(.semibold)).foregroundColor(.white.opacity(0.85)).lineLimit(1).minimumScaleFactor(0.7)
                 }
                 Spacer(minLength: 0)
-                WheelMotif().frame(width: 112, height: 112)
+                if app.streak > 0 {
+                    Label("\(app.streak)", systemImage: "flame.fill")
+                        .font(.karo(.subheadline)).foregroundColor(.white)
+                        .padding(.horizontal, 11).padding(.vertical, 7)
+                        .background(Color(hex: 0xC4412E), in: Capsule())
+                        .accessibilityLabel("\(app.streak) günlük seri")
+                }
+                FeatherBadge(count: app.progress.feathers)
             }
-            .foregroundColor(.white)
-            .padding(20)
-            .frame(maxWidth: .infinity)
-            .background(Color(red: 0.11, green: 0.24, blue: 0.62), in: RoundedRectangle(cornerRadius: 24, style: .continuous))
-        }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("mod-wheel")
-    }
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
 
-    private var hiddenCard: some View {
-        let daily = app.dailyHidden
-        let status = daily?.isOver == true ? (daily?.isWon == true ? "Bugünün kelimesini çözdün. Alıştırma yap." : "Bugünkü bitti. Alıştırma yap.")
-            : (daily?.guesses.isEmpty ?? true) ? "Bugünün kelimesi seni bekliyor" : "\(6 - (daily?.guesses.count ?? 0)) denemen kaldı"
-        return Button { active = .hidden } label: {
-            VStack(alignment: .leading, spacing: 12) {
-                HStack(spacing: 6) {
-                    ForEach(0..<HiddenGame.length, id: \.self) { i in
-                        let mark = daily.flatMap { game in game.guesses.last.map { game.marks(for: $0)[i] } }
-                        MarkTile(text: daily?.guesses.last.map { Turkish.upper(Array($0)[i]) } ?? "", mark: mark, size: 40)
+            TitleTiles().padding(.top, 22)
+            OwlView(size: 200).padding(.top, 6).padding(.bottom, -22).zIndex(1)
+            Button { active = .wheel } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text("Harf Çemberi").font(.karo(.title3))
+                        Text("Bölüm \(app.progress.wheelLevel)").font(.subheadline.weight(.bold)).opacity(0.85)
                     }
                     Spacer()
-                    Image(systemName: "chevron.right").foregroundColor(.soluk)
+                    Image(systemName: "play.fill").font(.title2.weight(.black))
                 }
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(GameMode.hidden.title).font(.karo(.title3)).foregroundColor(.murekkep)
-                    Text(status).font(.subheadline).foregroundColor(.soluk)
-                }
+                .padding(.vertical, 6)
             }
-            .panel()
+            .buttonStyle(DepthButtonStyle(corner: 22, minHeight: 68))
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("mod-wheel")
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .ignore)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityLabel("\(GameMode.hidden.title). \(status)")
-        .accessibilityIdentifier("mod-hidden")
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
+        .padding(.bottom, 26)
+        .background {
+            Backdrop(palette: GameMode.wheel.palette)
+                .clipShape(Layout.shape(36))
+                .padding(.top, -200)
+                .ignoresSafeArea(edges: .top)
+        }
     }
 
-    private func modeRow(_ mode: GameMode) -> some View {
-        Button { active = mode } label: {
-            HStack(spacing: 14) {
-                Image(systemName: mode.symbol).font(.title3.weight(.semibold)).foregroundColor(.turkuaz).frame(width: 38)
+    // MARK: Mod kartları
+
+    private func card(_ mode: GameMode, status: String, order: Int, @ViewBuilder motif: () -> some View) -> some View {
+        let shape = Layout.shape(26)
+        return Button { active = mode } label: {
+            VStack(alignment: .leading, spacing: 10) {
+                motif().frame(maxWidth: .infinity, minHeight: 74, maxHeight: 74)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(mode.title).font(.karo(.headline)).foregroundColor(.murekkep)
-                    Text(mode.summary).font(.subheadline).foregroundColor(.soluk).multilineTextAlignment(.leading)
+                    Text(mode.title).font(.karo(.headline)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7)
+                    Text(status).font(.footnote.weight(.semibold)).foregroundColor(.white.opacity(0.9)).lineLimit(2)
+                        .multilineTextAlignment(.leading)
                 }
-                Spacer(minLength: 0)
-                Image(systemName: "chevron.right").foregroundColor(.soluk)
             }
             .padding(16)
-            .contentShape(Rectangle())
+            .frame(maxWidth: .infinity, minHeight: 160, alignment: .topLeading)
+            .background(mode.palette.gradient, in: shape)
+            .background(shape.fill(mode.palette.depth).offset(y: 6))
+            .padding(.bottom, 6)
         }
-        .buttonStyle(.plain)
-        .accessibilityElement(children: .combine)
+        .buttonStyle(CardButtonStyle())
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityLabel("\(mode.title). \(status)")
         .accessibilityIdentifier("mod-\(mode.rawValue)")
+        .entrance(order)
     }
 }
 
-extension GameMode {
-    var symbol: String {
-        switch self {
-        case .wheel: return "circle.hexagongrid.fill"
-        case .hidden: return "lock.fill"
-        case .quiz: return "book.fill"
-        case .chain: return "link"
-        case .match: return "rectangle.2.swap"
-        }
-    }
-}
+/// B-İ-L-G-E karoları sırayla düşer, sonra hafifçe dalgalanır.
+private struct TitleTiles: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-/// B-İ-L-G-E harflerinden küçük çember.
-private struct WheelMotif: View {
     var body: some View {
-        ZStack {
-            Circle().fill(.white.opacity(0.14))
-            ForEach(Array("BİLGE".enumerated()), id: \.offset) { i, letter in
-                Text(String(letter)).font(.system(size: 20, weight: .bold, design: .rounded))
-                    .foregroundColor(Color(red: 0.08, green: 0.13, blue: 0.31))
-                    .frame(width: 34, height: 34)
-                    .background(.white, in: Circle())
-                    .offset(Layout.circleOffset(slot: i, count: 5, radius: 36))
+        TimelineView(.animation(minimumInterval: 1.0 / 30, paused: reduceMotion)) { timeline in
+            let time = timeline.date.timeIntervalSinceReferenceDate
+            HStack(spacing: 7) {
+                ForEach(Array("BİLGE".enumerated()), id: \.offset) { i, letter in
+                    let wave: Double = reduceMotion ? 0 : Foundation.sin(time * 2 - Double(i) * 0.7)
+                    LetterTile(text: String(letter), size: 52)
+                        .offset(y: CGFloat(wave) * 4)
+                        .rotationEffect(.degrees(wave * 2.5))
+                        .entrance(i)
+                }
             }
         }
-        .accessibilityHidden(true)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Bilge")
+        .accessibilityAddTraits(.isHeader)
+    }
+}
+
+/// Simgedeki altın karo.
+struct LetterTile: View {
+    let text: String
+    let size: CGFloat
+    var face: Color = .kehribar
+    var edge: Color = .kehribarAlt
+    var ink: Color = .kehribarUstu
+
+    var body: some View {
+        Text(text)
+            .font(.system(size: size * 0.58, weight: .black, design: .rounded))
+            .foregroundColor(ink)
+            .frame(width: size, height: size)
+            .background(face, in: Layout.shape(size * 0.26))
+            .background(Layout.shape(size * 0.26).fill(edge).offset(y: size * 0.09))
+    }
+}
+
+private struct HiddenMotif: View {
+    let game: HiddenGame?
+
+    var body: some View {
+        HStack(spacing: 4) {
+            ForEach(0..<HiddenGame.length, id: \.self) { i in
+                let last = game?.guesses.last
+                MarkTile(text: last.map { Turkish.upper(Array($0)[i]) } ?? "?", mark: last.flatMap { word in game?.marks(for: word)[i] }, size: 27)
+            }
+        }
+        .frame(maxHeight: .infinity)
+    }
+}
+
+private struct QuizMotif: View {
+    var body: some View {
+        ZStack {
+            Image(systemName: "book.fill").font(.system(size: 54, weight: .bold)).foregroundColor(.white.opacity(0.95))
+            LetterTile(text: "?", size: 32).rotationEffect(.degrees(12)).offset(x: 36, y: -18)
+        }
+    }
+}
+
+private struct ChainMotif: View {
+    var body: some View {
+        HStack(spacing: -4) {
+            LetterTile(text: "A", size: 40, face: .white, edge: Color(hex: 0xE3C9A8), ink: Color(hex: 0x6B2E06)).rotationEffect(.degrees(-8))
+            Image(systemName: "link").font(.title3.weight(.black)).foregroundColor(.white).zIndex(1)
+            LetterTile(text: "T", size: 40).rotationEffect(.degrees(8))
+        }
+    }
+}
+
+private struct MatchMotif: View {
+    var body: some View {
+        ZStack {
+            LetterTile(text: "=", size: 42, face: .white, edge: Color(hex: 0xCDB9E6), ink: Color(hex: 0x40226F)).rotationEffect(.degrees(-10)).offset(x: -20, y: -4)
+            LetterTile(text: "≠", size: 42).rotationEffect(.degrees(10)).offset(x: 22, y: 6)
+        }
     }
 }
 

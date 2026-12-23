@@ -1,0 +1,29 @@
+# Spor | figure.run | Sahalardan ringe, spor dünyasının sözcükleri.
+T|1|isim|hakem|Karşılaşmayı kurallara göre yöneten kişi
+T|1|isim|kaleci|Takımının kalesini gole karşı koruyan oyuncu
+T|1|isim|antrenör|Sporcuları karşılaşmalara hazırlayan ve çalıştıran kişi
+T|1|isim|madalya|Başarı gösteren sporcunun boynuna takılan metal ödül
+T|1|isim|kupa|Şampiyon olan takıma verilen kulplu ödül
+T|1|isim|güreş|İki kişinin birbirinin sırtını yere getirmeye çalıştığı spor
+T|2|isim|maraton|Kırk iki kilometreyi aşan uzun mesafe koşusu
+T|2|isim|penaltı|Ceza alanındaki faul sonrası yalnızca kaleciye karşı yapılan atış
+T|2|isim|ofsayt|Futbolda hücum oyuncusunun savunmanın gerisinde kalması kural ihlali
+T|2|isim|servis|Voleybol ve teniste oyunu başlatan vuruş
+T|2|isim|deplasman|Takımın rakibin sahasında oynadığı karşılaşma
+T|2|isim|eskrim|Kılıç benzeri silahlarla yapılan, dokunuşla puan alınan spor
+T|2|isim|kürek|Tekneyi ilerletmek için suya daldırılan geniş uçlu araç
+T|2|isim|sakatlık|Sporcunun oynamasını engelleyen yaralanma durumu
+T|2|isim|kondisyon|Vücudun uzun süre çaba harcayabilme gücü
+T|3|isim|pehlivan|Yağlı güreşte yarışan güçlü sporcu
+T|3|isim|kispet|Yağlı güreşte giyilen dar deri pantolon
+T|3|isim|kemankeş|Ok atmada ustalaşmış kişi
+T|3|isim|cirit|At üstünde değnek atılarak oynanan geleneksel oyun
+T|3|isim|averaj|Atılan ve yenilen gol ya da sayı arasındaki fark
+T|3|isim|dekatlon|On ayrı atletizm dalını birleştiren yarışma
+D|1|top koşturmak|Bir alanda etkin olarak bulunmak
+D|2|havlu atmak|Yenilgiyi kabul edip çekilmek
+D|3|sırtı yere gelmemek|Kimseye yenilmemek
+E|yenmek|mağlup etmek
+E|karşılaşma|müsabaka
+Z|galibiyet|mağlubiyet
+Z|hücum|savunma

@@ -1,0 +1,202 @@
+{
+ "schema": 1,
+ "id": "ulasim",
+ "version": 1,
+ "title": "Yolculuk ve Ulaşım",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "bavul bilet bisiklet durak kaldırım"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "feribot gümrük kavşak konaklama pasaport rota teleferik vagon şerit"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "fayton güzergah kağnı makas navlun vize"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "hemzemin"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "bilet",
+   "category": "isim",
+   "level": 1,
+   "text": "Taşıta binmek ya da gösteriye girmek için alınan belge"
+  },
+  {
+   "word": "bavul",
+   "category": "isim",
+   "level": 1,
+   "text": "Yolculukta eşya taşınan kulplu çanta"
+  },
+  {
+   "word": "durak",
+   "category": "isim",
+   "level": 1,
+   "text": "Otobüslerin yolcu almak için beklediği yer"
+  },
+  {
+   "word": "bisiklet",
+   "category": "isim",
+   "level": 1,
+   "text": "Pedal çevrilerek sürülen iki tekerlekli taşıt"
+  },
+  {
+   "word": "kaldırım",
+   "category": "isim",
+   "level": 1,
+   "text": "Yol kenarında yayaların yürüdüğü yüksekçe bölüm"
+  },
+  {
+   "word": "kavşak",
+   "category": "isim",
+   "level": 2,
+   "text": "Yolların kesiştiği yer"
+  },
+  {
+   "word": "gümrük",
+   "category": "isim",
+   "level": 2,
+   "text": "Ülkeye giren ve çıkan malların denetlendiği yer"
+  },
+  {
+   "word": "pasaport",
+   "category": "isim",
+   "level": 2,
+   "text": "Yurt dışına çıkışta kullanılan kimlik belgesi"
+  },
+  {
+   "word": "vagon",
+   "category": "isim",
+   "level": 2,
+   "text": "Trende yolcu ya da yük taşınan bölüm"
+  },
+  {
+   "word": "rota",
+   "category": "isim",
+   "level": 2,
+   "text": "Taşıtın izleyeceği yol"
+  },
+  {
+   "word": "feribot",
+   "category": "isim",
+   "level": 2,
+   "text": "Araç ve yolcu taşıyan deniz taşıtı"
+  },
+  {
+   "word": "şerit",
+   "category": "isim",
+   "level": 2,
+   "text": "Yolda araçların sıralandığı çizgili bölüm"
+  },
+  {
+   "word": "konaklama",
+   "category": "isim",
+   "level": 2,
+   "text": "Yolculukta geceyi bir yerde geçirme"
+  },
+  {
+   "word": "teleferik",
+   "category": "isim",
+   "level": 2,
+   "text": "Tele asılı kabinle yükseğe taşıyan düzenek"
+  },
+  {
+   "word": "makas",
+   "category": "isim",
+   "level": 3,
+   "text": "Trenin bir raydan ötekine geçmesini sağlayan düzen"
+  },
+  {
+   "word": "fayton",
+   "category": "isim",
+   "level": 3,
+   "text": "Atların çektiği körüklü yolcu arabası"
+  },
+  {
+   "word": "kağnı",
+   "category": "isim",
+   "level": 3,
+   "text": "Öküzlerin çektiği iki tekerlekli tahta araba"
+  },
+  {
+   "word": "vize",
+   "category": "isim",
+   "level": 3,
+   "text": "Yabancı ülkeye giriş için alınan izin"
+  },
+  {
+   "word": "navlun",
+   "category": "isim",
+   "level": 3,
+   "text": "Gemiyle taşınan yük için ödenen ücret"
+  },
+  {
+   "word": "güzergah",
+   "category": "isim",
+   "level": 3,
+   "text": "Yolculukta geçilecek yerlerin sırası"
+  },
+  {
+   "word": "hemzemin",
+   "category": "sifat",
+   "level": 3,
+   "text": "Aynı düzlemde kesişen, eş düzeyde olan"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "yolunu şaşırmak",
+   "level": 1,
+   "meaning": "Doğru yönü bulamayıp başka yere gitmek"
+  },
+  {
+   "phrase": "tekere çomak sokmak",
+   "level": 2,
+   "meaning": "İyi giden işi engellemek"
+  },
+  {
+   "phrase": "son sürat gitmek",
+   "level": 2,
+   "meaning": "En yüksek hızla ilerlemek"
+  },
+  {
+   "phrase": "yaya kalmak",
+   "level": 3,
+   "meaning": "Güvendiği destek olmayınca güç durumda kalmak"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "yolculuk",
+   "b": "seyahat"
+  },
+  {
+   "a": "sürücü",
+   "b": "şoför"
+  },
+  {
+   "a": "uçak alanı",
+   "b": "havaalanı"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "kalkış",
+   "b": "varış"
+  },
+  {
+   "a": "gidiş",
+   "b": "dönüş"
+  }
+ ]
+}

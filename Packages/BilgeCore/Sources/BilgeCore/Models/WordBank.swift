@@ -13,6 +13,8 @@ public final class WordBank: Sendable {
     public let idioms: [Idiom]
     public let synonyms: [WordPair]
     public let antonyms: [WordPair]
+    /// Günün kelimesi yalnızca temel paketten seçilir; böylece indirilen paketler ne olursa olsun herkeste aynıdır.
+    let dailyWords: [String]
 
     private let index: [String: WordEntry]
     private let accepted: Set<String>
@@ -54,6 +56,8 @@ public final class WordBank: Sendable {
         self.idioms = idioms.values.sorted { $0.phrase < $1.phrase }
         self.synonyms = synonyms.sorted { ($0.a, $0.b) < ($1.a, $1.b) }
         self.antonyms = antonyms.sorted { ($0.a, $0.b) < ($1.a, $1.b) }
+        dailyWords = (packs.first?.words ?? []).filter { $0.category != .verb && $0.level <= .medium }
+            .flatMap { $0.words.split(separator: " ").map(String.init) }.filter { $0.count == HiddenGame.length }.sorted()
         byInitial = Dictionary(grouping: entries) { $0.text.first ?? " " }
         byLength = Dictionary(grouping: entries) { $0.text.count }
         shortListed = entries.compactMap { entry in

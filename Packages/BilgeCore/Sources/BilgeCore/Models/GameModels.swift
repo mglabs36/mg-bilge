@@ -33,8 +33,8 @@ public enum GameMode: String, Codable, CaseIterable, Identifiable, Sendable {
                     "Listede olmayan geçerli kelimeler bonus tüy kazandırır."]
         case .hidden:
             return ["Beş harfli gizli kelimeyi en çok altı tahminde bul.",
-                    "Dolu turkuaz: harf doğru yerde. Kesik çizgili sarı: harf var ama yeri başka. Gri: harf yok.",
-                    "Günün kelimesi herkeste aynıdır; istediğin kadar da alıştırma yapabilirsin."]
+                    "Yeşil: harf doğru yerde. Kesik çizgili sarı: harf var ama yeri başka. Gri: harf yok.",
+                    "Günün kelimesi herkeste aynıdır. İstediğin kadar da alıştırma yapabilirsin."]
         case .quiz:
             return ["On soru gelir: tanımdan kelime, deyimin anlamı, eş ve zıt anlam.",
                     "Art arda doğru yanıtlar puanını katlar.",

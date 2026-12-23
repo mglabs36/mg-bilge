@@ -1,0 +1,189 @@
+{
+ "schema": 1,
+ "id": "guvenlik",
+ "version": 1,
+ "title": "Güvenlik ve Vardiya",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "kamera kimlik nöbet telsiz vardiya yangın"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "alarm bariyer dedektör devriye ihbar refakat tahliye tatbikat tutanak"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "müdahale sabotaj teyakkuz"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "mütemadi"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "vardiya",
+   "category": "isim",
+   "level": 1,
+   "text": "Çalışanların sırayla iş başında bulunduğu zaman dilimi"
+  },
+  {
+   "word": "nöbet",
+   "category": "isim",
+   "level": 1,
+   "text": "Bir yeri belirli süre, sırayla bekleyip koruma görevi"
+  },
+  {
+   "word": "telsiz",
+   "category": "isim",
+   "level": 1,
+   "text": "Kablo olmadan karşılıklı konuşmayı sağlayan el aygıtı"
+  },
+  {
+   "word": "kamera",
+   "category": "isim",
+   "level": 1,
+   "text": "Görüntü kaydeden ya da aktaran aygıt"
+  },
+  {
+   "word": "yangın",
+   "category": "isim",
+   "level": 1,
+   "text": "Zarara yol açan, denetimden çıkmış büyük ateş"
+  },
+  {
+   "word": "kimlik",
+   "category": "isim",
+   "level": 1,
+   "text": "Kişinin kim olduğunu gösteren belge"
+  },
+  {
+   "word": "devriye",
+   "category": "isim",
+   "level": 2,
+   "text": "Güvenliği sağlamak için bölgeyi dolaşan görevli ya da ekip"
+  },
+  {
+   "word": "tutanak",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir olayı ayrıntısıyla yazıya döken imzalı belge"
+  },
+  {
+   "word": "tahliye",
+   "category": "isim",
+   "level": 2,
+   "text": "Tehlike anında bir yeri düzenli biçimde boşaltma"
+  },
+  {
+   "word": "tatbikat",
+   "category": "isim",
+   "level": 2,
+   "text": "Gerçek durum varmış gibi yapılan hazırlık çalışması"
+  },
+  {
+   "word": "ihbar",
+   "category": "isim",
+   "level": 2,
+   "text": "Suçu ya da tehlikeyi yetkililere haber verme"
+  },
+  {
+   "word": "alarm",
+   "category": "isim",
+   "level": 2,
+   "text": "Tehlikeyi sesle ya da ışıkla duyuran uyarı"
+  },
+  {
+   "word": "bariyer",
+   "category": "isim",
+   "level": 2,
+   "text": "Araçların geçişini denetleyen açılır kapanır engel"
+  },
+  {
+   "word": "refakat",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir kişiye güvenliği ya da yardımı için eşlik etme"
+  },
+  {
+   "word": "dedektör",
+   "category": "isim",
+   "level": 2,
+   "text": "Gizli metal ya da maddeyi algılayan aygıt"
+  },
+  {
+   "word": "teyakkuz",
+   "category": "isim",
+   "level": 3,
+   "text": "Tehlikeye karşı uyanık ve hazır durumda olma"
+  },
+  {
+   "word": "mütemadi",
+   "category": "sifat",
+   "level": 3,
+   "text": "Aralıksız süregelen"
+  },
+  {
+   "word": "müdahale",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir olaya gidişatını değiştirmek için el atma"
+  },
+  {
+   "word": "sirkülasyon",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir yerdeki insan ya da araç gidiş gelişi"
+  },
+  {
+   "word": "sabotaj",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir işi ya da tesisi bilerek bozma eylemi"
+  },
+  {
+   "word": "intikal etmek",
+   "category": "fiil",
+   "level": 3,
+   "text": "Olay yerine doğru yola çıkıp ulaşmak"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "gözünü dört açmak",
+   "level": 1,
+   "meaning": "Çok dikkatli ve uyanık olmak"
+  },
+  {
+   "phrase": "kuş uçurtmamak",
+   "level": 2,
+   "meaning": "Hiçbir şeyin gözden kaçmasına izin vermemek"
+  },
+  {
+   "phrase": "tetikte olmak",
+   "level": 2,
+   "meaning": "Her an bir şey olacakmış gibi hazır beklemek"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "nöbetçi",
+   "b": "bekçi"
+  },
+  {
+   "a": "güvenlik",
+   "b": "emniyet"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "güvenli",
+   "b": "tehlikeli"
+  }
+ ]
+}

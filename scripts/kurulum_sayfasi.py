@@ -2,7 +2,7 @@
 """Safari'den tek dokunuşla kurulum sayfasını üretir (GitHub Pages, gh-pages dalı).
 
 Kullanım: kurulum_sayfasi.py <sürüm> <çıktı klasörü>
-IPA, herkese açık `v<sürüm>` sürümünden indirilir; yalnızca profilde kayıtlı telefonlara kurulur.
+IPA, herkese açık `v<sürüm>` sürümünden indirilir.
 """
 import pathlib, plistlib, shutil, sys
 from urllib.parse import quote
@@ -21,15 +21,15 @@ PAGE = """<!DOCTYPE html>
 <link rel="icon" href="ikon.svg">
 <link rel="apple-touch-icon" href="ikon.png">
 <style>
-:root{--zemin:#eef3fa;--murekkep:#14224f;--soluk:#52608a;--kobalt:#2450c4;--ustu:#fff}
-@media(prefers-color-scheme:dark){:root{--zemin:#0b1230;--murekkep:#f1f5ff;--soluk:#a9b6dc;--kobalt:#8aa8ff;--ustu:#0b1230}}
+:root{--zemin:#e9f4f0;--murekkep:#0b3130;--soluk:#486964;--altin:#ffb92e;--ustu:#3a2300}
+@media(prefers-color-scheme:dark){:root{--zemin:#06201f;--murekkep:#f2fbf7;--soluk:#a6c9c1;--altin:#ffb92e;--ustu:#3a2300}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--zemin);color:var(--murekkep);font:17px/1.5 ui-rounded,-apple-system,system-ui,sans-serif}
 main{width:100%;max-width:380px;padding:32px 24px;text-align:center}
 img{width:128px;height:128px;border-radius:29px}
 h1{font-size:36px;line-height:1.1;margin:20px 0 4px}
 p{margin:0;color:var(--soluk)}
-a{display:block;margin:28px 0;padding:17px;border-radius:16px;background:var(--kobalt);color:var(--ustu);font-size:19px;font-weight:700;text-decoration:none}
+a{display:block;margin:28px 0;padding:17px;border-radius:16px;background:var(--altin);color:var(--ustu);font-size:19px;font-weight:700;text-decoration:none}
 a:active{opacity:.8}
 a:focus-visible{outline:3px solid var(--murekkep);outline-offset:3px}
 ol{margin:0;padding-left:22px;text-align:left;color:var(--soluk);font-size:15px}
@@ -47,7 +47,6 @@ li{margin:6px 0}
 <li>Yükle'ye dokun, çıkan soruyu onayla.</li>
 <li>Ana ekrana dön, kurulum orada görünür.</li>
 </ol>
-<p style="margin-top:20px;font-size:15px">Yalnızca kayıtlı telefonlara kurulur.</p>
 </main>
 </body>
 </html>

@@ -1,0 +1,28 @@
+# Edebiyat | book.closed.fill | Şiirden romana edebiyat terimleri.
+T|1|isim|şiir|Duyguları ölçü ve ahenkle anlatan dizeler
+T|1|isim|yazar|Kitap ve yazı üreten kişi
+T|1|isim|kahraman|Öyküde olayların merkezindeki kişi
+T|1|isim|fabl|Hayvanları konuşturarak ders veren kısa öykü
+T|2|isim|gazel|Aşkı konu alan, beyitlerle yazılan divan şiiri
+T|2|isim|beyit|Anlamca bütünlük taşıyan iki dize
+T|2|isim|dörtlük|Dört dizeden oluşan şiir birimi
+T|2|isim|deneme|Yazarın görüşlerini kanıtlama kaygısı olmadan anlattığı yazı
+T|2|isim|anı|Kişinin yaşadıklarını sonradan anlattığı yazı türü
+T|2|isim|biyografi|Bir kişinin yaşamını başkasının anlattığı eser
+T|2|isim|betimleme|Varlıkları sözle resim çizer gibi anlatma
+T|2|isim|abartma|Bir şeyi olduğundan çok büyük ya da küçük gösterme sanatı
+T|2|isim|eleştirmen|Eserleri inceleyip değerlendiren yazar
+T|3|isim|mani|Çoğunlukla yedi heceli tek dörtlükten oluşan halk şiiri
+T|3|isim|ağıt|Ölenin ardından söylenen acıklı halk şiiri
+T|3|isim|mahlas|Şairin şiirde kullandığı takma ad
+T|3|isim|kinaye|Sözü gerçek anlamı da düşünülebilecek biçimde mecazlı kullanma
+T|3|isim|aliterasyon|Aynı ünsüzün dizede sıkça yinelenmesi
+T|3|isim|monolog|Kişinin tek başına yaptığı uzun konuşma
+T|3|isim|epope|Kahramanlık olaylarını anlatan destansı eser
+T|3|isim|nesir|Ölçü ve uyak kaygısı taşımayan düzyazı
+D|2|satır aralarını okumak|Yazıda açıkça söylenmeyeni sezmek
+D|3|roman olmak|Yaşadıkları anlatılmaya değer ölçüde ilginç olmak
+E|düzyazı|nesir
+E|dörtlük|kıta
+E|yazın|edebiyat
+Z|nazım|nesir

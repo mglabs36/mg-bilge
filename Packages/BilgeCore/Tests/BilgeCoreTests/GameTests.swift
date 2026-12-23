@@ -71,6 +71,9 @@ final class GameTests: XCTestCase {
         let a = generator.daily(Fixture.day("2026-12-23")), b = generator.daily(Fixture.day("2026-12-23"))
         XCTAssertNotNil(a)
         XCTAssertEqual(a, b)
+        let extra = ContentPack(id: "ek", title: "Ek", words: [.init(category: .noun, level: .easy, words: "zzzzz yyyyy")])
+        let extended = HiddenGenerator(bank: WordBank(packs: [Fixture.pack, extra]))
+        XCTAssertEqual(extended.daily(Fixture.day("2026-12-23")), a, "Ek paket günün kelimesini değiştirmemeli")
         let week = Set((10...19).compactMap { generator.daily(Fixture.day("2026-12-\($0)"))?.answer })
         XCTAssertGreaterThan(week.count, 7)
     }

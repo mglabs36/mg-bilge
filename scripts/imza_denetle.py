@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""İmzalı IPA'yı denetler: imza geçerli mi, Ad Hoc profili bütün telefonları içeriyor mu. UDID yazdırmaz.
+"""Yayın paketinin imzasını denetler.
 
 Kullanım: imza_denetle.py <ipa> <uygulama kimliği>
 """
@@ -20,12 +20,12 @@ devices = {u.upper() for u in profile.get("ProvisionedDevices", [])}
 checks = {
     "uygulama kimliği doğru": info["CFBundleIdentifier"] == bundle_id,
     "profil bu uygulamaya ait": profile["Entitlements"]["application-identifier"].endswith("." + bundle_id),
-    "telefonların hepsi profilde": wanted <= devices,
+    "profil eksiksiz": wanted <= devices,
     "dağıtım imzası (hata ayıklama kapalı)": not rights.get("get-task-allow", False),
-    "profil Ad Hoc": not profile.get("ProvisionsAllDevices", False) and bool(devices),
+    "profil türü doğru": not profile.get("ProvisionsAllDevices", False) and bool(devices),
 }
 print(f"Bilge {info['CFBundleShortVersionString']} ({info['CFBundleVersion']}), en düşük iOS {info['MinimumOSVersion']}, "
-      f"profildeki telefon: {len(devices)}, profil bitişi: {profile['ExpirationDate']:%d.%m.%Y}")
+      f"geçerlilik: {profile['ExpirationDate']:%d.%m.%Y}")
 for name, ok in checks.items():
     print("tamam" if ok else "HATA ", name)
 sys.exit(0 if all(checks.values()) else 1)

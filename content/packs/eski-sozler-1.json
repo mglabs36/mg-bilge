@@ -1,0 +1,212 @@
+{
+ "schema": 1,
+ "id": "eski-sozler",
+ "version": 1,
+ "title": "Eski Kelimeler",
+ "words": [
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "ahbap kundura lakırdı lügat muhabbet payitaht tebessüm"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "hülya kerime mahcubiyet mahdum müsamaha nahiye tefekkür terennüm teşrif vuslat"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "bahtiyar latif mümtaz perişan"
+  },
+  {
+   "category": "zarf",
+   "level": 2,
+   "words": "evvela velhasıl"
+  },
+  {
+   "category": "zarf",
+   "level": 3,
+   "words": "mamafih"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "lakırdı",
+   "category": "isim",
+   "level": 2,
+   "text": "Boş ve gereksiz söz"
+  },
+  {
+   "word": "ahbap",
+   "category": "isim",
+   "level": 2,
+   "text": "Yakın ilişki kurulan arkadaş"
+  },
+  {
+   "word": "muhabbet",
+   "category": "isim",
+   "level": 2,
+   "text": "Dostça söyleşi, sevgi"
+  },
+  {
+   "word": "lügat",
+   "category": "isim",
+   "level": 2,
+   "text": "Sözlüğün eski adı"
+  },
+  {
+   "word": "kundura",
+   "category": "isim",
+   "level": 2,
+   "text": "Ayakkabının eski adı"
+  },
+  {
+   "word": "tebessüm",
+   "category": "isim",
+   "level": 2,
+   "text": "Hafif ve sessiz gülümseme"
+  },
+  {
+   "word": "payitaht",
+   "category": "isim",
+   "level": 2,
+   "text": "Eskiden devletin yönetildiği başkent"
+  },
+  {
+   "word": "evvela",
+   "category": "zarf",
+   "level": 2,
+   "text": "İlk olarak, her şeyden önce"
+  },
+  {
+   "word": "velhasıl",
+   "category": "zarf",
+   "level": 2,
+   "text": "Sözün kısası, kısacası"
+  },
+  {
+   "word": "mahcubiyet",
+   "category": "isim",
+   "level": 3,
+   "text": "Utanma, sıkılma durumu"
+  },
+  {
+   "word": "terennüm",
+   "category": "isim",
+   "level": 3,
+   "text": "Güzel ve hafif sesle şarkı söyleme"
+  },
+  {
+   "word": "mahdum",
+   "category": "isim",
+   "level": 3,
+   "text": "Oğul için kullanılan eski saygı sözü"
+  },
+  {
+   "word": "kerime",
+   "category": "isim",
+   "level": 3,
+   "text": "Kız evlat için kullanılan eski saygı sözü"
+  },
+  {
+   "word": "bahtiyar",
+   "category": "sifat",
+   "level": 3,
+   "text": "Mutlu, talihi iyi olan"
+  },
+  {
+   "word": "teşrif",
+   "category": "isim",
+   "level": 3,
+   "text": "Birinin gelmesiyle onur vermesi"
+  },
+  {
+   "word": "müsamaha",
+   "category": "isim",
+   "level": 3,
+   "text": "Hoş görme, göz yumma"
+  },
+  {
+   "word": "tefekkür",
+   "category": "isim",
+   "level": 3,
+   "text": "Derin derin düşünme"
+  },
+  {
+   "word": "vuslat",
+   "category": "isim",
+   "level": 3,
+   "text": "Sevgiliye kavuşma"
+  },
+  {
+   "word": "hülya",
+   "category": "isim",
+   "level": 3,
+   "text": "Tatlı hayal"
+  },
+  {
+   "word": "nahiye",
+   "category": "isim",
+   "level": 3,
+   "text": "İlçeden küçük eski yönetim birimi"
+  },
+  {
+   "word": "latif",
+   "category": "sifat",
+   "level": 3,
+   "text": "Yumuşak, hoş ve ince güzellikte"
+  },
+  {
+   "word": "mümtaz",
+   "category": "sifat",
+   "level": 3,
+   "text": "Benzerlerinden üstün, seçkin"
+  },
+  {
+   "word": "perişan",
+   "category": "sifat",
+   "level": 3,
+   "text": "Dağınık ve acınacak durumda"
+  },
+  {
+   "word": "mamafih",
+   "category": "zarf",
+   "level": 3,
+   "text": "Bununla birlikte, yine de"
+  }
+ ],
+ "idioms": [],
+ "synonyms": [
+  {
+   "a": "tebessüm",
+   "b": "gülümseme"
+  },
+  {
+   "a": "vuslat",
+   "b": "kavuşma"
+  },
+  {
+   "a": "mümtaz",
+   "b": "seçkin"
+  },
+  {
+   "a": "bahtiyar",
+   "b": "mutlu"
+  },
+  {
+   "a": "lügat",
+   "b": "sözlük"
+  },
+  {
+   "a": "muhabbet",
+   "b": "sohbet"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "vuslat",
+   "b": "ayrılık"
+  }
+ ]
+}

@@ -11,9 +11,13 @@ public struct PackInfo: Codable, Equatable, Identifiable, Sendable {
     public let bytes: Int
     public let sha256: String
     public let minAppVersion: String?
+    /// Listede gösterilen SF simgesi ve içerik sayısı.
+    public let symbol: String?
+    public let items: Int?
 
     public init(id: String, version: Int, title: String, summary: String, file: String, bytes: Int, sha256: String,
-                minAppVersion: String? = nil) {
+                minAppVersion: String? = nil, symbol: String? = nil, items: Int? = nil) {
+        self.symbol = symbol; self.items = items
         self.id = id; self.version = version; self.title = title; self.summary = summary
         self.file = file; self.bytes = bytes; self.sha256 = sha256; self.minAppVersion = minAppVersion
     }

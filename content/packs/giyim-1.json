@@ -1,0 +1,193 @@
+{
+ "schema": 1,
+ "id": "giyim",
+ "version": 1,
+ "title": "Giyim ve Takı",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "eldiven fermuar kazak kemer küpe terlik"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "bilezik gerdanlık ipek kadife manto prova terzi yelek"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "astar cepken kaftan kakma oya yemeni çarık"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "kazak",
+   "category": "isim",
+   "level": 1,
+   "text": "Yünden örülen, baştan geçirilerek giyilen üst giysi"
+  },
+  {
+   "word": "eldiven",
+   "category": "isim",
+   "level": 1,
+   "text": "Eli soğuktan ya da kirden koruyan giyecek"
+  },
+  {
+   "word": "kemer",
+   "category": "isim",
+   "level": 1,
+   "text": "Pantolonun düşmesini önleyen bel kuşağı"
+  },
+  {
+   "word": "küpe",
+   "category": "isim",
+   "level": 1,
+   "text": "Kulağa takılan süs eşyası"
+  },
+  {
+   "word": "terlik",
+   "category": "isim",
+   "level": 1,
+   "text": "Evde giyilen hafif ayakkabı"
+  },
+  {
+   "word": "fermuar",
+   "category": "isim",
+   "level": 1,
+   "text": "Dişleri birbirine geçerek açılıp kapanan bağlama düzeni"
+  },
+  {
+   "word": "terzi",
+   "category": "isim",
+   "level": 2,
+   "text": "Giysi biçen ve diken kişi"
+  },
+  {
+   "word": "kadife",
+   "category": "isim",
+   "level": 2,
+   "text": "Yüzü kısa ve sık tüylü yumuşak kumaş"
+  },
+  {
+   "word": "ipek",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir böceğin kozasından elde edilen parlak lif"
+  },
+  {
+   "word": "gerdanlık",
+   "category": "isim",
+   "level": 2,
+   "text": "Boyna takılan değerli süs"
+  },
+  {
+   "word": "bilezik",
+   "category": "isim",
+   "level": 2,
+   "text": "Kola takılan halka biçimli takı"
+  },
+  {
+   "word": "yelek",
+   "category": "isim",
+   "level": 2,
+   "text": "Kolsuz üst giysisi"
+  },
+  {
+   "word": "manto",
+   "category": "isim",
+   "level": 2,
+   "text": "Kadınların soğukta giydiği uzun üst giysi"
+  },
+  {
+   "word": "prova",
+   "category": "isim",
+   "level": 2,
+   "text": "Dikilen giysiyi bitmeden üzerinde deneme"
+  },
+  {
+   "word": "kaftan",
+   "category": "isim",
+   "level": 3,
+   "text": "Eskiden giyilen, uzun ve süslü üst giysi"
+  },
+  {
+   "word": "yemeni",
+   "category": "isim",
+   "level": 3,
+   "text": "Başa bağlanan, kalıpla basılmış ince kumaş"
+  },
+  {
+   "word": "oya",
+   "category": "isim",
+   "level": 3,
+   "text": "İğne ya da tığla yapılan ince dantel işi"
+  },
+  {
+   "word": "cepken",
+   "category": "isim",
+   "level": 3,
+   "text": "Kolları yırtmaçlı, işlemeli kısa ceket"
+  },
+  {
+   "word": "astar",
+   "category": "isim",
+   "level": 3,
+   "text": "Giysinin iç yüzüne dikilen ince kumaş"
+  },
+  {
+   "word": "kakma",
+   "category": "isim",
+   "level": 3,
+   "text": "Ahşap ya da metal içine başka madde gömerek süsleme"
+  },
+  {
+   "word": "çarık",
+   "category": "isim",
+   "level": 3,
+   "text": "Ham deriden yapılan bağcıklı köy ayakkabısı"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "iki dirhem bir çekirdek",
+   "level": 1,
+   "meaning": "Çok şık ve özenli giyinmiş"
+  },
+  {
+   "phrase": "kırk yamalı bohça",
+   "level": 2,
+   "meaning": "Birbirine uymayan parçalardan oluşan şey"
+  },
+  {
+   "phrase": "dikiş tutturamamak",
+   "level": 2,
+   "meaning": "Hiçbir işte uzun süre kalamamak"
+  },
+  {
+   "phrase": "üstüne tüy dikmek",
+   "level": 3,
+   "meaning": "Kötü bir durumu daha da kötü yapacak bir şey eklemek"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "giysi",
+   "b": "elbise"
+  },
+  {
+   "a": "gerdanlık",
+   "b": "kolye"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "bol",
+   "b": "dar"
+  },
+  {
+   "a": "giymek",
+   "b": "çıkarmak"
+  }
+ ]
+}

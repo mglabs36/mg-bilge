@@ -1,65 +1,100 @@
 import BilgeCore
 import SwiftUI
 
+/// Sekmelerin ortak düzeni: büyük başlık ve kayan içerik.
+struct TabPage<Content: View>: View {
+    let title: String
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Text(title).font(.system(.largeTitle, design: .rounded).weight(.black)).foregroundColor(.murekkep).accessibilityAddTraits(.isHeader)
+                content
+            }
+            .padding(.horizontal, 18)
+            .padding(.top, 12)
+            .padding(.bottom, 28)
+            .readableWidth()
+        }
+        .background(Color.zemin.ignoresSafeArea())
+    }
+}
+
 struct QuestsView: View {
     @EnvironmentObject private var app: AppModel
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var quests: [Quest] { app.progress.quests?.quests ?? [] }
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section {
-                    ForEach(app.progress.quests?.quests ?? []) { quest in
-                        ProgressRow(symbol: quest.isDone ? "checkmark.circle.fill" : "circle", title: quest.title, detail: nil,
-                                    value: quest.progress, target: quest.target, reward: quest.reward, isDone: quest.isDone)
+        TabPage(title: "Görevler") {
+            VStack(alignment: .leading, spacing: 16) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("Bugün").font(.karo(.title2))
+                        Text("Her gece yarısı yenilenir").font(.subheadline.weight(.semibold)).opacity(0.9)
                     }
-                } header: { Text("Bugün") } footer: { Text("Görevler her gece yarısı yenilenir. Ödül, görev bitince kendiliğinden eklenir.") }
-                Section("Başarımlar (\(app.progress.achievements.count) / \(Achievement.all.count))") {
-                    ForEach(Achievement.all) { a in
-                        let isDone = app.progress.achievements[a.id] != nil
-                        ProgressRow(symbol: a.symbol, title: a.title, detail: a.detail, value: a.progress(in: app.progress),
-                                    target: a.target, reward: a.reward, isDone: isDone)
-                    }
+                    Spacer()
+                    OwlView(mood: !quests.isEmpty && quests.allSatisfy(\.isDone) ? .happy : .calm, size: 84)
                 }
+                .foregroundColor(.white)
+                ForEach(quests) { questRow($0) }
             }
-            .bilgeList(title: "Görevler")
+            .padding(18)
+            .background(GameMode.wheel.palette.gradient, in: Layout.shape(28))
+            .entrance(0)
+
+            Text("Başarımlar").font(.karo(.title2)).foregroundColor(.murekkep).padding(.top, 8)
+            Text("\(app.progress.achievements.count) / \(Achievement.all.count) kazanıldı").font(.subheadline.weight(.semibold)).foregroundColor(.soluk).padding(.top, -12)
+            let columns = Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: typeSize.isAccessibilitySize ? 1 : 2)
+            LazyVGrid(columns: columns, spacing: 12) {
+                ForEach(Array(Achievement.all.enumerated()), id: \.element.id) { i, a in medal(a).entrance(min(i, 6)) }
+            }
         }
     }
-}
 
-private struct ProgressRow: View {
-    let symbol: String
-    let title: String
-    let detail: String?
-    let value: Int
-    let target: Int
-    let reward: Int
-    let isDone: Bool
-
-    var body: some View {
-        HStack(alignment: .top, spacing: 14) {
-            Image(systemName: symbol).font(.title3).foregroundColor(isDone ? .turkuaz : .soluk).frame(width: 30)
-            VStack(alignment: .leading, spacing: 5) {
-                Text(title).font(.karo(.headline)).foregroundColor(.murekkep)
-                if let detail { Text(detail).font(.subheadline).foregroundColor(.soluk) }
-                if isDone { Text("Tamamlandı").font(.footnote.weight(.semibold)).foregroundColor(.turkuaz) } else {
-                    Bar(fraction: Double(value) / Double(target))
-                    Text("\(value) / \(target)").font(.footnote).monospacedDigit().foregroundColor(.soluk)
-                }
+    private func questRow(_ quest: Quest) -> some View {
+        HStack(spacing: 12) {
+            ZStack {
+                Circle().fill(quest.isDone ? Color.kehribar : .black.opacity(0.22)).frame(width: 40, height: 40)
+                Image(systemName: quest.isDone ? "checkmark" : "star.fill").font(.headline.weight(.black)).foregroundColor(quest.isDone ? .kehribarUstu : .white)
             }
-            Label("\(reward)", systemImage: "leaf.fill").font(.karo(.footnote)).foregroundColor(isDone ? .soluk : .murekkep)
-                .accessibilityLabel("Ödül \(reward) tüy")
+            VStack(alignment: .leading, spacing: 6) {
+                Text(quest.title).font(.subheadline.weight(.bold)).foregroundColor(.white)
+                Bar(fraction: Double(quest.progress) / Double(quest.target), tint: .kehribar, track: .black.opacity(0.25))
+            }
+            VStack(spacing: 0) {
+                Text("\(quest.progress)/\(quest.target)").font(.karo(.subheadline)).monospacedDigit()
+                Label("\(quest.reward)", systemImage: "leaf.fill").font(.caption.weight(.bold)).foregroundColor(.kehribar)
+                    .accessibilityLabel("Ödül \(quest.reward) tüy")
+            }
+            .foregroundColor(.white)
         }
-        .padding(.vertical, 6)
-        .alignmentGuide(.listRowSeparatorLeading) { _ in 44 }
         .accessibilityElement(children: .combine)
     }
-}
 
-extension View {
-    /// Listelerin ortak görünümü.
-    func bilgeList(title: String) -> some View {
-        scrollContentBackground(.hidden)
-            .background(Color.zemin.ignoresSafeArea())
-            .navigationTitle(title)
+    private func medal(_ a: Achievement) -> some View {
+        let isWon = app.progress.achievements[a.id] != nil
+        let value = a.progress(in: app.progress)
+        return VStack(spacing: 8) {
+            ZStack {
+                Circle().fill(isWon ? Color.kehribarAlt : Color.cizgi).offset(y: 4)
+                Circle().fill(isWon ? Color.kehribar : Color.zemin)
+                Image(systemName: a.symbol).font(.title2.weight(.heavy)).foregroundColor(isWon ? .kehribarUstu : .soluk)
+            }
+            .frame(width: 62, height: 62)
+            Text(a.title).font(.karo(.subheadline)).foregroundColor(.murekkep).multilineTextAlignment(.center)
+            Text(a.detail).font(.caption).foregroundColor(.soluk).multilineTextAlignment(.center).fixedSize(horizontal: false, vertical: true)
+            Spacer(minLength: 0)
+            if isWon { Text("Kazandın").font(.caption.weight(.heavy)).foregroundColor(.dogru) } else {
+                Bar(fraction: Double(value) / Double(a.target), height: 8)
+                Text("\(value) / \(a.target)").font(.caption.weight(.semibold)).monospacedDigit().foregroundColor(.soluk)
+            }
+        }
+        .frame(maxWidth: .infinity, minHeight: 178)
+        .padding(14)
+        .background(Color.yuzey, in: Layout.shape(22))
+        .accessibilityElement(children: .combine)
     }
 }

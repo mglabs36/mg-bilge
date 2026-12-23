@@ -10,25 +10,16 @@ struct HiddenView: View {
         GameScaffold(mode: .hidden, title: model.game?.isDaily == false ? "Alıştırma" : "Günün Kelimesi",
                      hasProgress: model.hasProgress,
                      hint: model.game == nil ? nil : .init(cost: HintCost.revealLetter, title: "Doğru yerde bir harf aç", action: model.hint),
-                     reward: model.reward, learned: model.game.map { [$0.answer] } ?? [],
+                     reward: model.reward, resultDelay: 1.7, resultNote: note, learned: model.game.map { [$0.answer] } ?? [],
                      replayTitle: "Alıştırma yap", replay: model.startPractice) {
             if let game = model.game { board(game) } else {
                 EmptyState(text: "Kelime hazırlanamadı. Ayarlar'dan kelime paketlerini güncellemeyi dene.")
             }
         }
-        .overlay(alignment: .top) { answerBanner }
     }
 
-    /// Tur bitince gizli kelimeyi başlığın altında söyler.
-    @ViewBuilder private var answerBanner: some View {
-        if model.reward != nil, let game = model.game {
-            Text("\(game.isWon ? "Bildin" : "Kelime şuydu"): \(Turkish.upper(game.answer))")
-                .font(.karo(.headline))
-                .foregroundColor(game.isWon ? .turkuaz : .mercan)
-                .padding(.top, 58)
-                .accessibilityIdentifier("cevap")
-        }
-    }
+    /// Tur bitince gizli kelimeyi söyler.
+    private var note: String? { model.game.map { "\($0.isWon ? "Bildin" : "Kelime şuydu"): \(Turkish.upper($0.answer))" } }
 
     private func board(_ game: HiddenGame) -> some View {
         VStack(spacing: 16) {
@@ -55,7 +46,7 @@ struct HiddenView: View {
     @ViewBuilder private func cell(_ column: Int, row: Int, game: HiddenGame, size: CGFloat) -> some View {
         if row < game.guesses.count {
             let guess = game.guesses[row]
-            MarkTile(text: Turkish.upper(Array(guess)[column]), mark: game.marks(for: guess)[column], size: size)
+            MarkTile(text: Turkish.upper(Array(guess)[column]), mark: game.marks(for: guess)[column], size: size, flipDelay: Double(column) * 0.18)
         } else if row == game.guesses.count {
             let typed = Array(model.typed)
             let isHint = column >= typed.count && game.hints.contains(column)
@@ -73,43 +64,65 @@ struct MarkTile: View {
     let mark: LetterMark?
     let size: CGFloat
     var isFaded = false
+    /// Verilirse karo bu kadar bekleyip dönerek rengini gösterir.
+    var flipDelay: Double?
+    @State private var angle: Double = 0
+    @State private var isRevealed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private var shown: LetterMark? { flipDelay == nil || isRevealed ? mark : nil }
 
     var body: some View {
         Text(text)
-            .font(.system(size: size * 0.52, weight: .bold, design: .rounded))
-            .foregroundColor(mark.foreground)
+            .font(.system(size: size * 0.54, weight: .black, design: .rounded))
+            .foregroundColor(shown == nil ? .white : shown.foreground)
             .opacity(isFaded ? 0.45 : 1)
             .frame(width: size, height: size)
-            .background(mark.background, in: shape)
+            .background(shown == nil ? Color.white.opacity(text.isEmpty ? 0.1 : 0.24) : shown.background, in: shape)
             .overlay {
-                switch mark {
-                case .none: shape.strokeBorder(text.isEmpty ? Color.cizgi : Color.soluk, lineWidth: 1.5)
+                switch shown {
+                case .none: shape.strokeBorder(.white.opacity(text.isEmpty ? 0.3 : 0.75), lineWidth: 2)
                 case .present: shape.inset(by: 3).strokeBorder(Color.kehribarUstu, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
                 default: EmptyView()
                 }
             }
-            .animation(.easeOut(duration: 0.25), value: mark)
+            .rotation3DEffect(.degrees(angle), axis: (x: 1, y: 0, z: 0), perspective: 0.4)
+            .scaleEffect(text.isEmpty || mark != nil ? 1 : 1.04)
+            .animation(.spring(response: 0.2, dampingFraction: 0.5), value: text)
+            .onAppear(perform: flip)
             .accessibilityElement()
             .accessibilityLabel(text.isEmpty ? "boş" : [text, mark.spoken].compactMap { $0 }.joined(separator: ", "))
     }
 
-    private var shape: RoundedRectangle { RoundedRectangle(cornerRadius: size * 0.2, style: .continuous) }
+    private var shape: RoundedRectangle { Layout.shape(size * 0.22) }
+
+    /// Karo yarıya kadar döner, görünmediği anda rengi değişir, sonra geri döner.
+    private func flip() {
+        guard let flipDelay, mark != nil, !isRevealed else { return }
+        guard !reduceMotion else { isRevealed = true; return }
+        withAnimation(.easeIn(duration: 0.16).delay(flipDelay)) { angle = 90 }
+        DispatchQueue.main.asyncAfter(deadline: .now() + flipDelay + 0.17) {
+            isRevealed = true
+            angle = -90
+            withAnimation(.spring(response: 0.3, dampingFraction: 0.6)) { angle = 0 }
+        }
+    }
 }
 
 extension Optional where Wrapped == LetterMark {
     var background: Color {
         switch self {
-        case .none: return .yuzey
-        case .correct: return .turkuaz
+        case .none: return Color(hex: 0xFFFBF0)
+        case .correct: return Color(hex: 0x16834A)
         case .present: return .kehribar
-        case .absent: return .pasif
+        case .absent: return .black.opacity(0.42)
         }
     }
 
     var foreground: Color {
         switch self {
-        case .none: return .murekkep
-        case .correct: return .turkuazUstu
+        case .none: return Color(hex: 0x14224F)
+        case .correct: return .white
         case .present: return .kehribarUstu
         case .absent: return .white
         }
@@ -139,9 +152,9 @@ private struct TurkishKeyboard: View {
                     ForEach(row, id: \.self) { key($0) }
                     if i == Turkish.keyboardRows.count - 1 {
                         Button(action: delete) {
-                            Image(systemName: "delete.left").font(.body.weight(.semibold)).foregroundColor(.murekkep)
+                            Image(systemName: "delete.left").font(.body.weight(.bold)).foregroundColor(Color(hex: 0x14224F))
                                 .frame(maxWidth: .infinity, minHeight: 50)
-                                .background(Color.cizgi, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                                .background(Color(hex: 0xC9D6F2), in: Layout.shape(10))
                         }
                         .accessibilityLabel("Sil")
                     }
@@ -160,12 +173,13 @@ private struct TurkishKeyboard: View {
         let mark = marks[letter]
         return Button { type(letter) } label: {
             Text(Turkish.upper(letter))
-                .font(.system(size: 20, weight: .semibold, design: .rounded))
+                .font(.system(size: 21, weight: .bold, design: .rounded))
                 .foregroundColor(mark.foreground)
                 .frame(maxWidth: .infinity, minHeight: 50)
-                .background(mark.background, in: RoundedRectangle(cornerRadius: 8, style: .continuous))
+                .background(mark.background, in: Layout.shape(10))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(CardButtonStyle())
+        .animation(.easeInOut(duration: 0.3).delay(0.9), value: mark)
         .accessibilityLabel([Turkish.upper(letter), mark.spoken].compactMap { $0 }.joined(separator: ", "))
         .accessibilityIdentifier("tus-\(letter)")
     }

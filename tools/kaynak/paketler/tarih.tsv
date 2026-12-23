@@ -1,0 +1,28 @@
+# Tarih ve Saray | building.columns.fill | Osmanlı'dan bugüne tarih sözcükleri.
+T|1|isim|kale|Savunma için yapılmış surlu ve burçlu yapı
+T|1|isim|padişah|Osmanlı Devleti'nin başındaki hükümdar
+T|1|isim|taht|Hükümdarın oturduğu süslü ve yüksek koltuk
+T|1|isim|zafer|Savaşta ya da mücadelede kazanılan büyük başarı
+T|2|isim|sadrazam|Osmanlıda padişahtan sonra gelen en yüksek yönetici
+T|2|isim|yeniçeri|Osmanlı ordusunda devşirme yöntemiyle yetişen yaya askeri
+T|2|isim|kuşatma|Bir kaleyi ya da kenti askerle çevirip teslime zorlama
+T|2|isim|fetih|Bir ülkeyi ya da kenti savaşarak alma
+T|2|isim|hanedan|Yönetimi babadan oğula aktaran hükümdar ailesi
+T|2|isim|antlaşma|Devletlerin savaşı bitirmek ya da iş birliği için imzaladığı belge
+T|2|isim|mütareke|Savaşan tarafların çarpışmayı geçici olarak durdurması
+T|2|isim|saltanat|Ülkenin bir hükümdar soyunca yönetilmesi
+T|2|isim|arkeolog|Kazı yaparak eski uygarlıkları inceleyen bilim insanı
+T|3|isim|divan|Osmanlıda devlet işlerinin görüşüldüğü yüksek kurul
+T|3|isim|tuğra|Padişahın adını taşıyan süslü imza
+T|3|isim|akıncı|Düşman topraklarına ani baskınlar yapan hafif süvari
+T|3|isim|sancak|Osmanlıda ilden küçük yönetim bölgesi ya da askeri bayrak
+T|3|isim|lala|Şehzadelerin eğitimiyle görevlendirilen deneyimli kişi
+T|3|isim|şehzade|Padişahın erkek çocuğu
+T|3|isim|defterdar|Osmanlıda devletin gelir ve giderlerinden sorumlu görevli
+T|3|isim|lonca|Aynı işi yapan esnafın kurduğu eski meslek birliği
+T|3|isim|tımar|Hizmet karşılığı askerlere verilen toprak geliri
+D|2|tarihe karışmak|Artık var olmamak, unutulmuş olmak
+D|3|çağ açmak|Yeni ve önemli bir dönemi başlatmak
+E|hükümdar|padişah
+E|zafer|utku
+Z|zafer|yenilgi

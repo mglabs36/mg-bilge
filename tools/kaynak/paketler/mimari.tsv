@@ -1,0 +1,29 @@
+# Yapı ve Mimari | building.2.fill | Evlerden kervansaraylara yapı sözcükleri.
+T|1|isim|çatı|Yapıyı üstten örten bölüm
+T|1|isim|tuğla|Kilin pişirilmesiyle yapılan yapı malzemesi
+T|1|isim|balkon|Evin dışa açılan korkuluklu çıkıntısı
+T|1|isim|kule|Dar tabanlı, çok yüksek yapı
+T|1|isim|tünel|Dağın ya da yerin altından geçen yol
+T|2|isim|sütun|Yapıyı taşıyan yuvarlak ve uzun dikme
+T|2|isim|kiremit|Çatıları kaplayan pişmiş toprak levha
+T|2|isim|temel|Yapının toprak altında kalan taşıyıcı bölümü
+T|2|isim|saçak|Çatının duvardan dışarı taşan kenarı
+T|2|isim|çini|Üzeri desenli ve sırlı duvar kaplaması
+T|2|isim|iskele|Yapı işçilerinin üzerinde çalıştığı geçici kuruluş
+T|2|isim|harç|Taş ve tuğlaları birbirine tutturan karışım
+T|2|isim|mimar|Yapıları tasarlayan ve planını çizen kişi
+T|2|isim|sarnıç|Yağmur suyunun biriktirildiği kapalı depo
+T|3|isim|revak|Önü açık, üstü örtülü sütunlu gölgelik
+T|3|isim|mihrap|Camide kıbleyi gösteren oyuk
+T|3|isim|imaret|Yoksullara yemek dağıtılan eski hayır kurumu
+T|3|isim|bimarhane|Osmanlıda hastaların bakıldığı şifa evi
+T|3|isim|restorasyon|Eski yapıyı aslına uygun onarma
+T|3|isim|avlu|Yapıların ortasında ya da önünde üstü açık alan
+T|3|isim|pervaz|Kapı ve pencere kenarını çevreleyen süslü çerçeve
+D|2|temelini atmak|Bir işin başlangıcını yapmak
+D|2|taş üstünde taş bırakmamak|Her yeri yakıp yıkmak
+D|3|duvara konuşmak|Dinlemeyen birine boşuna söz söylemek
+E|yapı|bina
+E|konut|mesken
+Z|yapmak|yıkmak
+Z|tavan|taban

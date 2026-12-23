@@ -1,0 +1,28 @@
+# Matematik | function | Sayılar, şekiller ve hesap.
+T|1|isim|üçgen|Üç kenarı ve üç köşesi olan şekil
+T|1|isim|toplama|Sayıları bir araya getirme işlemi
+T|1|isim|çember|Merkeze eşit uzaklıktaki noktaların oluşturduğu eğri
+T|1|isim|cetvel|Uzunluk ölçmeye ve düz çizgi çizmeye yarayan araç
+T|1|isim|küp|Altı eş kareden oluşan cisim
+T|2|isim|kesir|Bütünün parçalarını gösteren sayı
+T|2|isim|çarpım|Sayıların birbiriyle kaç kat alındığını gösteren sonuç
+T|2|isim|payda|Kesirde çizginin altında kalan sayı
+T|2|isim|yarıçap|Merkezden çembere olan uzaklık
+T|2|isim|denklem|İçinde bilinmeyen bulunan eşitlik
+T|2|isim|ortalama|Değerler toplamının değer sayısına bölümü
+T|2|isim|olasılık|Bir olayın gerçekleşme şansının sayıyla anlatımı
+T|2|isim|çevre|Bir şeklin kenarlarının toplam uzunluğu
+T|2|isim|yüzde|Yüz parçadan kaçının alındığını gösteren oran
+T|3|isim|hipotenüs|Dik üçgende doksan derecenin karşısındaki kenar
+T|3|sifat|asal|Yalnızca bire ve kendine bölünebilen (sayı)
+T|3|isim|logaritma|Bir sayının hangi kuvvetle elde edildiğini veren işlem
+T|3|isim|teorem|Kanıtlanmış matematiksel önerme
+T|3|isim|türev|Bir işlevin anlık değişim hızı
+T|3|isim|matris|Sayıların satır ve sütunlara dizildiği tablo
+T|3|isim|faktöriyel|Birden başlayıp sayıya kadar olanların çarpımı
+D|1|hesap kitap yapmak|Bir işin gelirini giderini iyice düşünmek
+D|2|hesabını bilmek|Parasını ölçülü ve planlı harcamak
+D|2|iki kere iki dört eder gibi|Hiç kuşku götürmeyecek kadar kesin
+Z|çarpma|bölme
+Z|artı|eksi
+Z|çift sayı|tek sayı

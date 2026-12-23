@@ -1,11 +1,5 @@
 #!/usr/bin/env python3
-"""İmzadan önce Apple hesabını hazırlar: telefonları ve uygulama kimliğini kaydeder.
-
-Kullanım: apple_hazirla.py <yazılacak .p8 yolu> <uygulama kimliği>
-Gizli değerler ortamdan okunur (ASC_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID, DEVICE_UDID) ve ekrana yazılmaz.
-DEVICE_UDID birden çok telefon içerebilir (boşluk, virgül ya da satırla ayrılmış).
-Son satırda yalnızca takım kimliğini standart çıktıya yazar; açıklamalar hata akışına gider.
-"""
+"""Yayın öncesi Apple hesabını hazırlar. Kullanım: apple_hazirla.py <anahtar yolu> <uygulama kimliği>"""
 import base64, json, os, re, subprocess, sys, textwrap, time, urllib.error, urllib.parse, urllib.request
 
 SECRETS = ("ASC_KEY_P8", "ASC_KEY_ID", "ASC_ISSUER_ID", "DEVICE_UDID")

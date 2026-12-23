@@ -1,0 +1,183 @@
+{
+ "schema": 1,
+ "id": "edebiyat",
+ "version": 1,
+ "title": "Edebiyat",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "fabl kahraman yazar şiir"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "abartma anı betimleme beyit biyografi deneme dörtlük eleştirmen gazel"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "ağıt epope kinaye mahlas mani monolog nesir"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "şiir",
+   "category": "isim",
+   "level": 1,
+   "text": "Duyguları ölçü ve ahenkle anlatan dizeler"
+  },
+  {
+   "word": "yazar",
+   "category": "isim",
+   "level": 1,
+   "text": "Kitap ve yazı üreten kişi"
+  },
+  {
+   "word": "kahraman",
+   "category": "isim",
+   "level": 1,
+   "text": "Öyküde olayların merkezindeki kişi"
+  },
+  {
+   "word": "fabl",
+   "category": "isim",
+   "level": 1,
+   "text": "Hayvanları konuşturarak ders veren kısa öykü"
+  },
+  {
+   "word": "gazel",
+   "category": "isim",
+   "level": 2,
+   "text": "Aşkı konu alan, beyitlerle yazılan divan şiiri"
+  },
+  {
+   "word": "beyit",
+   "category": "isim",
+   "level": 2,
+   "text": "Anlamca bütünlük taşıyan iki dize"
+  },
+  {
+   "word": "dörtlük",
+   "category": "isim",
+   "level": 2,
+   "text": "Dört dizeden oluşan şiir birimi"
+  },
+  {
+   "word": "deneme",
+   "category": "isim",
+   "level": 2,
+   "text": "Yazarın görüşlerini kanıtlama kaygısı olmadan anlattığı yazı"
+  },
+  {
+   "word": "anı",
+   "category": "isim",
+   "level": 2,
+   "text": "Kişinin yaşadıklarını sonradan anlattığı yazı türü"
+  },
+  {
+   "word": "biyografi",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir kişinin yaşamını başkasının anlattığı eser"
+  },
+  {
+   "word": "betimleme",
+   "category": "isim",
+   "level": 2,
+   "text": "Varlıkları sözle resim çizer gibi anlatma"
+  },
+  {
+   "word": "abartma",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir şeyi olduğundan çok büyük ya da küçük gösterme sanatı"
+  },
+  {
+   "word": "eleştirmen",
+   "category": "isim",
+   "level": 2,
+   "text": "Eserleri inceleyip değerlendiren yazar"
+  },
+  {
+   "word": "mani",
+   "category": "isim",
+   "level": 3,
+   "text": "Çoğunlukla yedi heceli tek dörtlükten oluşan halk şiiri"
+  },
+  {
+   "word": "ağıt",
+   "category": "isim",
+   "level": 3,
+   "text": "Ölenin ardından söylenen acıklı halk şiiri"
+  },
+  {
+   "word": "mahlas",
+   "category": "isim",
+   "level": 3,
+   "text": "Şairin şiirde kullandığı takma ad"
+  },
+  {
+   "word": "kinaye",
+   "category": "isim",
+   "level": 3,
+   "text": "Sözü gerçek anlamı da düşünülebilecek biçimde mecazlı kullanma"
+  },
+  {
+   "word": "aliterasyon",
+   "category": "isim",
+   "level": 3,
+   "text": "Aynı ünsüzün dizede sıkça yinelenmesi"
+  },
+  {
+   "word": "monolog",
+   "category": "isim",
+   "level": 3,
+   "text": "Kişinin tek başına yaptığı uzun konuşma"
+  },
+  {
+   "word": "epope",
+   "category": "isim",
+   "level": 3,
+   "text": "Kahramanlık olaylarını anlatan destansı eser"
+  },
+  {
+   "word": "nesir",
+   "category": "isim",
+   "level": 3,
+   "text": "Ölçü ve uyak kaygısı taşımayan düzyazı"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "satır aralarını okumak",
+   "level": 2,
+   "meaning": "Yazıda açıkça söylenmeyeni sezmek"
+  },
+  {
+   "phrase": "roman olmak",
+   "level": 3,
+   "meaning": "Yaşadıkları anlatılmaya değer ölçüde ilginç olmak"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "düzyazı",
+   "b": "nesir"
+  },
+  {
+   "a": "dörtlük",
+   "b": "kıta"
+  },
+  {
+   "a": "yazın",
+   "b": "edebiyat"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "nazım",
+   "b": "nesir"
+  }
+ ]
+}

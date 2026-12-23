@@ -1,0 +1,188 @@
+{
+ "schema": 1,
+ "id": "matematik",
+ "version": 1,
+ "title": "Matematik",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "cetvel küp toplama çember üçgen"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "denklem kesir olasılık ortalama payda yarıçap yüzde çarpım çevre"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "faktöriyel hipotenüs logaritma matris teorem türev"
+  },
+  {
+   "category": "sifat",
+   "level": 3,
+   "words": "asal"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "üçgen",
+   "category": "isim",
+   "level": 1,
+   "text": "Üç kenarı ve üç köşesi olan şekil"
+  },
+  {
+   "word": "toplama",
+   "category": "isim",
+   "level": 1,
+   "text": "Sayıları bir araya getirme işlemi"
+  },
+  {
+   "word": "çember",
+   "category": "isim",
+   "level": 1,
+   "text": "Merkeze eşit uzaklıktaki noktaların oluşturduğu eğri"
+  },
+  {
+   "word": "cetvel",
+   "category": "isim",
+   "level": 1,
+   "text": "Uzunluk ölçmeye ve düz çizgi çizmeye yarayan araç"
+  },
+  {
+   "word": "küp",
+   "category": "isim",
+   "level": 1,
+   "text": "Altı eş kareden oluşan cisim"
+  },
+  {
+   "word": "kesir",
+   "category": "isim",
+   "level": 2,
+   "text": "Bütünün parçalarını gösteren sayı"
+  },
+  {
+   "word": "çarpım",
+   "category": "isim",
+   "level": 2,
+   "text": "Sayıların birbiriyle kaç kat alındığını gösteren sonuç"
+  },
+  {
+   "word": "payda",
+   "category": "isim",
+   "level": 2,
+   "text": "Kesirde çizginin altında kalan sayı"
+  },
+  {
+   "word": "yarıçap",
+   "category": "isim",
+   "level": 2,
+   "text": "Merkezden çembere olan uzaklık"
+  },
+  {
+   "word": "denklem",
+   "category": "isim",
+   "level": 2,
+   "text": "İçinde bilinmeyen bulunan eşitlik"
+  },
+  {
+   "word": "ortalama",
+   "category": "isim",
+   "level": 2,
+   "text": "Değerler toplamının değer sayısına bölümü"
+  },
+  {
+   "word": "olasılık",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir olayın gerçekleşme şansının sayıyla anlatımı"
+  },
+  {
+   "word": "çevre",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir şeklin kenarlarının toplam uzunluğu"
+  },
+  {
+   "word": "yüzde",
+   "category": "isim",
+   "level": 2,
+   "text": "Yüz parçadan kaçının alındığını gösteren oran"
+  },
+  {
+   "word": "hipotenüs",
+   "category": "isim",
+   "level": 3,
+   "text": "Dik üçgende doksan derecenin karşısındaki kenar"
+  },
+  {
+   "word": "asal",
+   "category": "sifat",
+   "level": 3,
+   "text": "Yalnızca bire ve kendine bölünebilen (sayı)"
+  },
+  {
+   "word": "logaritma",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir sayının hangi kuvvetle elde edildiğini veren işlem"
+  },
+  {
+   "word": "teorem",
+   "category": "isim",
+   "level": 3,
+   "text": "Kanıtlanmış matematiksel önerme"
+  },
+  {
+   "word": "türev",
+   "category": "isim",
+   "level": 3,
+   "text": "Bir işlevin anlık değişim hızı"
+  },
+  {
+   "word": "matris",
+   "category": "isim",
+   "level": 3,
+   "text": "Sayıların satır ve sütunlara dizildiği tablo"
+  },
+  {
+   "word": "faktöriyel",
+   "category": "isim",
+   "level": 3,
+   "text": "Birden başlayıp sayıya kadar olanların çarpımı"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "hesap kitap yapmak",
+   "level": 1,
+   "meaning": "Bir işin gelirini giderini iyice düşünmek"
+  },
+  {
+   "phrase": "hesabını bilmek",
+   "level": 2,
+   "meaning": "Parasını ölçülü ve planlı harcamak"
+  },
+  {
+   "phrase": "iki kere iki dört eder gibi",
+   "level": 2,
+   "meaning": "Hiç kuşku götürmeyecek kadar kesin"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": [
+  {
+   "a": "çarpma",
+   "b": "bölme"
+  },
+  {
+   "a": "artı",
+   "b": "eksi"
+  },
+  {
+   "a": "çift sayı",
+   "b": "tek sayı"
+  }
+ ]
+}

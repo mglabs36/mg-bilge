@@ -1,0 +1,185 @@
+{
+ "schema": 1,
+ "id": "tarih",
+ "version": 1,
+ "title": "Tarih ve Saray",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "kale padişah taht zafer"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "antlaşma arkeolog fetih hanedan kuşatma mütareke sadrazam saltanat yeniçeri"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "akıncı defterdar divan lala lonca sancak tuğra tımar şehzade"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "kale",
+   "category": "isim",
+   "level": 1,
+   "text": "Savunma için yapılmış surlu ve burçlu yapı"
+  },
+  {
+   "word": "padişah",
+   "category": "isim",
+   "level": 1,
+   "text": "Osmanlı Devleti'nin başındaki hükümdar"
+  },
+  {
+   "word": "taht",
+   "category": "isim",
+   "level": 1,
+   "text": "Hükümdarın oturduğu süslü ve yüksek koltuk"
+  },
+  {
+   "word": "zafer",
+   "category": "isim",
+   "level": 1,
+   "text": "Savaşta ya da mücadelede kazanılan büyük başarı"
+  },
+  {
+   "word": "sadrazam",
+   "category": "isim",
+   "level": 2,
+   "text": "Osmanlıda padişahtan sonra gelen en yüksek yönetici"
+  },
+  {
+   "word": "yeniçeri",
+   "category": "isim",
+   "level": 2,
+   "text": "Osmanlı ordusunda devşirme yöntemiyle yetişen yaya askeri"
+  },
+  {
+   "word": "kuşatma",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir kaleyi ya da kenti askerle çevirip teslime zorlama"
+  },
+  {
+   "word": "fetih",
+   "category": "isim",
+   "level": 2,
+   "text": "Bir ülkeyi ya da kenti savaşarak alma"
+  },
+  {
+   "word": "hanedan",
+   "category": "isim",
+   "level": 2,
+   "text": "Yönetimi babadan oğula aktaran hükümdar ailesi"
+  },
+  {
+   "word": "antlaşma",
+   "category": "isim",
+   "level": 2,
+   "text": "Devletlerin savaşı bitirmek ya da iş birliği için imzaladığı belge"
+  },
+  {
+   "word": "mütareke",
+   "category": "isim",
+   "level": 2,
+   "text": "Savaşan tarafların çarpışmayı geçici olarak durdurması"
+  },
+  {
+   "word": "saltanat",
+   "category": "isim",
+   "level": 2,
+   "text": "Ülkenin bir hükümdar soyunca yönetilmesi"
+  },
+  {
+   "word": "arkeolog",
+   "category": "isim",
+   "level": 2,
+   "text": "Kazı yaparak eski uygarlıkları inceleyen bilim insanı"
+  },
+  {
+   "word": "divan",
+   "category": "isim",
+   "level": 3,
+   "text": "Osmanlıda devlet işlerinin görüşüldüğü yüksek kurul"
+  },
+  {
+   "word": "tuğra",
+   "category": "isim",
+   "level": 3,
+   "text": "Padişahın adını taşıyan süslü imza"
+  },
+  {
+   "word": "akıncı",
+   "category": "isim",
+   "level": 3,
+   "text": "Düşman topraklarına ani baskınlar yapan hafif süvari"
+  },
+  {
+   "word": "sancak",
+   "category": "isim",
+   "level": 3,
+   "text": "Osmanlıda ilden küçük yönetim bölgesi ya da askeri bayrak"
+  },
+  {
+   "word": "lala",
+   "category": "isim",
+   "level": 3,
+   "text": "Şehzadelerin eğitimiyle görevlendirilen deneyimli kişi"
+  },
+  {
+   "word": "şehzade",
+   "category": "isim",
+   "level": 3,
+   "text": "Padişahın erkek çocuğu"
+  },
+  {
+   "word": "defterdar",
+   "category": "isim",
+   "level": 3,
+   "text": "Osmanlıda devletin gelir ve giderlerinden sorumlu görevli"
+  },
+  {
+   "word": "lonca",
+   "category": "isim",
+   "level": 3,
+   "text": "Aynı işi yapan esnafın kurduğu eski meslek birliği"
+  },
+  {
+   "word": "tımar",
+   "category": "isim",
+   "level": 3,
+   "text": "Hizmet karşılığı askerlere verilen toprak geliri"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "tarihe karışmak",
+   "level": 2,
+   "meaning": "Artık var olmamak, unutulmuş olmak"
+  },
+  {
+   "phrase": "çağ açmak",
+   "level": 3,
+   "meaning": "Yeni ve önemli bir dönemi başlatmak"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "hükümdar",
+   "b": "padişah"
+  },
+  {
+   "a": "zafer",
+   "b": "utku"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "zafer",
+   "b": "yenilgi"
+  }
+ ]
+}

@@ -9,6 +9,8 @@ public struct RewardSummary: Equatable, Sendable {
     public var completedQuests: [Quest] = []
     public var newAchievements: [String] = []
     public var isBestScore = false
+    public var won = false
+    public var perfect = false
     public var leveledUp: Bool { levelAfter > levelBefore }
 
     public init(levelBefore: Int = 1) { self.levelBefore = levelBefore }
@@ -27,6 +29,8 @@ public enum ProgressEngine {
     public static func apply(_ result: GameResult, to p: inout PlayerProgress, day: DayKey) -> RewardSummary {
         refresh(&p, day: day)
         var reward = RewardSummary(levelBefore: p.level.number)
+        reward.won = result.won
+        reward.perfect = result.perfect
         updateStreak(&p, day: day)
         reward.isBestScore = updateStats(&p.stats, with: result)
         if result.mode == .wheel, result.won { p.wheelLevel += 1 }

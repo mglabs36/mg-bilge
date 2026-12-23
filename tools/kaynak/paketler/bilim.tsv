@@ -1,0 +1,28 @@
+# Bilim | atom | Fizik, kimya ve biyolojinin temel kavramları.
+T|1|isim|mıknatıs|Demiri kendine çeken cisim
+T|1|isim|laboratuvar|Bilimsel deneylerin yapıldığı donanımlı yer
+T|1|isim|mikroskop|Gözle görülemeyen küçük varlıkları büyüten araç
+T|1|isim|enerji|İş yapabilme gücü
+T|1|isim|buhar|Suyun ısınınca dönüştüğü gaz hali
+T|2|isim|atom|Elementin bütün özelliklerini taşıyan en küçük parçası
+T|2|isim|molekül|Birden çok atomun bağlanmasıyla oluşan yapı
+T|2|isim|hücre|Canlının en küçük yapı ve görev birimi
+T|2|isim|yerçekimi|Dünyanın cisimleri kendine doğru çekmesi
+T|2|isim|sürtünme|Birbirine değen yüzeylerin harekete karşı koyması
+T|2|isim|evrim|Canlı türlerinin kuşaklar boyunca değişimi
+T|2|isim|kuram|Olguları açıklayan, kanıtlarla desteklenen bilimsel görüş
+T|2|isim|ivme|Hızın birim zamandaki değişimi
+T|2|isim|bileşik|Farklı elementlerin birleşmesiyle oluşan saf madde
+T|2|fiil|çözünmek|Bir maddenin sıvı içinde dağılıp görünmez olması
+T|3|isim|katalizör|Tepkimeyi hızlandıran ama kendisi değişmeyen madde
+T|3|isim|entropi|Bir düzendeki düzensizliğin ölçüsü
+T|3|isim|izotop|Aynı elementin nötron sayısı farklı atomu
+T|3|isim|osmoz|Suyun yarı geçirgen zardan yoğun ortama geçmesi
+T|3|sifat|ampirik|Deney ve gözleme dayanan
+T|3|isim|spektrum|Işığın renklerine ayrılmış hali
+E|yerçekimi|kütleçekim
+E|kuram|teori
+E|deneysel|ampirik
+Z|katı|sıvı
+Z|genleşmek|büzülmek
+Z|asit|baz

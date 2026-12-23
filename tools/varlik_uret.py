@@ -37,24 +37,28 @@ def icons():
         images.append(dict(idiom=idiom, size=f"{size:g}x{size:g}", scale=f"{scale}x", filename=name))
     write_json(folder / "Contents.json", {"images": images, **INFO})
 
+    # Uygulama içinde: SVG'nin bulanık gölgeleri Xcode'da çizilmediği için PNG kullanılır, SVG kaynak olarak pakete girer.
     logo = ASSETS / "BilgeIkon.imageset"
-    logo.mkdir(parents=True, exist_ok=True)
-    shutil.copy(SVG, logo / "bilge-ikon.svg")
-    write_json(logo / "Contents.json", {"images": [{"idiom": "universal", "filename": "bilge-ikon.svg"}], **INFO,
-                                        "properties": {"preserves-vector-representation": True}})
+    shutil.rmtree(logo, ignore_errors=True)
+    logo.mkdir(parents=True)
+    subprocess.run(["rsvg-convert", "-w", "360", str(SVG), "-o", str(logo / "bilge-ikon.png")], check=True)
+    write_json(logo / "Contents.json", {"images": [{"idiom": "universal", "filename": "bilge-ikon.png"}], **INFO})
+    shutil.copy(SVG, ROOT / "Bilge/Resources/bilge-ikon.svg")
 
 
 COLORS = {  # ad: (açık, koyu)
-    "Zemin": ("EEF3FA", "0B1230"), "Yuzey": ("FFFFFF", "16204A"), "Cizgi": ("D3DDEE", "2C3A70"),
-    "Murekkep": ("14224F", "F1F5FF"), "Soluk": ("52608A", "A9B6DC"),
-    "Kobalt": ("2450C4", "8AA8FF"), "KobaltUstu": ("FFFFFF", "0B1230"),
-    "Turkuaz": ("0B7F7D", "2CC5C0"), "TurkuazUstu": ("FFFFFF", "06262B"),
-    "Kehribar": ("FFC247", "FFC247"), "KehribarUstu": ("3A2700", "3A2700"),
-    "Mercan": ("C8401F", "FF8A6B"), "Pasif": ("6B7799", "3A4674"),
+    "Zemin": ("E9F4F0", "06201F"), "Yuzey": ("FFFFFF", "0F3432"), "Cizgi": ("CBE0D9", "23524E"),
+    "Murekkep": ("0B3130", "F2FBF7"), "Soluk": ("486964", "A6C9C1"),
+    "Ana": ("0A7567", "3AD6B7"), "AnaUstu": ("FFFFFF", "03231F"),
+    "Dogru": ("16834A", "2FA866"), "Kehribar": ("FFB92E", "FFB92E"), "KehribarUstu": ("3A2300", "3A2300"),
+    "KehribarAlt": ("C97700", "B56A00"), "Mercan": ("C93E26", "FF8F73"),
 }
 
 
 def colors():
+    for old in ASSETS.glob("*.colorset"):
+        shutil.rmtree(old)
+
     def entry(hexa, dark=False):
         c = {"idiom": "universal", "color": {"color-space": "srgb", "components": {
             **{k: f"0x{hexa[i:i + 2]}" for k, i in (("red", 0), ("green", 2), ("blue", 4))}, "alpha": "1.000"}}}
@@ -62,7 +66,7 @@ def colors():
             c["appearances"] = [{"appearance": "luminosity", "value": "dark"}]
         return c
     write_json(ASSETS / "Contents.json", INFO)
-    for name, (light, dark) in {**COLORS, "AccentColor": COLORS["Kobalt"]}.items():
+    for name, (light, dark) in {**COLORS, "AccentColor": COLORS["Ana"]}.items():
         write_json(ASSETS / f"{name}.colorset/Contents.json", {"colors": [entry(light), entry(dark, True)], **INFO})
 
 

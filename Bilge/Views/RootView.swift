@@ -7,16 +7,18 @@ struct RootView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        Group {
+        ZStack {
             switch app.phase {
-            case .loading: splash
-            case .ready: tabs
+            case .loading: splash.transition(.opacity)
+            case .ready: tabs.transition(.opacity)
             case .failed(let message): failure(message)
             }
         }
-        .tint(.kobalt)
+        .tint(.ana)
         .preferredColorScheme(settings.theme.colorScheme)
-        .task { await app.loadContent() }
+        .task {
+            await app.loadContent()
+        }
         .onChange(of: scenePhase) { if $0 == .active { app.refreshDay() } }
     }
 
@@ -31,33 +33,26 @@ struct RootView: View {
     }
 
     private var splash: some View {
-        VStack(spacing: 20) {
-            AppLogo(size: 120)
-            ProgressView().accessibilityLabel("Kelimeler yükleniyor")
+        ZStack {
+            Backdrop(palette: GameMode.wheel.palette)
+            VStack(spacing: 8) {
+                OwlView(size: 190)
+                Text("Bilge").font(.system(size: 46, weight: .black, design: .rounded)).foregroundColor(.white)
+                ProgressView().tint(.white).accessibilityLabel("Kelimeler yükleniyor")
+            }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(Color.zemin.ignoresSafeArea())
     }
 
     private func failure(_ message: String) -> some View {
-        VStack(spacing: 20) {
-            AppLogo(size: 88)
-            Text(message).multilineTextAlignment(.center).foregroundColor(.murekkep)
-            Button("Yeniden dene") { Task { await app.loadContent() } }.buttonStyle(PrimaryButtonStyle())
+        ZStack {
+            Backdrop(palette: GameMode.wheel.palette)
+            VStack(spacing: 20) {
+                OwlView(mood: .sad, size: 150)
+                Text(message).font(.body.weight(.semibold)).multilineTextAlignment(.center).foregroundColor(.white)
+                Button("Yeniden dene") { Task { await app.loadContent() } }.buttonStyle(PrimaryButtonStyle())
+            }
+            .padding(32)
+            .readableWidth()
         }
-        .padding(32)
-        .readableWidth()
-        .frame(maxHeight: .infinity)
-        .background(Color.zemin.ignoresSafeArea())
-    }
-}
-
-struct AppLogo: View {
-    let size: CGFloat
-
-    var body: some View {
-        Image("BilgeIkon").resizable().frame(width: size, height: size)
-            .clipShape(RoundedRectangle(cornerRadius: size * 0.225, style: .continuous))
-            .accessibilityHidden(true)
     }
 }

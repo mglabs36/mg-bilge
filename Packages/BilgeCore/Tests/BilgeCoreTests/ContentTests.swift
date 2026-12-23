@@ -35,6 +35,7 @@ final class ContentTests: XCTestCase {
     func testPublishedPacksMatchManifest() throws {
         let manifest = try JSONDecoder().decode(ContentManifest.self, from: Data(contentsOf: Fixture.contentURL.appendingPathComponent("manifest.json")))
         XCTAssertFalse(manifest.packs.isEmpty)
+        XCTAssertEqual(Set(manifest.packs.map(\.id)).count, manifest.packs.count)
         for info in manifest.packs {
             let data = try Data(contentsOf: Fixture.contentURL.appendingPathComponent(info.file))
             XCTAssertEqual(data.count, info.bytes)

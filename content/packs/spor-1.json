@@ -1,0 +1,188 @@
+{
+ "schema": 1,
+ "id": "spor",
+ "version": 1,
+ "title": "Spor",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "antrenör güreş hakem kaleci kupa madalya"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "deplasman eskrim kondisyon kürek maraton ofsayt penaltı sakatlık servis"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "averaj cirit dekatlon kemankeş kispet pehlivan"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "hakem",
+   "category": "isim",
+   "level": 1,
+   "text": "Karşılaşmayı kurallara göre yöneten kişi"
+  },
+  {
+   "word": "kaleci",
+   "category": "isim",
+   "level": 1,
+   "text": "Takımının kalesini gole karşı koruyan oyuncu"
+  },
+  {
+   "word": "antrenör",
+   "category": "isim",
+   "level": 1,
+   "text": "Sporcuları karşılaşmalara hazırlayan ve çalıştıran kişi"
+  },
+  {
+   "word": "madalya",
+   "category": "isim",
+   "level": 1,
+   "text": "Başarı gösteren sporcunun boynuna takılan metal ödül"
+  },
+  {
+   "word": "kupa",
+   "category": "isim",
+   "level": 1,
+   "text": "Şampiyon olan takıma verilen kulplu ödül"
+  },
+  {
+   "word": "güreş",
+   "category": "isim",
+   "level": 1,
+   "text": "İki kişinin birbirinin sırtını yere getirmeye çalıştığı spor"
+  },
+  {
+   "word": "maraton",
+   "category": "isim",
+   "level": 2,
+   "text": "Kırk iki kilometreyi aşan uzun mesafe koşusu"
+  },
+  {
+   "word": "penaltı",
+   "category": "isim",
+   "level": 2,
+   "text": "Ceza alanındaki faul sonrası yalnızca kaleciye karşı yapılan atış"
+  },
+  {
+   "word": "ofsayt",
+   "category": "isim",
+   "level": 2,
+   "text": "Futbolda hücum oyuncusunun savunmanın gerisinde kalması kural ihlali"
+  },
+  {
+   "word": "servis",
+   "category": "isim",
+   "level": 2,
+   "text": "Voleybol ve teniste oyunu başlatan vuruş"
+  },
+  {
+   "word": "deplasman",
+   "category": "isim",
+   "level": 2,
+   "text": "Takımın rakibin sahasında oynadığı karşılaşma"
+  },
+  {
+   "word": "eskrim",
+   "category": "isim",
+   "level": 2,
+   "text": "Kılıç benzeri silahlarla yapılan, dokunuşla puan alınan spor"
+  },
+  {
+   "word": "kürek",
+   "category": "isim",
+   "level": 2,
+   "text": "Tekneyi ilerletmek için suya daldırılan geniş uçlu araç"
+  },
+  {
+   "word": "sakatlık",
+   "category": "isim",
+   "level": 2,
+   "text": "Sporcunun oynamasını engelleyen yaralanma durumu"
+  },
+  {
+   "word": "kondisyon",
+   "category": "isim",
+   "level": 2,
+   "text": "Vücudun uzun süre çaba harcayabilme gücü"
+  },
+  {
+   "word": "pehlivan",
+   "category": "isim",
+   "level": 3,
+   "text": "Yağlı güreşte yarışan güçlü sporcu"
+  },
+  {
+   "word": "kispet",
+   "category": "isim",
+   "level": 3,
+   "text": "Yağlı güreşte giyilen dar deri pantolon"
+  },
+  {
+   "word": "kemankeş",
+   "category": "isim",
+   "level": 3,
+   "text": "Ok atmada ustalaşmış kişi"
+  },
+  {
+   "word": "cirit",
+   "category": "isim",
+   "level": 3,
+   "text": "At üstünde değnek atılarak oynanan geleneksel oyun"
+  },
+  {
+   "word": "averaj",
+   "category": "isim",
+   "level": 3,
+   "text": "Atılan ve yenilen gol ya da sayı arasındaki fark"
+  },
+  {
+   "word": "dekatlon",
+   "category": "isim",
+   "level": 3,
+   "text": "On ayrı atletizm dalını birleştiren yarışma"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "top koşturmak",
+   "level": 1,
+   "meaning": "Bir alanda etkin olarak bulunmak"
+  },
+  {
+   "phrase": "havlu atmak",
+   "level": 2,
+   "meaning": "Yenilgiyi kabul edip çekilmek"
+  },
+  {
+   "phrase": "sırtı yere gelmemek",
+   "level": 3,
+   "meaning": "Kimseye yenilmemek"
+  }
+ ],
+ "synonyms": [
+  {
+   "a": "yenmek",
+   "b": "mağlup etmek"
+  },
+  {
+   "a": "karşılaşma",
+   "b": "müsabaka"
+  }
+ ],
+ "antonyms": [
+  {
+   "a": "galibiyet",
+   "b": "mağlubiyet"
+  },
+  {
+   "a": "hücum",
+   "b": "savunma"
+  }
+ ]
+}

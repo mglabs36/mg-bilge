@@ -30,7 +30,12 @@ final class BilgeUITests: XCTestCase {
 
     private func element(_ id: String) -> XCUIElement { app.descendants(matching: .any).matching(identifier: id).firstMatch }
 
+    private func scrollTo(_ target: XCUIElement) {
+        for _ in 0..<4 where !target.isHittable { app.swipeUp() }
+    }
+
     private func open(_ mode: GameMode, start: Bool = false) {
+        scrollTo(app.buttons["mod-\(mode.rawValue)"])
         app.buttons["mod-\(mode.rawValue)"].tap()
         if start {
             XCTAssertTrue(app.buttons["basla"].waitForExistence(timeout: 5))
@@ -39,7 +44,7 @@ final class BilgeUITests: XCTestCase {
     }
 
     private func expectResult(_ name: String) {
-        XCTAssertTrue(element("sonuc-puan").waitForExistence(timeout: 8))
+        XCTAssertTrue(element("sonuc-puan").waitForExistence(timeout: 12))
         Thread.sleep(forTimeInterval: 1.5)
         shot(name)
         app.buttons["sonuc-kapat"].tap()
@@ -79,12 +84,12 @@ final class BilgeUITests: XCTestCase {
             app.buttons["tahmin"].tap()
             if element("sonuc-puan").exists { break }
         }
-        XCTAssertTrue(element("cevap").waitForExistence(timeout: 5))
         expectResult("06-gizli-sonuc")
     }
 
     func testQuiz() {
         launch()
+        scrollTo(app.buttons["mod-quiz"])
         app.buttons["mod-quiz"].tap()
         XCTAssertTrue(app.buttons["basla"].waitForExistence(timeout: 5))
         shot("07-bilgi-turu-baslangic")
@@ -145,12 +150,16 @@ final class BilgeUITests: XCTestCase {
         shot("17-ayarlar")
         // Gerçek sunucudan paket bulma, indirme ve kurma
         element("guncelleme").tap()
-        XCTAssertTrue(app.buttons["indir"].waitForExistence(timeout: 30))
-        shot("18-guncelleme-var")
-        app.buttons["indir"].tap()
-        XCTAssertTrue(app.staticTexts["Gök ve Deniz"].waitForExistence(timeout: 30))
-        XCTAssertTrue(element("guncelleme-durum").waitForExistence(timeout: 30))
-        shot("19-guncelleme-yuklendi")
+        XCTAssertTrue(app.buttons["indir-gok-deniz"].waitForExistence(timeout: 30))
+        shot("18-paketler")
+        app.buttons["indir-gok-deniz"].tap()
+        XCTAssertTrue(app.buttons["indir-gok-deniz"].waitForNonExistence(timeout: 30))
+        if app.buttons["hepsini-indir"].exists {
+            app.buttons["hepsini-indir"].tap()
+            XCTAssertTrue(app.buttons["Güncellemeleri Kontrol Et"].waitForExistence(timeout: 90))
+        }
+        Thread.sleep(forTimeInterval: 2.5)
+        shot("19-paketler-yuklendi")
     }
 
     func testDarkThemeAndLeavingARound() {

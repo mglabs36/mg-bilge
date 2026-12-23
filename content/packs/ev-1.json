@@ -1,0 +1,184 @@
+{
+ "schema": 1,
+ "id": "ev",
+ "version": 1,
+ "title": "Ev ve Eşya",
+ "words": [
+  {
+   "category": "isim",
+   "level": 1,
+   "words": "halı koltuk musluk perde süpürge yastık"
+  },
+  {
+   "category": "isim",
+   "level": 2,
+   "words": "avize kiler menteşe sandık sehpa süzgeç vantilatör çekmece şömine"
+  },
+  {
+   "category": "isim",
+   "level": 3,
+   "words": "konsol mandal maşrapa sofa sürahi tırabzan"
+  }
+ ],
+ "meanings": [
+  {
+   "word": "yastık",
+   "category": "isim",
+   "level": 1,
+   "text": "Yatarken başın altına konan yumuşak eşya"
+  },
+  {
+   "word": "süpürge",
+   "category": "isim",
+   "level": 1,
+   "text": "Yerdeki tozu ve çöpü toplamaya yarayan araç"
+  },
+  {
+   "word": "perde",
+   "category": "isim",
+   "level": 1,
+   "text": "Pencereye asılan ve ışığı kesen örtü"
+  },
+  {
+   "word": "koltuk",
+   "category": "isim",
+   "level": 1,
+   "text": "Kolları olan rahat oturma eşyası"
+  },
+  {
+   "word": "halı",
+   "category": "isim",
+   "level": 1,
+   "text": "Yere serilen, yünden dokunmuş kalın yaygı"
+  },
+  {
+   "word": "musluk",
+   "category": "isim",
+   "level": 1,
+   "text": "Suyun akışını açıp kapayan araç"
+  },
+  {
+   "word": "avize",
+   "category": "isim",
+   "level": 2,
+   "text": "Tavandan sarkan süslü aydınlatma aracı"
+  },
+  {
+   "word": "çekmece",
+   "category": "isim",
+   "level": 2,
+   "text": "Masada ya da dolapta öne çekilerek açılan göz"
+  },
+  {
+   "word": "kiler",
+   "category": "isim",
+   "level": 2,
+   "text": "Yiyeceklerin saklandığı küçük oda"
+  },
+  {
+   "word": "sandık",
+   "category": "isim",
+   "level": 2,
+   "text": "Çeyiz ve eşya konan kapaklı büyük kutu"
+  },
+  {
+   "word": "menteşe",
+   "category": "isim",
+   "level": 2,
+   "text": "Kapının açılıp kapanmasını sağlayan metal parça"
+  },
+  {
+   "word": "süzgeç",
+   "category": "isim",
+   "level": 2,
+   "text": "Sıvıyı katıdan ayıran delikli kap"
+  },
+  {
+   "word": "vantilatör",
+   "category": "isim",
+   "level": 2,
+   "text": "Pervanesiyle hava akımı oluşturan aygıt"
+  },
+  {
+   "word": "şömine",
+   "category": "isim",
+   "level": 2,
+   "text": "Odanın duvarında, odun yakılan süslü ocak"
+  },
+  {
+   "word": "sehpa",
+   "category": "isim",
+   "level": 2,
+   "text": "Üzerine küçük eşya konan alçak masa"
+  },
+  {
+   "word": "maşrapa",
+   "category": "isim",
+   "level": 3,
+   "text": "Su içmeye yarayan kulplu metal kap"
+  },
+  {
+   "word": "konsol",
+   "category": "isim",
+   "level": 3,
+   "text": "Üzerine ayna ve süs eşyası konan dar masa"
+  },
+  {
+   "word": "sürahi",
+   "category": "isim",
+   "level": 3,
+   "text": "Sofrada su konan uzun boyunlu cam kap"
+  },
+  {
+   "word": "mandal",
+   "category": "isim",
+   "level": 3,
+   "text": "İpe asılan çamaşırı tutturan kıskaç"
+  },
+  {
+   "word": "tırabzan",
+   "category": "isim",
+   "level": 3,
+   "text": "Merdivende tutunmaya yarayan korkuluk"
+  },
+  {
+   "word": "sofa",
+   "category": "isim",
+   "level": 3,
+   "text": "Eski evlerde odaların açıldığı geniş orta alan"
+  }
+ ],
+ "idioms": [
+  {
+   "phrase": "ev bark sahibi olmak",
+   "level": 1,
+   "meaning": "Evlenip kendi düzenini kurmak"
+  },
+  {
+   "phrase": "evdeki hesap çarşıya uymamak",
+   "level": 2,
+   "meaning": "Yapılan plan gerçek koşullarda tutmamak"
+  },
+  {
+   "phrase": "kapı gibi",
+   "level": 2,
+   "meaning": "İri yapılı ya da çok sağlam"
+  },
+  {
+   "phrase": "eşiğini aşındırmak",
+   "level": 3,
+   "meaning": "Bir yere çok sık gidip gelmek"
+  }
+ ],
+ "synonyms": [],
+ "antonyms": [
+  {
+   "a": "döşemek",
+   "b": "boşaltmak"
+  },
+  {
+   "a": "içeri",
+   "b": "dışarı"
+  }
+ ]
+}

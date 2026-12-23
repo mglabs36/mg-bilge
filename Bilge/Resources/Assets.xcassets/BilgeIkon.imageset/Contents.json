@@ -2,14 +2,11 @@
   "images": [
     {
       "idiom": "universal",
-      "filename": "bilge-ikon.svg"
+      "filename": "bilge-ikon.png"
     }
   ],
   "info": {
     "author": "xcode",
     "version": 1
-  },
-  "properties": {
-    "preserves-vector-representation": true
   }
 }

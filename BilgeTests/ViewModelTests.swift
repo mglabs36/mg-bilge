@@ -194,7 +194,7 @@ final class ViewModelTests: XCTestCase {
         let app = try await makeApp()
         let model = UpdateViewModel(app: app)
         model.check()
-        try await wait("Çevrimdışı hatası") { model.state == .failed(UpdateError.offline.localizedDescription) }
+        try await wait("Çevrimdışı hatası") { model.phase == .failed(UpdateError.offline.localizedDescription) }
 
         let pack = ContentPack(id: "ek", title: "Ek", words: [.init(category: .noun, level: .hard, words: "zümrütüanka")])
         let data = try JSONEncoder().encode(pack)
@@ -202,12 +202,14 @@ final class ViewModelTests: XCTestCase {
         fetcher.files = ["manifest.json": try JSONEncoder().encode(ContentManifest(schema: 1, packs: [info])), "ek.json": data]
         XCTAssertEqual(app.bank?.isWord("zümrütüanka"), false)
         model.check()
-        try await wait("Paket bulunmalı") { model.state == .available([info]) }
+        try await wait("Paket bulunmalı") { model.available == [info] }
         model.install([info])
-        try await wait("Paket kurulmalı") { model.state == .installed(["Ek"]) }
+        try await wait("Paket kurulmalı") { !model.isBusy && app.installed.map(\.id) == ["ek"] }
         XCTAssertEqual(app.bank?.isWord("zümrütüanka"), true)
+        XCTAssertTrue(model.available.isEmpty)
         model.check()
-        try await wait("Güncel olmalı") { model.state == .upToDate }
+        try await wait("Güncel olmalı") { model.phase == .ready }
+        XCTAssertTrue(model.available.isEmpty)
     }
 
     func testSettingsPersistAndDriveFeedback() async throws {
@@ -226,10 +228,17 @@ final class ViewModelTests: XCTestCase {
             XCTAssertNotNil(Bundle.main.url(forResource: event.rawValue, withExtension: "wav"), event.rawValue)
         }
         XCTAssertNotNil(UIImage(named: "BilgeIkon"))
-        for name in ["Zemin", "Yuzey", "Cizgi", "Murekkep", "Soluk", "Kobalt", "KobaltUstu", "Turkuaz", "TurkuazUstu", "Kehribar", "KehribarUstu", "Mercan", "Pasif"] {
+        XCTAssertNotNil(Bundle.main.url(forResource: "bilge-ikon", withExtension: "svg"))
+        for name in ["Zemin", "Yuzey", "Cizgi", "Murekkep", "Soluk", "Ana", "AnaUstu", "Dogru", "Kehribar", "KehribarUstu", "KehribarAlt", "Mercan"] {
             XCTAssertNotNil(UIColor(named: name), name)
         }
         for a in Achievement.all { XCTAssertNotNil(UIImage(systemName: a.symbol), a.symbol) }
         for m in GameMode.allCases { XCTAssertNotNil(UIImage(systemName: m.symbol), m.symbol) }
+    }
+
+    func testPublishedPackSymbolsExist() throws {
+        let url = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("content/manifest.json")
+        let manifest = try JSONDecoder().decode(ContentManifest.self, from: Data(contentsOf: url))
+        for pack in manifest.packs { XCTAssertNotNil(UIImage(systemName: try XCTUnwrap(pack.symbol)), pack.id) }
     }
 }

@@ -2,7 +2,7 @@ name: Bilge
 
 on:
   push:
-    branches: [main]
+    branches: [main, tasarim]
     paths-ignore: ["**.md", "content/**", "design/**", "tools/**", "docs/**"]
   workflow_dispatch:
     inputs:
@@ -63,23 +63,23 @@ jobs:
           path: build/ekran
           retention-days: 14
 
-  adhoc:
+  yayin:
     needs: test
+    if: github.ref == 'refs/heads/main'
     runs-on: ${{ inputs.makine || 'macos-15-intel' }} # arm64 makineler sık sık dolu
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
       - name: En yeni kararlı Xcode'u seç
         run: sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
-      - name: Ad Hoc IPA üret
+      - name: Uygulamayı paketle
         env:
           ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           DEVICE_UDID: ${{ secrets.DEVICE_UDID }}
           BUILD_NUMBER: ${{ github.run_number }}
-        run: scripts/adhoc.sh
-      # Kurulum sayfası çalışsın diye IPA herkese açıktır; içindeki profilde kayıtlı telefonların UDID'si görünür.
+        run: scripts/paketle.sh
       - name: Yayınla ve kurulum sayfasını güncelle
         env:
           GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,33 @@
+# Duygular ve Karakter | face.smiling.fill | İnsanın içini ve huyunu anlatan sözcükler.
+T|1|isim|sevinç|İstenen bir şey olunca duyulan coşkulu mutluluk
+T|1|isim|korku|Tehlike karşısında duyulan kaygı
+T|1|isim|umut|İyi bir şey olacağına duyulan güven
+T|1|isim|utanç|Yanlış bir davranıştan ötürü yüz kızarması
+T|1|sifat|neşeli|Yüzü gülen, keyfi yerinde
+T|1|sifat|sabırlı|Zorluk karşısında yakınmadan bekleyebilen
+T|2|isim|pişmanlık|Yaptığı bir işten ötürü duyulan üzüntü
+T|2|isim|kıskançlık|Başkasının sahip olduğunu çekememe duygusu
+T|2|isim|coşku|İçten taşan güçlü sevinç ve istek
+T|2|isim|kaygı|Kötü bir şey olacakmış gibi duyulan tedirginlik
+T|2|isim|minnet|Yapılan iyiliğe karşı duyulan gönül borcu
+T|2|sifat|alıngan|Söylenenlerden kolayca incinen
+T|2|sifat|içine kapanık|Duygularını başkalarıyla paylaşmayan
+T|2|sifat|girişken|Kolay ilişki kuran, iş yapmaktan çekinmeyen
+T|2|sifat|patavatsız|Sözünün nereye varacağını düşünmeden konuşan
+T|3|isim|melankoli|Nedeni belirsiz, sürekli hüzün
+T|3|isim|infial|Bir olaya karşı duyulan toplu ve güçlü kızgınlık
+T|3|isim|hayranlık|Bir şeyi çok beğenmekten doğan duygu
+T|3|sifat|müteessir|Bir olaydan ötürü üzülmüş
+T|3|sifat|vurdumduymaz|Olaylara ilgi göstermeyen, aldırış etmeyen
+T|3|sifat|kinci|Kendisine yapılan kötülüğü unutmayıp öç almak isteyen
+D|1|içi rahat etmek|Kaygısı kalmayıp ferahlamak
+D|1|yüreği ağzına gelmek|Birden çok korkmak
+D|2|gözü arkada kalmak|Bıraktığı şey için kaygılanmak
+D|2|bam teline basmak|Birinin en çok kızdığı konuya dokunmak
+D|3|içine kurt düşmek|Kuşkulanıp tedirgin olmak
+E|sevinçli|neşeli
+E|üzüntü|keder
+E|öfke|hiddet
+Z|umut|umutsuzluk
+Z|alçakgönüllülük|kibir
+Z|sakin|öfkeli

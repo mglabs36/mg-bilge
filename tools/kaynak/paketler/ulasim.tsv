@@ -1,0 +1,31 @@
+# Yolculuk ve Ulaşım | airplane | Yollar, taşıtlar ve gezginler.
+T|1|isim|bilet|Taşıta binmek ya da gösteriye girmek için alınan belge
+T|1|isim|bavul|Yolculukta eşya taşınan kulplu çanta
+T|1|isim|durak|Otobüslerin yolcu almak için beklediği yer
+T|1|isim|bisiklet|Pedal çevrilerek sürülen iki tekerlekli taşıt
+T|1|isim|kaldırım|Yol kenarında yayaların yürüdüğü yüksekçe bölüm
+T|2|isim|kavşak|Yolların kesiştiği yer
+T|2|isim|gümrük|Ülkeye giren ve çıkan malların denetlendiği yer
+T|2|isim|pasaport|Yurt dışına çıkışta kullanılan kimlik belgesi
+T|2|isim|vagon|Trende yolcu ya da yük taşınan bölüm
+T|2|isim|rota|Taşıtın izleyeceği yol
+T|2|isim|feribot|Araç ve yolcu taşıyan deniz taşıtı
+T|2|isim|şerit|Yolda araçların sıralandığı çizgili bölüm
+T|2|isim|konaklama|Yolculukta geceyi bir yerde geçirme
+T|2|isim|teleferik|Tele asılı kabinle yükseğe taşıyan düzenek
+T|3|isim|makas|Trenin bir raydan ötekine geçmesini sağlayan düzen
+T|3|isim|fayton|Atların çektiği körüklü yolcu arabası
+T|3|isim|kağnı|Öküzlerin çektiği iki tekerlekli tahta araba
+T|3|isim|vize|Yabancı ülkeye giriş için alınan izin
+T|3|isim|navlun|Gemiyle taşınan yük için ödenen ücret
+T|3|isim|güzergah|Yolculukta geçilecek yerlerin sırası
+T|3|sifat|hemzemin|Aynı düzlemde kesişen, eş düzeyde olan
+D|1|yolunu şaşırmak|Doğru yönü bulamayıp başka yere gitmek
+D|2|tekere çomak sokmak|İyi giden işi engellemek
+D|2|son sürat gitmek|En yüksek hızla ilerlemek
+D|3|yaya kalmak|Güvendiği destek olmayınca güç durumda kalmak
+E|yolculuk|seyahat
+E|sürücü|şoför
+E|uçak alanı|havaalanı
+Z|kalkış|varış
+Z|gidiş|dönüş
