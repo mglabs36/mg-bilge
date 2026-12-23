@@ -33,7 +33,8 @@ public enum ProgressEngine {
         reward.perfect = result.perfect
         updateStreak(&p, day: day)
         reward.isBestScore = updateStats(&p.stats, with: result)
-        if result.mode == .wheel, result.won { p.wheelLevel += 1 }
+        if result.mode == .wheel, result.won { p.wheelLevel += 1; p.wheelGame = nil }
+        if result.mode == .battle, result.won { p.campaign = max(p.campaign, result.stage) }
 
         reward.completedQuests = p.quests?.apply(result) ?? []
         p.stats.questsCompleted += reward.completedQuests.count
@@ -53,6 +54,22 @@ public enum ProgressEngine {
         }
         p.feathers += reward.feathers
         return reward
+    }
+
+    /// Bilgi sorularının sonucunu deftere işler.
+    public static func note(missed: [QuizQuestion], known: [QuizQuestion], in p: inout PlayerProgress, day: DayKey) {
+        known.forEach { p.notebook.hit($0, day: day) }
+        missed.forEach { p.notebook.miss($0, day: day) }
+    }
+
+    /// Kuşamı giydirir; henüz alınmadıysa tüyle satın alır.
+    public static func wear(_ outfit: Outfit, in p: inout PlayerProgress) -> Bool {
+        if !p.ownedOutfits.contains(outfit.id) {
+            guard spend(outfit.price, from: &p) else { return false }
+            p.ownedOutfits.insert(outfit.id)
+        }
+        p.outfit = outfit.id
+        return true
     }
 
     /// Yeterli tüy varsa harcar.
@@ -79,6 +96,8 @@ public enum ProgressEngine {
         s.perfectRounds += r.perfect ? 1 : 0
         s.hintlessWins += r.won && !r.usedHint ? 1 : 0
         s.hiddenWins += r.mode == .hidden && r.won ? 1 : 0
+        s.battlesWon += r.mode == .battle && r.won ? 1 : 0
+        s.searchesWon += r.mode == .search && r.won ? 1 : 0
         if r.mode == .chain { s.bestChain = max(s.bestChain, r.wordsFound) }
         if r.longestWord.count > s.longestWord.count { s.longestWord = r.longestWord }
         s.roundsByMode[r.mode.rawValue, default: 0] += 1

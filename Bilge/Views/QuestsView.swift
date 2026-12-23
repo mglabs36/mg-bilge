@@ -36,13 +36,13 @@ struct QuestsView: View {
                         Text("Her gece yarısı yenilenir").font(.subheadline.weight(.semibold)).opacity(0.9)
                     }
                     Spacer()
-                    MagicBookView(mood: !quests.isEmpty && quests.allSatisfy(\.isDone) ? .happy : .calm, size: 84)
+                    MascotView(mood: !quests.isEmpty && quests.allSatisfy(\.isDone) ? .happy : .calm, size: 84)
                 }
                 .foregroundColor(.white)
                 ForEach(quests) { questRow($0) }
             }
             .padding(18)
-            .background(GameMode.wheel.palette.gradient, in: Layout.shape(28))
+            .background(GameMode.wheel.palette.gradient, in: Layout.shape(28)).ink(28)
             .entrance(0)
 
             Text("Başarımlar").font(.karo(.title2)).foregroundColor(.murekkep).padding(.top, 8)

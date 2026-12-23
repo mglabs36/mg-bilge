@@ -1,10 +1,30 @@
 import Foundation
 
-public struct WheelPuzzle: Equatable, Sendable {
+public struct WheelPuzzle: Codable, Equatable, Sendable {
     public let level: Int
     public let letters: [Character]
     public let targets: [String]
     public let bonus: Set<String>
+
+    private enum Key: String, CodingKey { case level, letters, targets, bonus }
+
+    init(level: Int, letters: [Character], targets: [String], bonus: Set<String>) {
+        self.level = level; self.letters = letters; self.targets = targets; self.bonus = bonus
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: Key.self)
+        self.init(level: try c.decode(Int.self, forKey: .level), letters: Array(try c.decode(String.self, forKey: .letters)),
+                  targets: try c.decode([String].self, forKey: .targets), bonus: try c.decode(Set<String>.self, forKey: .bonus))
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        var c = encoder.container(keyedBy: Key.self)
+        try c.encode(level, forKey: .level)
+        try c.encode(String(letters), forKey: .letters)
+        try c.encode(targets, forKey: .targets)
+        try c.encode(bonus, forKey: .bonus)
+    }
 }
 
 /// Bölüm numarasından bulmaca üretir. Aynı içerikle aynı bölüm hep aynıdır; bölüm sayısı sınırsızdır.
@@ -48,7 +68,7 @@ public struct WheelGenerator {
     }
 }
 
-public struct WheelGame: Equatable, Sendable {
+public struct WheelGame: Codable, Equatable, Sendable {
     public enum Outcome: Equatable, Sendable { case found, bonus, alreadyFound, tooShort, unknown }
 
     public let puzzle: WheelPuzzle

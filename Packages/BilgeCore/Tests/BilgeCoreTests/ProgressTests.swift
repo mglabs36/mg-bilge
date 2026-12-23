@@ -55,7 +55,7 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(Set(DailyQuests(day: day1).quests.map(\.id)).count, 3)
         for goal in Quest.Goal.allCases {
             var quest = Quest(goal: goal, target: 2, reward: 1)
-            let strong = [GameMode.wheel, .hidden, .chain].map {
+            let strong = [GameMode.wheel, .hidden, .chain, .battle, .search].map {
                 GameResult(mode: $0, score: 1, won: true, wordsFound: 9, correctAnswers: 9, bonusWords: 9, longestWord: "kelimeler")
             }
             for _ in 0..<2 { strong.forEach { quest.apply($0) } }

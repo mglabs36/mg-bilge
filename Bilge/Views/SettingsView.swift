@@ -1,5 +1,6 @@
 import BilgeCore
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct SettingsView: View {
     @EnvironmentObject private var app: AppModel
@@ -7,6 +8,8 @@ struct SettingsView: View {
     @State private var isAskingToReset = false
     @State private var shownRelease: AppRelease?
     @State private var isCheckingRelease = false
+    @State private var isImporting = false
+    @State private var backup: URL?
 
     var body: some View {
         NavigationStack {
@@ -22,7 +25,7 @@ struct SettingsView: View {
                     }
                     .foregroundColor(.white)
                     .padding(20)
-                    .background(GameMode.match.palette.gradient, in: Layout.shape(24))
+                    .background(GameMode.match.palette.gradient, in: Layout.shape(24)).ink(24)
                 }
                 .buttonStyle(CardButtonStyle())
                 .accessibilityElement(children: .combine)
@@ -42,7 +45,7 @@ struct SettingsView: View {
                     }
                     .foregroundColor(.white)
                     .padding(20)
-                    .background(GameMode.wheel.palette.gradient, in: Layout.shape(24))
+                    .background(GameMode.wheel.palette.gradient, in: Layout.shape(24)).ink(24)
                 }
                 .buttonStyle(CardButtonStyle())
                 .disabled(isCheckingRelease)
@@ -55,10 +58,34 @@ struct SettingsView: View {
                     toggle("Ses efektleri", "speaker.wave.2.fill", Color(hex: 0x2B67C9), $settings.sound)
                     toggle("Titreşim", "iphone.radiowaves.left.and.right", Color(hex: 0xB45C08), $settings.haptics)
                     toggle("Süre sınırı", "timer", Color(hex: 0xC4412E), $settings.timed)
-                    Text("Süre sınırı kapalıyken Bilgi Turu ve Kelime Zinciri süresiz oynanır.")
+                    Text("Süre sınırı kapalıyken Bilgi Turu, Şimşek Turu ve Kelime Zinciri süresiz oynanır.")
                         .font(.footnote).foregroundColor(.soluk).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .panel()
+
+                VStack(spacing: 14) {
+                    Toggle(isOn: Binding(get: { settings.reminder }, set: setReminder)) { row("Günlük hatırlatma", "bell.fill", Color(hex: 0x7E48BA)) }.tint(.ana)
+                        .accessibilityIdentifier("hatirlatma")
+                    if settings.reminder {
+                        DatePicker("Saat", selection: reminderTime, displayedComponents: .hourAndMinute).font(.body.weight(.semibold)).foregroundColor(.murekkep)
+                    }
+                }
+                .panel()
+
+                VStack(spacing: 14) {
+                    if let backup {
+                        ShareLink(item: backup) { row("Yedek al", "square.and.arrow.up.fill", Color(hex: 0x0B7D6C)) }.buttonStyle(CardButtonStyle()).accessibilityIdentifier("yedek-al")
+                    }
+                    Divider()
+                    Button { isImporting = true } label: { row("Yedekten yükle", "square.and.arrow.down.fill", Color(hex: 0x2B67C9)) }.buttonStyle(CardButtonStyle())
+                    Text("Yedek dosyasını Dosyalar'a ya da kendine gönderebilirsin. Yükleyince şu anki ilerlemenin yerine geçer.")
+                        .font(.footnote).foregroundColor(.soluk).frame(maxWidth: .infinity, alignment: .leading)
+                }
+                .panel()
+                .task(id: app.progress) { backup = try? app.backupFile() }
+                .fileImporter(isPresented: $isImporting, allowedContentTypes: [.json]) { result in
+                    if case .success(let url) = result { app.restore(from: url) }
+                }
 
                 VStack(spacing: 14) {
                     Button { withAnimation { settings.tutorialDone = false } } label: { row("Nasıl oynanır?", "graduationcap.fill", Color(hex: 0x2B67C9)) }
@@ -81,6 +108,26 @@ struct SettingsView: View {
                 Button("Sil", role: .destructive, action: app.resetProgress)
                 Button("Vazgeç", role: .cancel) {}
             } message: { Text("Seviye, tüyler, seri ve başarımlar silinir. Bu geri alınamaz.") }
+        }
+    }
+
+    private var reminderTime: Binding<Date> {
+        Binding(get: { Calendar.current.date(bySettingHour: settings.reminderMinutes / 60, minute: settings.reminderMinutes % 60, second: 0, of: Date()) ?? Date() },
+                set: { date in
+                    let c = Calendar.current.dateComponents([.hour, .minute], from: date)
+                    settings.reminderMinutes = (c.hour ?? 20) * 60 + (c.minute ?? 0)
+                    setReminder(true)
+                })
+    }
+
+    private func setReminder(_ isOn: Bool) {
+        settings.reminder = isOn
+        guard isOn else { ReminderService.cancel(); return }
+        Task {
+            if await !ReminderService.schedule(minutes: settings.reminderMinutes) {
+                settings.reminder = false
+                app.show("Bildirim izni kapalı. iPhone Ayarları'ndan Bilge'ye izin ver.", .error)
+            }
         }
     }
 

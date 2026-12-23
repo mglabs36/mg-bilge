@@ -21,6 +21,7 @@ final class HiddenViewModel: ObservableObject {
         }
     }
 
+    var shareText: String? { game.flatMap { $0.isOver ? $0.shareText(day: app.today) : nil } }
     var hasProgress: Bool { reward == nil && game?.isDaily == false && !(game?.guesses.isEmpty ?? true) }
 
     func startPractice() {

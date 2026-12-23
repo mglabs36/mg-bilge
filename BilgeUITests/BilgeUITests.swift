@@ -18,7 +18,7 @@ final class BilgeUITests: XCTestCase {
         app = XCUIApplication()
         app.launchArguments = ["-uitest", "-egitimBitti", "YES", "-tema", theme, "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"] + extra
         app.launch()
-        XCTAssertTrue(app.buttons["mod-wheel"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 30))
     }
 
     private func shot(_ name: String) {
@@ -48,7 +48,7 @@ final class BilgeUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 1.5)
         shot(name)
         app.buttons["sonuc-kapat"].tap()
-        XCTAssertTrue(app.buttons["mod-wheel"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 5))
     }
 
     func testWheel() throws {
@@ -163,6 +163,7 @@ final class BilgeUITests: XCTestCase {
         // İndirilen konuyla oynama
         app.tabBars.buttons["Oyna"].tap()
         app.swipeUp()
+        app.swipeUp()
         XCTAssertTrue(app.staticTexts["Konular"].waitForExistence(timeout: 5))
         shot("26-konular")
         let topic = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'ana-konu-'")).firstMatch
@@ -201,11 +202,106 @@ final class BilgeUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 1)
         shot("31-egitim-ipucu")
         next.tap()
-        XCTAssertTrue(app.staticTexts["Beş oyun seni bekliyor"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Sekiz oyun seni bekliyor"].waitForExistence(timeout: 5))
         Thread.sleep(forTimeInterval: 1)
         shot("32-egitim-modlar")
         next.tap()
-        XCTAssertTrue(app.buttons["mod-wheel"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 5))
+    }
+
+    func testBattle() {
+        launch()
+        open(.battle)
+        XCTAssertTrue(app.buttons["durak-1"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["durak-2"].isEnabled, "Sıradaki durak kazanılmadan açılmamalı")
+        Thread.sleep(forTimeInterval: 1)
+        shot("35-sefer-haritasi")
+        app.buttons["basla"].tap()
+        XCTAssertTrue(app.buttons["vur"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        shot("36-savas")
+        for turn in 0..<14 {
+            // Ekrandaki harflerle yazılabilen en uzun kelimeyi kur.
+            let tiles = (0..<12).map { app.buttons["savas-harf-\($0)"] }
+            var open: [(Int, Character)] = []
+            for (i, t) in tiles.enumerated() where t.isEnabled {
+                if t.label.count == 1, let c = Turkish.lower(t.label).first { open.append((i, c)) }
+            }
+            let words = Self.bank.entries(formableFrom: String(open.map(\.1))).map(\.text).filter { (3...6).contains($0.count) }
+            guard let word = words.max(by: { ($0.count, $1) < ($1.count, $0) }) else { app.buttons["harf-yenile"].tap(); Thread.sleep(forTimeInterval: 2); continue }
+            for letter in word { tiles[open.remove(at: open.firstIndex { $0.1 == letter }!).0].tap() }
+            if turn == 0 { shot("37-savas-kelime") }
+            app.buttons["vur"].tap()
+            if turn == 0 { shot("38-savas-vurus") }
+            Thread.sleep(forTimeInterval: 2.2)
+            if element("sonuc-puan").exists { break }
+        }
+        XCTAssertTrue(element("sonuc-puan").waitForExistence(timeout: 8))
+        Thread.sleep(forTimeInterval: 1.5)
+        shot("39-savas-sonuc")
+        app.buttons["sonuc-kapat"].tap()
+        XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 5))
+    }
+
+    func testSearch() {
+        launch()
+        open(.search, start: true)
+        let chip = app.staticTexts.matching(NSPredicate(format: "identifier BEGINSWITH 'av-'")).firstMatch
+        XCTAssertTrue(chip.waitForExistence(timeout: 5))
+        let word = String(chip.identifier.dropFirst(3))
+        var letters = [String: String]()
+        for cell in app.descendants(matching: .any).matching(NSPredicate(format: "identifier BEGINSWITH 'hucre-'")).allElementsBoundByIndex { letters[cell.identifier] = Turkish.lower(cell.label) }
+        search: for r in 0..<8 {
+            for c in 0..<8 {
+                for (dr, dc) in [(0, 1), (1, 0)] {
+                    let path = (0..<word.count).map { "hucre-\(r + dr * $0)-\(c + dc * $0)" }
+                    guard path.compactMap({ letters[$0] }).joined() == word else { continue }
+                    element(path[0]).press(forDuration: 0.05, thenDragTo: element(path[path.count - 1]))
+                    break search
+                }
+            }
+        }
+        XCTAssertTrue(element("av-anlam").waitForExistence(timeout: 5), "Bulunan kelimenin anlamı görünmeli")
+        shot("40-kelime-avi")
+        for _ in 0..<5 { app.buttons["ipucu"].tap(); Thread.sleep(forTimeInterval: 0.3) }
+        expectResult("41-av-sonuc")
+    }
+
+    func testLightningAndNotebook() {
+        launch(extra: ["-sureli", "NO"])
+        open(.lightning, start: true)
+        XCTAssertTrue(app.buttons["simsek-dogru"].waitForExistence(timeout: 5))
+        Thread.sleep(forTimeInterval: 1)
+        shot("42-simsek")
+        for i in 0..<20 {
+            app.buttons["simsek-dogru"].tap()
+            if i == 5 { Thread.sleep(forTimeInterval: 0.6); shot("43-simsek-yanit") }
+        }
+        expectResult("44-simsek-sonuc")
+        app.swipeDown()
+        scrollTo(app.buttons["defter"])
+        app.buttons["defter"].tap()
+        XCTAssertTrue(app.buttons["defter-kapat"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Bugünlük tekrar yok"].exists, "Yanlışlar deftere yazılmalı, ertesi gün sorulmalı")
+        shot("45-defter")
+        app.buttons["defter-kapat"].tap()
+    }
+
+    func testWardrobe() {
+        launch()
+        app.buttons["kahraman"].tap()
+        Thread.sleep(forTimeInterval: 0.6)
+        shot("46-kahraman-sozu")
+        app.buttons["kusam"].tap()
+        XCTAssertTrue(app.buttons["kahraman-hatun"].waitForExistence(timeout: 5))
+        shot("47-kusam")
+        app.buttons["kahraman-hatun"].tap()
+        app.buttons["kusam-altin"].tap()
+        Thread.sleep(forTimeInterval: 0.6)
+        shot("48-kusam-hatun")
+        app.buttons["kusam-kapat"].tap()
+        Thread.sleep(forTimeInterval: 1)
+        shot("49-ana-ekran-hatun")
     }
 
     func testReleaseSheet() {
@@ -229,7 +325,7 @@ final class BilgeUITests: XCTestCase {
         element("harf-1").tap()
         shot("21-koyu-cember")
         app.buttons["kapat"].tap()
-        XCTAssertTrue(app.buttons["mod-hidden"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 5), "Çember yarım bırakılınca sorulmamalı, bölüm saklanmalı")
         open(.hidden)
         "kabak".forEach { app.buttons["tus-\($0)"].tap() }
         app.buttons["tahmin"].tap()
@@ -241,7 +337,7 @@ final class BilgeUITests: XCTestCase {
         app.buttons["kapat"].tap()
         XCTAssertTrue(app.buttons["Çık"].waitForExistence(timeout: 5), "Yarım turdan çıkarken sorulmalı")
         app.buttons["Çık"].tap()
-        XCTAssertTrue(app.buttons["mod-wheel"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 5))
     }
 
     func testLargeTextStaysUsable() {

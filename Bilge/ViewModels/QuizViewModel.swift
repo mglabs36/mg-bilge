@@ -12,11 +12,15 @@ final class QuizViewModel: ObservableObject {
     @Published private(set) var reward: RewardSummary?
     let timer = RoundTimer()
 
+    /// Defterden tekrar turu mu?
+    let isReview: Bool
     private let app: AppModel
 
-    init(app: AppModel, topicID: String? = nil) {
+    init(app: AppModel, topicID: String? = nil, isReview: Bool = false) {
         self.app = app
         self.topicID = topicID
+        self.isReview = isReview
+        if isReview { start() }
     }
 
     var topicTitle: String? { app.topic(topicID)?.title }
@@ -27,7 +31,9 @@ final class QuizViewModel: ObservableObject {
     func start() {
         guard let bank = app.bank else { return }
         var rng = SystemRandomNumberGenerator()
-        let questions = QuizGenerator(bank: bank).questions(level: level, topic: app.topic(topicID), using: &rng)
+        let generator = QuizGenerator(bank: bank)
+        var questions = isReview ? generator.review(Array(app.dueCards.prefix(QuizGenerator.questionCount)), using: &rng) : []
+        if questions.isEmpty { questions = generator.questions(level: level, topic: app.topic(topicID), using: &rng) }
         guard !questions.isEmpty else { app.show("Soru hazırlanamadı. Kelime paketlerini güncellemeyi dene.", .error); return }
         reward = nil
         game = QuizGame(questions: questions)
@@ -38,7 +44,9 @@ final class QuizViewModel: ObservableObject {
         guard var game, !game.isAnswered else { return }
         let left = isTimed ? timer.fraction : 0
         timer.stop()
+        let question = game.current
         let isCorrect = game.answer(option, timeLeft: left)
+        if let question { app.note(question, isCorrect: isCorrect) }
         self.game = game
         app.feedback.play(isCorrect ? .correct : .wrong)
     }

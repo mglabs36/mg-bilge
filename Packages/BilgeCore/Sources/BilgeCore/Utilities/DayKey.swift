@@ -17,6 +17,9 @@ public struct DayKey: Codable, Hashable, Sendable, CustomStringConvertible {
         return theirs - mine == 1
     }
 
+    /// Aralıklı tekrar hesabı için gün sayısı.
+    var number: Int { days ?? 0 }
+
     /// Sabit bir başlangıca göre gün sayısı (UTC, yaz saatinden etkilenmez).
     private var days: Int? {
         let p = description.split(separator: "-").compactMap { Int($0) }

@@ -13,7 +13,7 @@ struct AppUpdateSheet: View {
         VStack(spacing: 0) {
             ScrollView {
                 VStack(spacing: 18) {
-                    MagicBookView(mood: .happy, size: 170).padding(.top, 24)
+                    MascotView(mood: .happy, size: 170).padding(.top, 24)
                     VStack(spacing: 4) {
                         Text("Yeni sürüm hazır").font(.system(.largeTitle, design: .rounded).weight(.black))
                         Text("\(AppEnvironment.appVersion) → \(release.version)").font(.karo(.title3)).monospacedDigit().foregroundColor(.kehribar)

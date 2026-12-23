@@ -21,18 +21,28 @@ private final class StubFetcher: ContentFetching, @unchecked Sendable {
     }
 }
 
+/// Anahtarlığın yerine geçen bellek.
+private final class MemoryVault: ProgressVault {
+    var saved: PlayerProgress?
+    func load() -> PlayerProgress? { saved }
+    func save(_ progress: PlayerProgress) { saved = progress }
+    func clear() { saved = nil }
+}
+
 @MainActor
 final class ViewModelTests: XCTestCase {
     private var directory: URL!
     private var feedback: SilentFeedback!
     private var fetcher: StubFetcher!
     private var suite: String!
+    private var vault: MemoryVault!
     private var date = Date(timeIntervalSince1970: 1_798_000_000)
 
     override func setUp() async throws {
         directory = FileManager.default.temporaryDirectory.appendingPathComponent("vm-" + UUID().uuidString)
         feedback = SilentFeedback()
         fetcher = StubFetcher()
+        vault = MemoryVault()
         suite = "test-" + UUID().uuidString
     }
 
@@ -45,9 +55,10 @@ final class ViewModelTests: XCTestCase {
         let resource = try XCTUnwrap(Bundle.main.url(forResource: "temel", withExtension: "json"))
         let content = ContentStore(base: base ?? resource, directory: directory.appendingPathComponent("paketler"))
         let updates = UpdateService(manifestURL: URL(string: "https://ornek.test/manifest.json")!, fetcher: fetcher, store: content, appVersion: "1.0.0")
-        let environment = AppEnvironment(progressStore: ProgressStore(directory: directory), contentStore: content, updates: updates,
+        var environment = AppEnvironment(progressStore: ProgressStore(directory: directory), contentStore: content, updates: updates,
                                          releases: ReleaseService(site: URL(string: "https://ornek.test")!, fetcher: fetcher),
                                          feedback: feedback, defaults: UserDefaults(suiteName: suite)!)
+        environment.vault = vault
         let app = AppModel(environment: environment, now: { [unowned self] in self.date })
         await app.loadContent()
         return app
@@ -85,6 +96,128 @@ final class ViewModelTests: XCTestCase {
         model.start()
         XCTAssertEqual(model.game?.puzzle.level, 2)
         XCTAssertNil(model.reward)
+    }
+
+    func testUnfinishedWheelIsKept() async throws {
+        let model = WheelViewModel(app: try await makeApp())
+        model.hint()
+        let half = try XCTUnwrap(model.game)
+        let app = try await makeApp()
+        XCTAssertNotNil(app.wheelGame)
+        XCTAssertEqual(WheelViewModel(app: app).game, half, "Yarım bölüm kaldığı yerden açılmalı")
+    }
+
+    func testBattleCampaignRound() async throws {
+        let app = try await makeApp()
+        let model = BattleViewModel(app: app, pace: 0)
+        model.start(2)
+        XCTAssertNil(model.game, "Kapalı durak açılmamalı")
+        model.start(1)
+        let bank = try XCTUnwrap(app.bank)
+        for _ in 0..<40 where model.reward == nil {
+            if model.game?.canStrike == true {
+                model.askQuestion()
+                let question = try XCTUnwrap(model.question)
+                model.answer(question.answer)
+                model.strike()
+                XCTAssertNil(model.question)
+            } else {
+                let open = model.tiles.filter { $0.locked == 0 }
+                let used = model.game?.words ?? []
+                let word = bank.entries(formableFrom: String(open.map(\.letter))).map(\.text).filter { $0.count >= 3 && !used.contains($0) }.max { $0.count < $1.count }
+                guard let word else { model.reshuffle(); try await wait("Hamle bitmeli") { !model.isBusy }; continue }
+                var left = open
+                for letter in word { model.tap(left.remove(at: try XCTUnwrap(left.firstIndex { $0.letter == letter })).id) }
+                XCTAssertGreaterThan(model.power, 0)
+                model.attack()
+            }
+            try await wait("Hamle bitmeli") { !model.isBusy }
+        }
+        XCTAssertEqual(model.reward?.won, true)
+        XCTAssertEqual(app.progress.campaign, 1)
+        XCTAssertEqual(model.shownFoeHealth, 0)
+        model.continueCampaign()
+        XCTAssertEqual(model.game?.stage.number, 2)
+        XCTAssertNil(model.reward)
+    }
+
+    func testSearchRound() async throws {
+        let app = try await makeApp()
+        let model = SearchViewModel(app: app)
+        model.start()
+        let cell = SearchGame.Cell(0, 0)
+        model.select(from: cell, to: cell)
+        XCTAssertEqual(model.shakes, 0, "Tek dokunuş yanlış sayılmamalı")
+        for _ in 0..<SearchGame.wordCount { model.hint() }
+        XCTAssertNotNil(model.reward)
+        XCTAssertNotNil(model.last, "Bulunan kelimenin anlamı gösterilmeli")
+        XCTAssertEqual(app.progress.stats.searchesWon, 1)
+    }
+
+    func testLightningMistakesGoToNotebookAndComeBack() async throws {
+        let app = try await makeApp()
+        app.settings.timed = false
+        let model = LightningViewModel(app: app)
+        model.start()
+        while let claim = model.game?.current { model.answer(!claim.isTrue) }
+        XCTAssertNotNil(model.reward)
+        XCTAssertEqual(app.progress.notebook.cards.count, 20)
+        XCTAssertTrue(app.dueCards.isEmpty, "Bugün yanlış yapılan bugün sorulmaz")
+        date += 86_400
+        XCTAssertEqual(app.dueCards.count, 20)
+        let review = QuizViewModel(app: app, isReview: true)
+        XCTAssertEqual(review.game?.questions.count, 10)
+        while let question = review.game?.current { review.answer(question.answer); review.next() }
+        XCTAssertEqual(app.dueCards.count, 10, "Bilinen kartlar ileri bir güne geçmeli")
+    }
+
+    func testTimedLightningEndsWhenPenaltiesEatTheClock() async throws {
+        let app = try await makeApp()
+        let model = LightningViewModel(app: app)
+        model.start()
+        for _ in 0..<20 { if let claim = model.game?.current { model.answer(!claim.isTrue) } }
+        try await wait("Süre bitmeli") { model.reward != nil }
+        XCTAssertFalse(model.timer.isRunning)
+    }
+
+    func testVaultRestoresAfterReinstallAndResetClearsIt() async throws {
+        let app = try await makeApp()
+        _ = app.finish(GameResult(mode: .wheel, score: 500, won: true))
+        XCTAssertEqual(vault.saved, app.progress)
+        try FileManager.default.removeItem(at: directory)
+        let again = try await makeApp()
+        XCTAssertEqual(again.progress.xp, app.progress.xp, "Uygulama silinse de ilerleme dönmeli")
+        again.resetProgress()
+        XCTAssertNil(vault.saved)
+        XCTAssertEqual(again.progress.xp, 0)
+    }
+
+    func testBackupFileRoundTrip() async throws {
+        let app = try await makeApp()
+        _ = app.finish(GameResult(mode: .wheel, score: 500, won: true))
+        let file = try app.backupFile(), saved = app.progress
+        app.resetProgress()
+        app.restore(from: file)
+        XCTAssertEqual(app.progress, saved)
+        let junk = directory.appendingPathComponent("bozuk.json")
+        try Data("{}".utf8).write(to: junk)
+        app.restore(from: junk)
+        XCTAssertEqual(app.progress, saved, "Geçersiz dosya ilerlemeyi bozmamalı")
+        XCTAssertEqual(app.toast?.style, .error)
+    }
+
+    func testWardrobeAndKeychain() async throws {
+        let app = try await makeApp()
+        app.choose(.hatun)
+        XCTAssertEqual(app.progress.hero, .hatun)
+        let priciest = try XCTUnwrap(Outfit.all.last)
+        app.wear(priciest)
+        XCTAssertNotEqual(app.progress.outfit, priciest.id, "Tüy yetmeyince giyilmemeli")
+        let keychain = KeychainVault()
+        keychain.save(app.progress)
+        if let loaded = keychain.load() { XCTAssertEqual(loaded, app.progress) }
+        keychain.clear()
+        XCTAssertNil(keychain.load())
     }
 
     func testWheelSelectionUndo() async throws {
@@ -260,6 +393,14 @@ final class ViewModelTests: XCTestCase {
         XCTAssertNotNil(Bundle.main.url(forResource: "bilge-ikon", withExtension: "svg"))
         for name in ["Zemin", "Yuzey", "Cizgi", "Murekkep", "Soluk", "Ana", "AnaUstu", "Dogru", "Kehribar", "KehribarUstu", "KehribarAlt", "Mercan"] {
             XCTAssertNotNil(UIColor(named: name), name)
+        }
+        for foe in Campaign.regions.map(\.foe) { for state in ["sakin", "darbe"] { XCTAssertNotNil(UIImage(named: "d-\(foe.id)-\(state)"), foe.id) } }
+        for hero in Hero.allCases {
+            for outfit in Outfit.all {
+                for part in ["pelerin", "kol", "govde", "kalkan", "bas-sakin", "bas-sevinc", "bas-uzgun", "bas-kirp"] {
+                    XCTAssertNotNil(UIImage(named: "\(hero.rawValue)-\(outfit.id)-\(part)"), "\(hero) \(outfit.id) \(part)")
+                }
+            }
         }
         for a in Achievement.all { XCTAssertNotNil(UIImage(systemName: a.symbol), a.symbol) }
         for m in GameMode.allCases { XCTAssertNotNil(UIImage(systemName: m.symbol), m.symbol) }

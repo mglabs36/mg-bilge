@@ -1,7 +1,7 @@
 import Foundation
 
 public enum GameMode: String, Codable, CaseIterable, Identifiable, Sendable {
-    case wheel, hidden, quiz, chain, match
+    case battle, wheel, hidden, quiz, search, lightning, chain, match
 
     public var id: String { rawValue }
 
@@ -12,6 +12,9 @@ public enum GameMode: String, Codable, CaseIterable, Identifiable, Sendable {
         case .quiz: return "Bilgi Turu"
         case .chain: return "Kelime Zinciri"
         case .match: return "Eşleştirme"
+        case .battle: return "Söz Savaşı"
+        case .search: return "Kelime Avı"
+        case .lightning: return "Şimşek Turu"
         }
     }
 
@@ -22,6 +25,9 @@ public enum GameMode: String, Codable, CaseIterable, Identifiable, Sendable {
         case .quiz: return "Tanım, deyim, eş ve zıt anlam soruları"
         case .chain: return "Son harften yeni kelime türet"
         case .match: return "Eş ve zıt anlamlıları buluştur"
+        case .battle: return "Kelime kur, düşmana vur, Kara Kale'ye yürü"
+        case .search: return "Harf tablosunda gizlenen kelimeleri bul"
+        case .lightning: return "60 saniye: doğru mu, yanlış mı?"
         }
     }
 
@@ -43,6 +49,18 @@ public enum GameMode: String, Codable, CaseIterable, Identifiable, Sendable {
             return ["Bilge bir kelime söyler; sen onun son harfiyle başlayan bir kelime yaz.",
                     "Kelime ğ ile bitiyorsa ondan önceki harf geçerlidir.",
                     "Aynı kelime iki kez kullanılamaz. Her turda süre biraz kısalır."]
+        case .battle:
+            return ["Harflere dokunup kelime kur ve Vur'a bas. Uzun kelime daha sert vurur.",
+                    "Her hamleden sonra düşman karşılık verir. Kimi harflerini kilitler, kimi sisler, kimi yakar.",
+                    "Dört ve daha uzun kelimeler Bilgelik göstergesini doldurur. Dolunca bir soru gelir: bilirsen büyük vuruş ve şifa."]
+        case .search:
+            return ["Kelimenin ilk harfinden son harfine parmağını kaydır.",
+                    "Kolayda kelimeler yatay ve dikey, ortada çapraz, zorda ters de durabilir.",
+                    "Bulduğun kelimenin anlamı ekranda belirir."]
+        case .lightning:
+            return ["Söylenen doğruysa Doğru'ya, değilse Yanlış'a bas.",
+                    "Art arda bildikçe puanın katlanır.",
+                    "Her yanlış üç saniye götürür. Yanlışların deftere yazılır."]
         case .match:
             return ["Soldaki kelimeye, sonra sağdaki karşılığına dokun.",
                     "Başlıkta eş mi zıt mı arandığı yazar.",
@@ -56,6 +74,8 @@ public enum HintCost {
     public static let fiftyFifty = 8
     public static let suggestWord = 12
     public static let matchPair = 8
+    public static let battleWord = 10
+    public static let searchWord = 8
 }
 
 /// Biten bir turun özeti; ilerleme, görev ve başarımlar yalnızca bundan hesaplanır.
@@ -70,9 +90,12 @@ public struct GameResult: Equatable, Sendable {
     public var usedHint: Bool
     public var perfect: Bool
     public var isDaily: Bool
+    /// Söz Savaşı'nda oynanan durak.
+    public var stage: Int
 
     public init(mode: GameMode, score: Int, won: Bool, wordsFound: Int = 0, correctAnswers: Int = 0, bonusWords: Int = 0,
-                longestWord: String = "", usedHint: Bool = false, perfect: Bool = false, isDaily: Bool = false) {
+                longestWord: String = "", usedHint: Bool = false, perfect: Bool = false, isDaily: Bool = false, stage: Int = 0) {
+        self.stage = stage
         self.mode = mode; self.score = score; self.won = won; self.wordsFound = wordsFound
         self.correctAnswers = correctAnswers; self.bonusWords = bonusWords; self.longestWord = longestWord
         self.usedHint = usedHint; self.perfect = perfect; self.isDaily = isDaily

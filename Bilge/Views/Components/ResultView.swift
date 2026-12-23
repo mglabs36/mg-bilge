@@ -8,6 +8,7 @@ struct ResultView: View {
     let note: String?
     /// Turda geçen kelimeler; tanımı bilinenler anlamıyla gösterilir.
     let learned: [String]
+    let share: String?
     let replayTitle: String
     let replay: () -> Void
     let close: () -> Void
@@ -27,7 +28,7 @@ struct ResultView: View {
         ScrollView {
             VStack(spacing: 18) {
                 VStack(spacing: 2) {
-                    MagicBookView(mood: reward.won ? .happy : .sad, size: 170).padding(.top, 34)
+                    MascotView(mood: reward.won ? .happy : .sad, size: 190).padding(.top, 20)
                     Text(headline).font(.system(size: 38, weight: .black, design: .rounded)).foregroundColor(.white)
                         .lineLimit(1).minimumScaleFactor(0.6)
                     if let note { Text(note).font(.karo(.title3)).foregroundColor(.white.opacity(0.92)).accessibilityIdentifier("cevap") }
@@ -42,6 +43,13 @@ struct ResultView: View {
                 }
                 .entrance(0)
 
+                if let share {
+                    ShareLink(item: share) { Label("Sonucu paylaş", systemImage: "square.and.arrow.up") }
+                        .buttonStyle(SecondaryButtonStyle())
+                        .accessibilityIdentifier("paylas")
+                        .entrance(1)
+                }
+
                 VStack(alignment: .leading, spacing: 14) {
                     LevelBar(level: app.progress.level)
                     if reward.feathers > 0 { row("leaf.fill", "\(reward.feathers) tüy kazandın", .kehribarAlt) }
@@ -55,12 +63,16 @@ struct ResultView: View {
                     VStack(alignment: .leading, spacing: 14) {
                         Text("Bu turdan kelimeler").font(.karo(.headline)).foregroundColor(.murekkep)
                         ForEach(meanings, id: \.word) { m in
-                            VStack(alignment: .leading, spacing: 2) {
-                                (Text(m.word).font(.sozluk(.headline)) + Text("  \(Turkish.lower(m.category.title))").font(.sozluk(.subheadline)).italic())
-                                    .foregroundColor(.murekkep)
-                                Text(m.text).font(.subheadline).foregroundColor(.soluk)
+                            HStack(alignment: .top) {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    (Text(Spelling.display(m.word)).font(.sozluk(.headline)) + Text("  \(Turkish.lower(m.category.title))").font(.sozluk(.subheadline)).italic())
+                                        .foregroundColor(.murekkep)
+                                    Text(m.text).font(.subheadline).foregroundColor(.soluk)
+                                }
+                                .accessibilityElement(children: .combine)
+                                Spacer(minLength: 0)
+                                NoteButton(meaning: m)
                             }
-                            .accessibilityElement(children: .combine)
                         }
                     }
                     .panel(color: mode.palette.surface)
@@ -86,5 +98,24 @@ struct ResultView: View {
     private func row(_ symbol: String, _ text: String, _ tint: Color) -> some View {
         Label { Text(text).foregroundColor(.murekkep) } icon: { Image(systemName: symbol).foregroundColor(tint) }
             .font(.subheadline.weight(.bold))
+    }
+}
+
+/// Kelimeyi deftere ekler.
+struct NoteButton: View {
+    let meaning: Meaning
+    @EnvironmentObject private var app: AppModel
+
+    var body: some View {
+        let isSaved = app.progress.notebook.contains(meaning)
+        Button {
+            app.addToNotebook(meaning)
+            app.feedback.play(.tap)
+        } label: {
+            Image(systemName: isSaved ? "bookmark.fill" : "bookmark").font(.title3.weight(.bold)).foregroundColor(isSaved ? .kehribarAlt : .soluk).frame(width: 44, height: 44)
+        }
+        .disabled(isSaved)
+        .accessibilityLabel(isSaved ? "Defterinde" : "Deftere ekle")
+        .accessibilityIdentifier("deftere-ekle")
     }
 }

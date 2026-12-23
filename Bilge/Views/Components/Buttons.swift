@@ -20,11 +20,23 @@ struct DepthButtonStyle: ButtonStyle {
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity, minHeight: minHeight, alignment: alignment)
-            .background(shape.fill(face).overlay(shape.strokeBorder(Color.white.opacity(0.28), lineWidth: 1.5).mask(LinearGradient(colors: [.white, .clear], startPoint: .top, endPoint: .center))))
+            .background(DepthFace(shape: shape, color: face))
             .offset(y: isDown ? Self.depth - 1 : 0)
-            .background(shape.fill(edge).offset(y: Self.depth))
+            .background(shape.fill(edge).overlay(shape.strokeBorder(Color.cini, lineWidth: Layout.line)).offset(y: Self.depth))
             .padding(.bottom, Self.depth)
             .animation(.spring(response: 0.18, dampingFraction: 0.6), value: isDown)
+    }
+}
+
+/// Üstünde ışık şeridi olan, mürekkep çizgili yüz.
+private struct DepthFace: View {
+    let shape: RoundedRectangle
+    let color: Color
+
+    var body: some View {
+        shape.fill(color)
+            .overlay(alignment: .top) { Capsule().fill(.white.opacity(0.35)).frame(height: 4).padding(.horizontal, 14).padding(.top, 6) }
+            .overlay(shape.strokeBorder(Color.cini, lineWidth: Layout.line))
     }
 }
 

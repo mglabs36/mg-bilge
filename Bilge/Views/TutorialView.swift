@@ -86,8 +86,9 @@ struct TutorialView: View {
 
     private var welcome: some View {
         VStack(spacing: 20) {
-            MagicBookView(size: 260).padding(.top, 30)
-            title("Bilge'ye hoş geldin", "Kelimelerin kitabını açtın. Bir dakikada nasıl oynandığını deneyerek öğren.")
+            MascotView(mood: .happy, size: 240).padding(.top, 10)
+            title("Bilge'ye hoş geldin", "Harf Hırsızı kelimeleri çaldı. Onları geri almak için bir yoldaş seç.")
+            HeroPicker()
         }
     }
 
@@ -210,11 +211,11 @@ struct TutorialView: View {
 
     private var modes: some View {
         VStack(spacing: 16) {
-            title("Beş oyun seni bekliyor", "Ayarlar'daki kelime paketleriyle yeni konular ekleyebilirsin.")
+            title("Sekiz oyun seni bekliyor", "Ayarlar'daki kelime paketleriyle yeni konular ekleyebilirsin.")
             ForEach(Array(GameMode.allCases.enumerated()), id: \.element) { i, mode in
                 HStack(spacing: 14) {
                     Image(systemName: mode.symbol).font(.title3.weight(.heavy)).foregroundColor(.white)
-                        .frame(width: 48, height: 48).background(mode.palette.gradient, in: Layout.shape(14))
+                        .frame(width: 48, height: 48).background(mode.palette.gradient, in: Layout.shape(14)).ink(14)
                     VStack(alignment: .leading, spacing: 2) {
                         Text(mode.title).font(.karo(.headline)).foregroundColor(.white)
                         Text(mode.summary).font(.subheadline).foregroundColor(.white.opacity(0.92)).fixedSize(horizontal: false, vertical: true)

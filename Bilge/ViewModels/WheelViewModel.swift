@@ -19,12 +19,11 @@ final class WheelViewModel: ObservableObject {
 
     var letters: [Character] { game?.puzzle.letters ?? [] }
     var word: String { String(selection.map { letters[$0] }) }
-    var hasProgress: Bool { reward == nil && !(game?.found.isEmpty ?? true) }
 
     func start() {
         reward = nil
         selection = []
-        game = app.bank.flatMap { WheelGenerator(bank: $0).puzzle(level: app.progress.wheelLevel) }.map(WheelGame.init)
+        game = app.wheelGame ?? app.bank.flatMap { WheelGenerator(bank: $0).puzzle(level: app.progress.wheelLevel) }.map(WheelGame.init)
         order = Array(letters.indices)
     }
 
@@ -49,6 +48,7 @@ final class WheelViewModel: ObservableObject {
         let outcome = game.submit(word)
         selection = []
         self.game = game
+        app.wheelGame = game
         switch outcome {
         case .found: app.feedback.play(.correct)
         case .bonus:
@@ -71,6 +71,7 @@ final class WheelViewModel: ObservableObject {
         guard var game, !game.isComplete, app.spend(HintCost.revealLetter) else { return }
         game.revealLetter()
         self.game = game
+        app.wheelGame = game
         app.feedback.play(.bonus)
         finishIfNeeded()
     }

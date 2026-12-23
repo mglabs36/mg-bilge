@@ -41,7 +41,7 @@ struct UpdateView: View {
     private var status: some View {
         VStack(alignment: .leading, spacing: 14) {
             HStack(spacing: 14) {
-                MagicBookView(mood: mood, size: 78)
+                MascotView(mood: mood, size: 78)
                 Text(message).font(.karo(.headline)).foregroundColor(.white).fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("guncelleme-durum")
                 Spacer(minLength: 0)
@@ -65,10 +65,10 @@ struct UpdateView: View {
             }
         }
         .padding(18)
-        .background(GameMode.match.palette.gradient, in: Layout.shape(26))
+        .background(GameMode.match.palette.gradient, in: Layout.shape(26)).ink(26)
     }
 
-    private var mood: MagicBookView.Mood {
+    private var mood: HeroView.Mood {
         if case .failed = model.phase { return .sad }
         return model.phase == .ready && model.available.isEmpty ? .happy : .calm
     }
@@ -96,7 +96,7 @@ struct UpdateView: View {
         let symbol = pack.symbol.flatMap { UIImage(systemName: $0) == nil ? nil : $0 } ?? "book.fill"
         return HStack(spacing: 14) {
             Image(systemName: symbol).font(.title3.weight(.heavy)).foregroundColor(.white)
-                .frame(width: 50, height: 50).background(Palette.forID(pack.id).gradient, in: Layout.shape(15))
+                .frame(width: 50, height: 50).background(Palette.forID(pack.id).gradient, in: Layout.shape(15)).ink(15)
             VStack(alignment: .leading, spacing: 2) {
                 Text(pack.title).font(.karo(.headline)).foregroundColor(.murekkep)
                 Text(pack.summary).font(.footnote).foregroundColor(.soluk).fixedSize(horizontal: false, vertical: true)

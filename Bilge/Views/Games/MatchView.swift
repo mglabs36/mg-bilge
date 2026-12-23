@@ -39,7 +39,7 @@ struct MatchView: View {
             ForEach(Array(words.enumerated()), id: \.element) { i, word in
                 let isMatched = game.isMatched(word), isSelected = model.selected == word, isWrong = model.wrong == word
                 Button { action(word) } label: {
-                    Text(word).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center)
+                    Text(Spelling.display(word)).lineLimit(2).minimumScaleFactor(0.7).multilineTextAlignment(.center)
                 }
                 .buttonStyle(DepthButtonStyle(face: isMatched ? Color(hex: 0x16834A) : isSelected ? .kehribar : isWrong ? Color(hex: 0xC4412E) : GameMode.match.palette.surface,
                                               edge: isMatched ? Color(hex: 0x0C5A31) : isSelected ? .kehribarAlt : isWrong ? Color(hex: 0x7A1F2B) : GameMode.match.palette.surfaceEdge,

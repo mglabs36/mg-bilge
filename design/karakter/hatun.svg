@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 900">
+<style>.o{stroke:#2B1720;stroke-width:13;stroke-linejoin:round;stroke-linecap:round}.t{stroke:#2B1720;stroke-width:9;stroke-linejoin:round;stroke-linecap:round;fill:none}</style>
+<g id="pelerin">
+<path class="o" fill="{{PELERIN}}" d="M262 520 C170 600 120 740 96 846 C150 834 176 858 214 842 C262 822 300 862 352 842 L448 842 C500 862 538 822 586 842 C624 858 650 834 704 846 C680 740 630 600 538 520 Z"/>
+<path fill="{{PELERIN_K}}" d="M300 560 C230 640 200 760 190 838 C205 846 214 842 214 842 C262 822 300 862 352 842 L448 842 C500 862 538 822 586 842 L610 836 C600 750 570 640 500 560 Z" opacity="0.55"/>
+</g>
+<g id="kol">
+<!-- kılıç -->
+<g transform="rotate(16 640 560)">
+<path class="o" fill="#EAF1F6" d="M618 520 L612 190 C614 150 632 118 652 96 C668 124 682 156 680 194 L668 520 Z"/>
+<path fill="#B9CBD8" d="M650 110 L676 194 L664 514 L646 514 Z"/>
+<path class="o" fill="{{METAL}}" d="M568 512 C600 496 686 496 716 512 C724 530 716 546 704 550 L580 550 C566 546 560 530 568 512 Z"/>
+<rect class="o" x="622" y="548" width="42" height="96" rx="18" fill="#7A3E22"/>
+<circle class="o" cx="643" cy="654" r="24" fill="{{METAL}}"/>
+</g>
+<path class="o" fill="{{KUMAS}}" d="M500 556 C552 540 600 566 628 606 C640 632 622 664 590 660 C546 654 506 640 486 612 Z"/>
+<path class="o" fill="{{METAL}}" d="M590 578 C622 590 640 616 636 644 C628 668 596 672 574 660 C580 636 588 606 590 578 Z"/>
+<circle class="o" cx="640" cy="612" r="40" fill="#EDB283"/>
+<path class="t" d="M616 598 h34 M614 618 h36" stroke-width="7"/>
+</g>
+<g id="govde">
+<path class="o" fill="#5B3324" d="M290 780 h92 v64 c0 22 -8 32 -28 32 h-88 c-22 0 -28 -26 -10 -38 z M418 780 h92 l34 58 c18 12 12 38 -10 38 h-88 c-20 0 -28 -10 -28 -32 z"/>
+<path class="o" fill="{{KUMAS}}" d="M286 500 C330 476 470 476 514 500 C556 560 572 690 566 800 C500 826 300 826 234 800 C228 690 244 560 286 500 Z"/>
+<!-- pullu zırh -->
+<g fill="{{METAL}}" stroke="#2B1720" stroke-width="7"><path d="M262 726 h50 v46 q-25 24 -50 0 z"/><path d="M318 730 h50 v48 q-25 24 -50 0 z"/><path d="M432 730 h50 v48 q-25 24 -50 0 z"/><path d="M488 726 h50 v46 q-25 24 -50 0 z"/><path d="M375 732 h50 v50 q-25 24 -50 0 z"/></g>
+<path class="o" fill="#7A3E22" d="M242 678 C320 702 480 702 558 678 L562 726 C480 750 320 750 238 726 Z"/>
+<rect class="o" x="356" y="678" width="88" height="72" rx="18" fill="{{METAL}}"/>
+<circle cx="400" cy="714" r="17" fill="{{TAS}}" stroke="#2B1720" stroke-width="7"/>
+<path class="o" fill="{{METAL}}" d="M226 520 C250 486 316 478 340 506 C336 552 290 584 236 578 C216 566 214 540 226 520 Z M574 520 C550 486 484 478 460 506 C464 552 510 584 564 578 C584 566 586 540 574 520 Z"/>
+<path fill="{{METAL_K}}" d="M236 560 C276 566 316 546 332 516 C330 552 290 578 240 572 Z M564 560 C524 566 484 546 468 516 C470 552 510 578 560 572 Z"/>
+</g>
+<g id="bas">
+<!-- uzun örgüler -->
+<path class="o" fill="#7A3322" d="M212 330 C150 400 150 500 176 566 C170 600 176 640 196 676 C224 660 240 628 236 596 C262 540 262 470 262 430 Z M588 330 C650 400 650 500 624 566 C630 600 624 640 604 676 C576 660 560 628 564 596 C538 540 538 470 538 430 Z"/>
+<path class="t" d="M170 460 C196 476 224 474 252 456 M166 520 C194 538 222 536 250 516 M548 456 C576 474 604 476 630 460 M550 516 C578 536 606 538 634 520"/>
+<rect class="o" x="172" y="572" width="66" height="34" rx="12" fill="{{METAL}}"/><rect class="o" x="562" y="572" width="66" height="34" rx="12" fill="{{METAL}}"/>
+<path class="o" fill="#F2BC8E" d="M214 290 C214 190 586 190 586 290 L586 372 C580 470 500 536 400 536 C300 536 220 470 214 372 Z"/>
+<path class="o" fill="#7A3322" d="M212 380 C206 310 226 262 300 246 C286 300 256 330 238 350 C228 362 220 372 212 380 Z M588 380 C594 310 574 262 500 246 C514 300 544 330 562 350 C572 362 580 372 588 380 Z"/>
+<ellipse cx="270" cy="424" rx="30" ry="18" fill="#E8705A" opacity="0.5"/><ellipse cx="530" cy="424" rx="30" ry="18" fill="#E8705A" opacity="0.5"/>
+{{YUZ}}
+<path class="t" d="M390 404 C396 414 408 414 414 402"/>
+<!-- taçlı tolga -->
+<path class="o" fill="{{TUG}}" d="M560 210 C610 120 640 60 628 6 C664 40 684 120 640 230 Z M588 228 C660 160 700 120 716 74 C736 130 716 200 640 262 Z"/>
+<path class="o" fill="{{METAL}}" d="M200 270 C200 150 310 96 400 74 C490 96 600 150 600 270 Z"/>
+<path fill="{{METAL_K}}" d="M424 92 C500 118 586 166 592 262 L520 262 C516 190 470 130 424 92 Z"/>
+<path fill="#fff" opacity="0.55" d="M250 226 C264 178 306 142 346 126 C312 160 290 196 284 236 Z"/>
+<path class="o" fill="{{KUMAS}}" d="M184 264 C300 238 500 238 616 264 L620 316 C500 288 300 288 180 316 Z"/>
+<g fill="{{METAL}}" stroke="#2B1720" stroke-width="6"><circle cx="246" cy="282" r="13"/><circle cx="312" cy="273" r="13"/><circle cx="488" cy="273" r="13"/><circle cx="554" cy="282" r="13"/></g>
+<path class="o" fill="{{TAS}}" d="M400 214 L438 264 L400 314 L362 264 Z"/>
+<path class="o" fill="{{METAL}}" d="M190 316 q-14 40 6 72 q20 -32 6 -72 z M610 316 q14 40 -6 72 q-20 -32 -6 -72 z"/>
+</g>
+<g id="kalkan">
+<path class="o" fill="{{KUMAS}}" d="M300 556 C248 540 200 566 172 606 C160 632 178 664 210 660 C254 654 294 640 314 612 Z"/>
+<circle class="o" cx="190" cy="676" r="132" fill="{{METAL}}"/>
+<circle cx="190" cy="676" r="104" fill="{{KALKAN}}" stroke="#2B1720" stroke-width="10"/>
+<path d="M104 640 A94 94 0 0 1 240 598" stroke="#fff" stroke-width="13" fill="none" stroke-linecap="round" opacity="0.45"/>
+<path fill-rule="evenodd" fill="#FFF6DF" stroke="#2B1720" stroke-width="9" stroke-linejoin="round" d="M144 612 H200 C232 612 248 628 248 648 C248 662 240 671 230 675 C246 680 256 692 256 708 C256 732 236 744 206 744 H144 Z M180 638 V662 H196 C206 662 212 658 212 650 C212 642 206 638 196 638 Z M180 688 V718 H200 C212 718 218 712 218 703 C218 694 212 688 200 688 Z"/>
+<g fill="{{METAL_K}}" stroke="#2B1720" stroke-width="5"><circle cx="190" cy="558" r="9"/><circle cx="190" cy="794" r="9"/><circle cx="72" cy="676" r="9"/><circle cx="308" cy="676" r="9"/></g>
+</g>
+</svg>

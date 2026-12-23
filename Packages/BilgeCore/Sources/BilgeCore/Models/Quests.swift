@@ -2,7 +2,7 @@ import Foundation
 
 public struct Quest: Codable, Equatable, Identifiable, Sendable {
     public enum Goal: String, Codable, CaseIterable, Sendable {
-        case playRounds, findWords, quizCorrect, winHidden, finishWheel, bonusWords, longWord, chainWords, winWithoutHint
+        case playRounds, findWords, quizCorrect, winHidden, finishWheel, bonusWords, longWord, chainWords, winWithoutHint, winBattle, finishSearch
     }
 
     public let goal: Goal
@@ -26,6 +26,8 @@ public struct Quest: Codable, Equatable, Identifiable, Sendable {
         case .longWord: return "En az \(target) harfli bir kelime bul"
         case .chainWords: return "Tek zincirde \(target) kelime söyle"
         case .winWithoutHint: return "\(target) turu ipucusuz kazan"
+        case .winBattle: return "Söz Savaşı'nda \(target) düşman yen"
+        case .finishSearch: return "Kelime Avı'nda \(target) tablo bitir"
         }
     }
 
@@ -39,6 +41,8 @@ public struct Quest: Codable, Equatable, Identifiable, Sendable {
         case .bonusWords: progress += r.bonusWords
         case .longWord: progress = max(progress, r.longestWord.count)
         case .chainWords: progress = max(progress, r.mode == .chain ? r.wordsFound : 0)
+        case .winBattle: progress += r.mode == .battle && r.won ? 1 : 0
+        case .finishSearch: progress += r.mode == .search && r.won ? 1 : 0
         case .winWithoutHint: progress += r.won && !r.usedHint ? 1 : 0
         }
         progress = min(progress, target)
@@ -56,7 +60,8 @@ public struct DailyQuests: Codable, Equatable, Sendable {
                     Quest(goal: .quizCorrect, target: 12, reward: 20), Quest(goal: .winHidden, target: 1, reward: 20),
                     Quest(goal: .finishWheel, target: 2, reward: 20), Quest(goal: .bonusWords, target: 3, reward: 25),
                     Quest(goal: .longWord, target: 7, reward: 20), Quest(goal: .chainWords, target: 8, reward: 25),
-                    Quest(goal: .winWithoutHint, target: 2, reward: 25)]
+                    Quest(goal: .winWithoutHint, target: 2, reward: 25), Quest(goal: .winBattle, target: 2, reward: 25),
+                    Quest(goal: .finishSearch, target: 1, reward: 20)]
         var rng = SeededGenerator(text: "gorev-" + day.description)
         quests = Array(pool.shuffled(using: &rng).prefix(3))
     }

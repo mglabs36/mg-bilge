@@ -47,11 +47,11 @@ def icons():
 
 
 COLORS = {  # ad: (açık, koyu)
-    "Zemin": ("E9F4F0", "06201F"), "Yuzey": ("FFFFFF", "0F3432"), "Cizgi": ("CBE0D9", "23524E"),
-    "Murekkep": ("0B3130", "F2FBF7"), "Soluk": ("486964", "A6C9C1"),
-    "Ana": ("0A7567", "3AD6B7"), "AnaUstu": ("FFFFFF", "03231F"),
-    "Dogru": ("16834A", "2FA866"), "Kehribar": ("FFB92E", "FFB92E"), "KehribarUstu": ("3A2300", "3A2300"),
-    "KehribarAlt": ("C97700", "B56A00"), "Mercan": ("C93E26", "FF8F73"),
+    "Zemin": ("FFF0CC", "1E1830"), "Yuzey": ("FFFAEC", "332A4A"), "Cizgi": ("E8D2A2", "55486E"),
+    "Murekkep": ("2B1720", "FFF5E0"), "Soluk": ("6E5148", "CFBFD6"),
+    "Ana": ("0B7470", "4FD8CC"), "AnaUstu": ("FFFFFF", "10222B"),
+    "Dogru": ("16834A", "46C47F"), "Kehribar": ("FFBE33", "FFBE33"), "KehribarUstu": ("3A1E08", "3A1E08"),
+    "KehribarAlt": ("C97410", "B5650A"), "Mercan": ("C63A24", "FF8F73"),
 }
 
 

@@ -35,7 +35,7 @@ struct ChainView: View {
                     VStack(spacing: 10) {
                         ForEach(game.links) { bubble($0).id($0.id) }
                         if model.isBilgeThinking {
-                            HStack(alignment: .bottom, spacing: 8) { MagicBookView(size: 40); TypingDots(); Spacer() }.transition(.opacity)
+                            HStack(alignment: .bottom, spacing: 8) { MascotView(size: 40); TypingDots(); Spacer() }.transition(.opacity)
                         }
                     }
                     .padding(20)
@@ -57,7 +57,7 @@ struct ChainView: View {
             + Text(Turkish.upper(link.word[next])).foregroundColor(link.byPlayer ? Color(hex: 0xB3230C) : .mercan)
             + Text(Turkish.upper(String(link.word[link.word.index(after: next)...])))
         return HStack(alignment: .bottom, spacing: 8) {
-            if link.byPlayer { Spacer(minLength: 40) } else { MagicBookView(size: 40, isStill: true) }
+            if link.byPlayer { Spacer(minLength: 40) } else { MascotView(size: 40, isStill: true) }
             word.font(.karo(.title3))
                 .foregroundColor(link.byPlayer ? .kehribarUstu : .murekkep)
                 .padding(.horizontal, 18).padding(.vertical, 12)

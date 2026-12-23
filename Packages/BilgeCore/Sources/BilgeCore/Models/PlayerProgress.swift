@@ -14,8 +14,21 @@ public struct Statistics: Codable, Equatable, Sendable {
     public var longestWord = ""
     public var roundsByMode: [String: Int] = [:]
     public var bestScores: [String: Int] = [:]
+    public var battlesWon = 0
+    public var searchesWon = 0
 
     public init() {}
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        rounds = c.value(.rounds, or: 0); wins = c.value(.wins, or: 0); wordsFound = c.value(.wordsFound, or: 0)
+        bonusWords = c.value(.bonusWords, or: 0); quizCorrect = c.value(.quizCorrect, or: 0); perfectRounds = c.value(.perfectRounds, or: 0)
+        hintlessWins = c.value(.hintlessWins, or: 0); hiddenWins = c.value(.hiddenWins, or: 0); bestChain = c.value(.bestChain, or: 0)
+        questsCompleted = c.value(.questsCompleted, or: 0); longestWord = c.value(.longestWord, or: "")
+        roundsByMode = c.value(.roundsByMode, or: [:]); bestScores = c.value(.bestScores, or: [:])
+        battlesWon = c.value(.battlesWon, or: 0); searchesWon = c.value(.searchesWon, or: 0)
+    }
+
     public func rounds(of mode: GameMode) -> Int { roundsByMode[mode.rawValue] ?? 0 }
     public func bestScore(of mode: GameMode) -> Int { bestScores[mode.rawValue] ?? 0 }
 }
@@ -34,8 +47,29 @@ public struct PlayerProgress: Codable, Equatable, Sendable {
     public var achievements: [String: DayKey] = [:]
     public var quests: DailyQuests?
     public var dailyHidden: DailyHidden?
+    /// Yarım kalan Harf Çemberi bölümü.
+    public var wheelGame: WheelGame?
+    /// Söz Savaşı'nda kazanılan son durak.
+    public var campaign = 0
+    public var notebook = Notebook()
+    public var hero = Hero.ata
+    public var outfit = Outfit.all[0].id
+    public var ownedOutfits: Set<String> = [Outfit.all[0].id]
 
     public init() {}
+
+    /// Alan alan okunur: eski sürümün kaydı yeni alanlar yüzünden silinmez, bozuk tek alan bütün kaydı götürmez.
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        // Puan her kayıtta vardır; yoksa bu bir ilerleme dosyası değildir.
+        xp = try c.decode(Int.self, forKey: .xp)
+        feathers = c.value(.feathers, or: 60); streak = c.value(.streak, or: 0); bestStreak = c.value(.bestStreak, or: 0)
+        lastPlayed = c.value(.lastPlayed, or: nil); wheelLevel = c.value(.wheelLevel, or: 1); stats = c.value(.stats, or: Statistics())
+        achievements = c.value(.achievements, or: [:]); quests = c.value(.quests, or: nil); dailyHidden = c.value(.dailyHidden, or: nil)
+        wheelGame = c.value(.wheelGame, or: nil); campaign = c.value(.campaign, or: 0); notebook = c.value(.notebook, or: Notebook())
+        hero = c.value(.hero, or: .ata); outfit = c.value(.outfit, or: Outfit.all[0].id)
+        ownedOutfits = c.value(.ownedOutfits, or: [Outfit.all[0].id])
+    }
 
     public struct DailyHidden: Codable, Equatable, Sendable {
         public let day: DayKey

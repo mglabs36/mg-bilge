@@ -61,9 +61,10 @@ struct CountingText: View, Animatable {
     var body: some View { Text("\(prefix)\(Int(value.rounded()))").monospacedDigit() }
 }
 
-/// Sahne arka planı: renk geçişi, yumuşak ışık ve ağır ağır yükselen harfler.
+/// Sahne arka planı: renk geçişi, güneş ışınları, yükselen harfler ve ufukta mürekkep çizgili tepeler.
 struct Backdrop: View {
     let palette: Palette
+    var showsHills = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
 
@@ -85,6 +86,53 @@ struct Backdrop: View {
     }
 
     private func draw(in context: GraphicsContext, size: CGSize, time: Double) {
+        rays(in: context, size: size, time: time)
+        letters(in: context, size: size, time: time)
+        if showsHills { hills(in: context, size: size) }
+    }
+
+    private func rays(in context: GraphicsContext, size: CGSize, time: Double) {
+        var layer = context
+        layer.translateBy(x: size.width / 2, y: size.height * 0.2)
+        layer.rotate(by: .degrees(time * 2))
+        let reach = max(size.width, size.height) * 1.2
+        for i in 0..<12 {
+            var ray = layer
+            ray.rotate(by: .degrees(Double(i) * 30))
+            let shape = Path { p in
+                p.move(to: .zero)
+                p.addLine(to: CGPoint(x: -reach * 0.13, y: -reach))
+                p.addLine(to: CGPoint(x: reach * 0.13, y: -reach))
+                p.closeSubpath()
+            }
+            ray.fill(shape, with: .color(.white.opacity(0.055)))
+        }
+    }
+
+    private func hills(in context: GraphicsContext, size: CGSize) {
+        let w = size.width, h = size.height
+        let far = Path { p in
+            p.move(to: CGPoint(x: -10, y: h * 0.9))
+            p.addQuadCurve(to: CGPoint(x: w * 0.45, y: h * 0.9), control: CGPoint(x: w * 0.2, y: h * 0.8))
+            p.addQuadCurve(to: CGPoint(x: w + 10, y: h * 0.88), control: CGPoint(x: w * 0.75, y: h * 0.82))
+            p.addLine(to: CGPoint(x: w + 10, y: h + 10))
+            p.addLine(to: CGPoint(x: -10, y: h + 10))
+            p.closeSubpath()
+        }
+        let near = Path { p in
+            p.move(to: CGPoint(x: -10, y: h * 0.95))
+            p.addQuadCurve(to: CGPoint(x: w + 10, y: h * 0.96), control: CGPoint(x: w * 0.55, y: h * 0.88))
+            p.addLine(to: CGPoint(x: w + 10, y: h + 10))
+            p.addLine(to: CGPoint(x: -10, y: h + 10))
+            p.closeSubpath()
+        }
+        for (path, shade) in [(far, 0.35), (near, 0.75)] {
+            context.fill(path, with: .color(palette.depth.opacity(shade)))
+            context.stroke(path, with: .color(Color.cini.opacity(0.55)), lineWidth: 3)
+        }
+    }
+
+    private func letters(in context: GraphicsContext, size: CGSize, time: Double) {
         for (i, letter) in Self.letters.enumerated() {
             let seed = Double(i)
             let speed = 0.008 + (seed * 0.37).truncatingRemainder(dividingBy: 1) * 0.012

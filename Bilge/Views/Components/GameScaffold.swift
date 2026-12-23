@@ -14,6 +14,8 @@ struct GameScaffold<Content: View>: View {
     var resultDelay: Double = 0.4
     var resultNote: String?
     var learned: [String] = []
+    /// Verilirse sonuç ekranında paylaşma düğmesi çıkar.
+    var share: String?
     let replayTitle: String
     let replay: () -> Void
     @ViewBuilder let content: Content
@@ -28,7 +30,7 @@ struct GameScaffold<Content: View>: View {
         VStack(spacing: 0) {
             header
             if let shownReward {
-                ResultView(mode: mode, reward: shownReward, note: resultNote, learned: learned, replayTitle: replayTitle, replay: replay) { dismiss() }
+                ResultView(mode: mode, reward: shownReward, note: resultNote, learned: learned, share: share, replayTitle: replayTitle, replay: replay) { dismiss() }
                     .transition(.scale(scale: 0.9).combined(with: .opacity))
             } else {
                 content.frame(maxWidth: .infinity, maxHeight: .infinity).allowsHitTesting(reward == nil)
@@ -95,7 +97,7 @@ struct RulesSheet: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
-                MagicBookView(size: 120)
+                MascotView(size: 130)
                 Text(mode.title).font(.karo(.title2)).foregroundColor(.murekkep)
                 RulesList(mode: mode)
                 Button("Anladım") { dismiss() }.buttonStyle(PrimaryButtonStyle())

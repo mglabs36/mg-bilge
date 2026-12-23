@@ -24,6 +24,7 @@ struct RootView: View {
             await app.checkReleaseQuietly()
         }
         .onChange(of: scenePhase) { phase in
+            if phase == .background { app.protect() }
             guard phase == .active else { return }
             app.refreshDay()
             Task { await app.checkReleaseQuietly() }
@@ -44,7 +45,7 @@ struct RootView: View {
         ZStack {
             Backdrop(palette: GameMode.wheel.palette)
             VStack(spacing: 8) {
-                MagicBookView(size: 190)
+                MascotView(size: 190)
                 Text("Bilge").font(.system(size: 46, weight: .black, design: .rounded)).foregroundColor(.white)
                 ProgressView().tint(.white).accessibilityLabel("Kelimeler yükleniyor")
             }
@@ -55,7 +56,7 @@ struct RootView: View {
         ZStack {
             Backdrop(palette: GameMode.wheel.palette)
             VStack(spacing: 20) {
-                MagicBookView(mood: .sad, size: 150)
+                MascotView(mood: .sad, size: 150)
                 Text(message).font(.body.weight(.semibold)).multilineTextAlignment(.center).foregroundColor(.white)
                 Button("Yeniden dene") { Task { await app.loadContent() } }.buttonStyle(PrimaryButtonStyle())
             }

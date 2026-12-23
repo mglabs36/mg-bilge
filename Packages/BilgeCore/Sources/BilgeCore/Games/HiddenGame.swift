@@ -99,3 +99,12 @@ public struct HiddenGenerator {
         answers.randomElement(using: &rng).map { HiddenGame(answer: $0, isDaily: false) }
     }
 }
+
+extension HiddenGame {
+    /// Paylaşılacak sonuç: kelimeyi ele vermeden yalnızca renkli kareler.
+    public func shareText(day: DayKey) -> String {
+        let rows = guesses.map { guess in marks(for: guess).map { $0 == .correct ? "🟩" : $0 == .present ? "🟨" : "⬛️" }.joined() }
+        let title = isDaily ? "Bilge, Günün Kelimesi \(day)" : "Bilge, Gizli Kelime"
+        return "\(title) \(isWon ? "\(guesses.count)" : "X")/\(Self.maxGuesses)\n\n" + rows.joined(separator: "\n")
+    }
+}

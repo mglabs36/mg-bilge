@@ -11,7 +11,7 @@ struct HiddenView: View {
                      hasProgress: model.hasProgress,
                      hint: model.game == nil ? nil : .init(cost: HintCost.revealLetter, title: "Doğru yerde bir harf aç", action: model.hint),
                      reward: model.reward, resultDelay: 1.7, resultNote: note, learned: model.game.map { [$0.answer] } ?? [],
-                     replayTitle: "Alıştırma yap", replay: model.startPractice) {
+                     share: model.shareText, replayTitle: "Alıştırma yap", replay: model.startPractice) {
             if let game = model.game { board(game) } else {
                 EmptyState(text: "Kelime hazırlanamadı. Ayarlar'dan kelime paketlerini güncellemeyi dene.")
             }

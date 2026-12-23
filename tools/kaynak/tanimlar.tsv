@@ -302,3 +302,509 @@
 3|zarf|bilhassa|Her şeyden önce, özellikle
 3|zarf|mütemadiyen|Aralık vermeden, durmaksızın
 3|zarf|beyhude|Hiçbir sonuç vermeyecek biçimde, boşuna
+1|isim|gün|Sabahtan ertesi sabaha dek geçen yirmi dört saatlik süre
+1|sifat|geri|Arkada kalan ya da gelişmemiş
+1|sifat|yeni|Daha önce kullanılmamış ya da az önce yapılmış
+1|sifat|kötü|İstenen nitelikte olmayan, zarar veren
+1|sifat|tam|Eksiği bulunmayan, bütün
+1|sifat|aynı|Başkası olmayan, değişmemiş
+1|isim|izin|Bir şeyi yapmak için verilen onay
+1|isim|anne|Çocuğu olan kadın
+1|isim|özür|Kusurundan ötürü bağışlanma dileği
+1|isim|baba|Çocuğu olan erkek
+1|sifat|uzun|İki ucu arasındaki mesafe çok olan
+1|isim|para|Alışverişte kullanılan kağıt ya da metal ödeme aracı
+1|isim|saat|Zamanı gösteren alet ya da altmış dakikalık süre
+1|isim|yıl|On iki aydan oluşan zaman dilimi
+1|isim|yer|Bir şeyin bulunduğu alan, mekan
+1|sifat|eski|Çok önceden beri var olan, yıpranmış
+1|isim|söz|Bir düşünceyi anlatan kelime dizisi ya da verilen vaat
+1|sifat|zor|Yapılması çok çaba isteyen
+1|sifat|sağ|Yaşayan ya da kalbin bulunmadığı yandaki
+1|isim|fark|Benzer şeyleri ayıran özellik
+1|sifat|açık|Kapalı olmayan
+1|isim|yol|Bir yerden bir yere gitmek için geçilen yer
+1|sifat|genç|Yaşı ilerlememiş, çocuklukla olgunluk arasındaki
+1|isim|ateş|Yanan maddelerin ısı ve alev saçan hali
+1|isim|adım|Yürürken ayağın bir kez öne atılması
+1|isim|süre|Bir olayın başından sonuna kadar geçen zaman
+1|isim|göz|Görmeyi sağlayan organ
+1|isim|kan|Damarlarda dolaşan kırmızı sıvı
+1|isim|ara|İki şeyi ayıran boşluk ya da kısa mola
+1|sifat|boş|İçinde hiçbir şey bulunmayan
+1|sifat|uzak|Gitmek için çok yol gereken
+1|isim|sürü|Birlikte dolaşan hayvan topluluğu
+1|isim|olay|Ortaya çıkan, ilgi çeken durum
+1|isim|hava|Soluduğumuz, dünyayı saran gaz karışımı
+1|sifat|kısa|Boyu ya da süresi az olan
+1|isim|şaka|Güldürmek için yapılan söz ya da davranış
+1|isim|oyun|Eğlenmek için kurallarla yapılan etkinlik
+1|isim|dans|Müziğe uyarak yapılan hareketler
+1|isim|tür|Ortak özellikleri olan varlıkların oluşturduğu grup
+1|sifat|dolu|İçinde boş yer kalmamış
+1|isim|acı|Bedende ya da ruhta duyulan sızı
+1|sifat|ölü|Yaşamı sona ermiş
+1|isim|aile|Anne, baba ve çocuklardan oluşan topluluk
+1|isim|şans|Rastlantıların iyi yönde gelişmesi, talih
+1|isim|baş|Bedenin beyni ve yüzü taşıyan üst bölümü
+1|isim|aşk|Birine duyulan çok güçlü sevgi
+1|isim|hata|İstemeden yapılan yanlış
+1|isim|güç|Bir işi yapabilme yeteneği, kuvvet
+1|isim|hak|Adaletin kişiye tanıdığı şey
+1|sifat|ufak|Boyutları az olan
+1|isim|ses|Kulağın duyduğu titreşim
+1|isim|konu|Hakkında söz edilen ya da yazılan şey
+1|isim|film|Sinemada gösterilen hareketli görüntüler
+1|isim|suç|Yasaların yasakladığı davranış
+1|isim|defa|Bir olayın yinelenme sayısı, kere
+1|isim|oda|Evin duvarlarla ayrılmış bölümlerinden her biri
+1|isim|alan|Düz, açık ve geniş yer
+1|isim|sıra|Yan yana ya da art arda dizilme düzeni
+1|sifat|sert|Kolay bükülmeyen, ezilmeyen
+1|isim|dava|Hak aramak için mahkemeye götürülen anlaşmazlık
+1|isim|sene|On iki aylık dönem
+1|isim|kral|Ülkeyi yöneten taçlı hükümdar
+1|isim|okul|Öğrencilerin ders gördüğü yer
+1|isim|park|Ağaçlı ve çimenli halka açık gezinti yeri
+1|isim|kapı|Bir yere girip çıkmayı sağlayan açılır kapanır bölüm
+1|isim|kara|Yeryüzünün suyla kaplı olmayan bölümü
+1|sifat|ağır|Tartısı çok gelen, kaldırılması güç
+1|sifat|sık|Aralarında az boşluk bulunan
+1|isim|şef|Bir işi ya da ekibi yöneten kişi
+1|sifat|üst|Yukarıda kalan
+1|isim|isim|Bir varlığı çağırmaya yarayan ad
+1|isim|dua|Tanrı'ya yakarma
+1|isim|ayak|Bacağın yere basan ucu
+1|isim|bey|Erkekler için kullanılan saygı sözü
+1|sifat|mavi|Bulutsuz gökyüzünün rengi
+1|isim|çift|Birbirini tamamlayan iki şey
+1|isim|rica|Bir şeyi kibarca isteme
+1|sifat|zeki|Çabuk anlayan ve kavrayan
+1|isim|ray|Trenin üzerinde gittiği demir çubuk
+1|sifat|alt|Aşağıda kalan
+1|isim|yaz|Yılın en sıcak mevsimi
+1|isim|grup|Bir araya gelmiş kişi ya da nesneler
+1|isim|ders|Öğretmenin öğrencilere bilgi verdiği süre
+1|isim|koy|Denizin karaya küçük bir girintiyle sokulduğu yer
+1|isim|kaza|Can ya da mal kaybına yol açan beklenmedik olay
+1|isim|plan|Yapılacak işin önceden tasarlanmış düzeni
+1|isim|test|Bilgiyi ya da niteliği ölçmek için yapılan sınama
+1|isim|çay|Yaprakları demlenerek içilen bitki
+1|sifat|sol|Kalbin bulunduğu yandaki
+1|isim|kat|Binada iki döşeme arasında kalan bölüm
+1|isim|can|Yaşamı sağlayan öz, ruh
+1|isim|mal|Alınıp satılabilen eşya
+1|sifat|evli|Nikahla birine bağlanmış
+1|isim|buz|Donarak katı hale gelmiş su
+1|isim|abi|Yaşça büyük erkek kardeş
+1|isim|not|Unutmamak için alınan kısa yazı
+1|sifat|ünlü|Herkesçe tanınan kişi niteliği
+1|isim|gemi|Denizde yük ve yolcu taşıyan büyük taşıt
+1|sifat|adil|Haktan ve doğruluktan ayrılmayan
+1|isim|ruh|İnsanın bedeni dışındaki manevi varlığı
+1|isim|ışık|Görmeyi sağlayan aydınlık
+1|isim|zevk|Hoşa giden bir şeyden alınan duygu
+1|isim|spor|Bedeni geliştirmek için yapılan hareketler ve yarışmalar
+1|sifat|ayrı|Birlikte olmayan, başka
+1|sifat|ters|Düzgün durumun karşıtı yönünde olan
+1|isim|cep|Giysilerde küçük eşya konan bölme
+1|isim|uçak|Kanatları ve motoruyla havada giden taşıt
+1|sifat|bol|İhtiyaçtan çok bulunan
+1|isim|kuş|Tüylü, gagalı ve çoğu uçabilen hayvan
+1|isim|kedi|Fare yakalamasıyla bilinen, bıyıklı ev hayvanı
+1|isim|taş|Topraktan çıkan sert ve katı madde
+1|isim|kurt|Köpeğe benzeyen, sürü halinde avlanan yırtıcı
+1|isim|orta|Uçlara eşit uzaklıktaki yer
+1|isim|doğu|Güneşin göründüğü yön
+1|sifat|kör|Görme yetisi bulunmayan
+1|isim|top|Oyunlarda kullanılan yuvarlak nesne
+1|isim|uzay|Bütün gök cisimlerini içine alan sonsuz boşluk
+1|isim|kar|Havadan beyaz taneler halinde düşen donmuş su
+1|isim|emir|Yapılması kesin olarak istenen buyruk
+1|isim|akıl|Düşünme ve anlama gücü
+1|isim|batı|Güneşin kaybolduğu yön
+1|isim|otel|Yolcuların ücretle kaldığı yer
+1|isim|kilo|Bin gramlık ağırlık ölçüsü
+1|isim|saç|Başın derisinde çıkan kıllar
+1|isim|ülke|Bir devletin egemen olduğu topraklar
+1|isim|tren|Demir yolunda vagonları çeken taşıt
+1|sifat|ucuz|Fiyatı düşük olan
+1|isim|araç|Bir işi yapmaya yarayan şey ya da taşıt
+1|isim|koç|Erkek koyun
+1|isim|ordu|Bir devletin bütün silahlı askerleri
+1|isim|yat|Gezinti için kullanılan özel ve lüks deniz taşıtı
+1|isim|ekip|Aynı işi birlikte yapan insanlar
+1|isim|büyü|Doğaüstü güçlerle sonuç alma iddiası
+1|isim|usta|İşini çok iyi bilen ve yapan kişi
+1|isim|gaz|Belirli bir biçimi olmayan, bulunduğu yere yayılan madde
+1|sifat|kaba|İncelikten yoksun davranan
+1|isim|dert|İnsanı üzen sıkıntı
+1|isim|ilgi|Bir şeye duyulan merak ve yakınlık
+1|isim|şişe|Sıvı konan dar boyunlu cam kap
+1|isim|ödül|Başarıya karşılık verilen armağan
+1|isim|veda|Ayrılırken söylenen son söz
+1|sifat|saf|İçine başka şey karışmamış ya da kolay inanan
+1|isim|diş|Ağızda besinleri çiğnemeye yarayan sert parça
+1|isim|süt|Memelilerin yavrusunu beslediği beyaz sıvı
+1|isim|tıp|Hastalıkları iyileştirme bilimi
+1|isim|uyku|Bedenin gözler kapalı dinlendiği durum
+1|sifat|sarı|Limonun ve altının rengi
+1|isim|dost|Çok sevilen ve güvenilen arkadaş
+1|isim|çöp|Atılacak değersiz artık
+1|isim|yara|Bedende kesik ya da vurma sonucu oluşan açıklık
+1|isim|mil|Denizcilikte kullanılan uzunluk ölçüsü
+1|sifat|katı|Biçimi kolay değişmeyen, sıvı ve gaz olmayan
+1|isim|yaş|Doğumdan beri geçen yılların sayısı
+1|isim|kutu|İçine eşya konan kapaklı kap
+1|isim|halk|Bir ülkede yaşayan insanların tümü
+1|isim|şok|Beklenmedik olayın yarattığı sarsıntı
+1|isim|cam|Kumdan yapılan saydam ve kırılgan madde
+1|sifat|taze|Bozulmamış, yeni toplanmış ya da yapılmış
+1|isim|ağaç|Gövdesi odunsu, dallı ve uzun ömürlü bitki
+1|sifat|dış|İçte olmayan
+1|isim|yazı|Düşünceyi harflerle kağıda dökme
+1|isim|duş|Suyun yukarıdan püskürerek aktığı yıkanma düzeni
+1|isim|kart|Üzerinde bilgi bulunan küçük kalın kağıt
+1|isim|masa|Üzerinde yemek yenen ya da çalışılan ayaklı eşya
+1|sifat|kuru|İçinde su ya da nem bulunmayan
+1|sifat|net|Açık seçik görünen, belirgin
+1|sifat|dik|Yere göre eğik olmayan, tam yukarı doğru
+1|isim|renk|Işığın cisimlerden yansıyıp gözde uyandırdığı duyum
+1|isim|maç|İki takım arasındaki karşılaşma
+1|isim|tarz|Bir işi yapma biçimi, üslup
+1|isim|koku|Burunla algılanan duyum
+1|isim|han|Eskiden yolcuların konakladığı yapı ya da Türk hükümdarı
+1|isim|cadı|Masallarda süpürgeyle uçan kötü kadın
+1|isim|risk|Zarara uğrama tehlikesi
+1|isim|fare|Peynir sevmesiyle bilinen küçük kemirgen
+1|isim|sayı|Çokluğu gösteren rakamsal değer
+1|sifat|düz|Eğri ya da engebeli olmayan
+1|sifat|ince|Kalınlığı az olan
+1|isim|bina|Duvarları ve çatısı olan yapı
+1|isim|tur|Bir yeri dolaşıp başlanan noktaya dönme
+1|isim|kamp|Çadır kurularak kalınan açık hava yeri
+1|isim|toz|Havada uçuşan çok ince kir taneleri
+1|isim|hile|Aldatmak için kurulan düzen
+1|isim|alay|Birini küçük düşürerek eğlenme
+1|isim|moda|Bir dönem beğenilen giyim ve yaşama biçimi
+1|sifat|üvey|Kan bağı olmayan, sonradan akraba olan
+1|isim|deri|Bedeni kaplayan örtü
+1|isim|jüri|Yarışmada karar veren kurul
+1|isim|kek|Un, yumurta ve şekerle yapılan yumuşak fırın tatlısı
+1|isim|yağ|Yemek yapmakta kullanılan, suda çözünmeyen madde
+1|isim|vali|Bir ili yöneten devlet görevlisi
+1|isim|lise|Ortaokuldan sonra gidilen eğitim kurumu
+1|isim|diz|Bacağın ortasındaki bükülen eklem
+1|isim|hal|Bir şeyin içinde bulunduğu durum
+1|isim|uyum|Parçaların birbirine yakışması
+1|isim|yük|Taşınan ağır şey
+1|isim|önem|Bir şeyin değerli ya da etkili olma niteliği
+1|isim|alet|Elle kullanılan iş aracı
+1|isim|amaç|Ulaşılmak istenen sonuç
+1|sifat|uslu|Yaramazlık yapmayan
+1|isim|mola|Yolculukta ya da işte verilen kısa dinlenme
+1|isim|kod|Gizli anlam taşıyan işaretler düzeni
+1|isim|hız|Birim zamanda alınan yol
+1|isim|boy|Baştan ayağa olan uzunluk
+1|isim|kol|Omuzdan ele kadar uzanan organ
+1|isim|veri|İşlenmek üzere toplanan bilgi
+1|isim|etki|Bir şeyin başka bir şeyde yarattığı değişiklik
+1|isim|puan|Yarışmada kazanılan sayı değeri
+1|isim|çete|Yasa dışı işler yapan küçük grup
+1|isim|bağ|Üzüm yetiştirilen bahçe
+1|sifat|dar|Eni az olan
+1|isim|dana|Sığırın büyümüş yavrusu
+1|isim|dağ|Çevresinden çok yüksek olan kara kütlesi
+1|isim|boya|Renk vermekte kullanılan madde
+1|isim|dil|İnsanların anlaşmasını sağlayan sesler dizgesi
+1|sifat|eşit|Miktarı ya da değeri birbirinden ayrılmayan
+1|isim|köle|Özgürlüğü elinden alınmış kişi
+1|isim|ömür|Yaşanan ya da yaşanacak sürenin tümü
+1|isim|abla|Yaşça büyük kız kardeş
+1|isim|öfke|Kızınca duyulan güçlü tepki
+1|isim|avcı|Yabani hayvan peşinde koşan kişi
+1|isim|aday|Bir göreve seçilmek için başvuran kişi
+1|isim|ton|Bin kilogram ağırlığında ölçü birimi
+1|isim|kum|Sahillerde bulunan çok küçük taş taneleri
+1|isim|maya|Hamurun kabarmasını sağlayan madde
+1|isim|zar|Yüzlerinde noktalar bulunan küçük oyun küpü
+1|isim|elma|Yuvarlak, kırmızı ya da yeşil, sert ve sulu meyve
+1|isim|kent|Nüfusu çok olan büyük yerleşim yeri
+1|isim|gül|Dikenli dalı ve güzel kokusuyla ünlü çiçek
+1|isim|ağrı|Bedenin bir yerinde duyulan sürekli acı
+1|isim|imza|Belgenin altına elle yazılan kişisel işaret
+1|isim|dizi|Bölümler halinde yayımlanan televizyon yapımı
+1|isim|uydu|Bir gezegenin çevresinde dönen cisim
+1|isim|yem|Hayvanlara verilen yiyecek
+1|isim|çaba|Bir işi başarmak için harcanan güç
+1|isim|ofis|İş yerinde masa başı çalışılan yer
+1|isim|adet|Sayı bildiren söz ya da gelenek
+1|isim|sırt|Gövdenin arka yüzü
+1|isim|kaya|Büyük ve sert taş kütlesi
+1|sifat|koyu|Rengi açık olmayan ya da akıcılığı az olan
+1|isim|eşek|Uzun kulaklı, yük taşıyan inatçı hayvan
+1|isim|icat|Daha önce bulunmayan bir şeyi ilk kez yapma
+1|sifat|razı|Bir şeyi kabul eden, gönlü olan
+1|isim|şart|Bir işin olması için gereken koşul
+1|isim|avuç|Elin iç yüzü
+1|isim|kasa|Para ve değerli eşya saklanan sağlam dolap
+1|isim|inek|Süt veren dişi sığır
+1|isim|iğne|Dikiş dikmeye yarayan sivri uçlu ince çelik
+1|sifat|gri|Siyahla beyazın karışımından oluşan renk
+1|isim|doğa|İnsan eli değmemiş canlı ve cansız varlıklar bütünü
+1|isim|alev|Ateşin ışıklı ve hareketli dili
+1|isim|iade|Alınan şeyi geri verme
+1|isim|kriz|Birdenbire ortaya çıkan tehlikeli bozulma
+1|isim|sıvı|Bulunduğu kabın biçimini alan akışkan madde
+1|sifat|şık|Güzel ve zevkli giyinmiş
+1|sifat|asil|Soylu, onurlu davranan
+1|isim|bal|Arının çiçek özünden yaptığı tatlı besin
+1|isim|maaş|Çalışana her ay ödenen para
+1|sifat|denk|Değerce birbirine eş gelen
+1|isim|esir|Savaşta düşmanın eline düşen kişi
+1|isim|mide|Yenen besinlerin sindirildiği organ
+1|isim|din|Tanrı inancına dayanan kurallar bütünü
+1|isim|kur|Yabancı paranın değişim değeri
+1|isim|köy|Tarım ve hayvancılıkla geçinilen küçük yerleşim yeri
+1|isim|kül|Yanan şeyden geriye kalan gri toz
+1|isim|cin|Masallarda lambadan çıkan görünmez varlık
+1|sifat|iri|Benzerlerinden daha büyük olan
+1|isim|açı|Kesişen iki doğru arasındaki aralık
+1|sifat|lüks|Gereğinden çok pahalı ve gösterişli
+1|isim|saha|Futbol oynanan alan
+1|isim|eşya|Evde ya da işte kullanılan taşınabilir şeyler
+1|isim|ocak|Yılın birinci ayı ya da yemek pişirilen düzen
+1|isim|tuz|Yemeğe katılan, denizden de çıkarılan beyaz madde
+1|isim|keçi|Sakallı ve boynuzlu, dağa tırmanan süt hayvanı
+1|isim|ümit|Olması istenen şeyi bekleme duygusu
+1|isim|bel|Göğüsle kalça arasında kalan dar bölüm
+1|sifat|sade|Süssüz ve gösterişsiz
+1|isim|onay|Uygun bulma, tasdik
+1|sifat|feci|Çok acıklı ve korkunç
+1|sifat|ayıp|Utanılacak davranış niteliği
+1|isim|göl|Çevresi karayla kaplı geniş durgun su
+1|isim|arzu|İçten gelen güçlü istek
+1|isim|yön|Bir yerin bakılan ya da gidilen tarafı
+1|isim|işçi|Emeği karşılığında ücret alan kişi
+1|sifat|kır|Beyazla az miktarda siyah karışmış
+1|isim|depo|Malların saklandığı büyük yer
+1|sifat|ulu|Çok büyük ve saygıdeğer
+1|isim|balo|Danslı ve gösterişli gece eğlencesi
+1|isim|gol|Topun kaleye girmesiyle kazanılan sayı
+1|isim|yas|Ölümün ardından duyulan derin üzüntü dönemi
+1|sifat|mor|Kırmızı ile mavinin karışımı renk
+1|isim|mum|Fitili yakılarak aydınlanmaya yarayan çubuk
+1|isim|fil|Hortumu ve uzun dişleri olan en iri kara hayvanı
+1|sifat|diri|Canlı ve zinde
+1|isim|arı|Çiçekten özüt toplayan, iğneli böcek
+1|sifat|kel|Başında saç bulunmayan
+1|isim|tipi|Rüzgarla savrulan yoğun kar yağışı
+1|isim|kas|Bedeni hareket ettiren et dokusu
+1|isim|boks|Eldivenle yumruklaşarak yapılan dövüş sporu
+1|isim|yuva|Kuşların yumurtlayıp yavru büyüttüğü yer
+1|isim|ağız|Yüzde yemek yemeye ve konuşmaya yarayan açıklık
+1|isim|muz|Kabuğu soyularak yenen, uzun sarı tropik meyve
+1|isim|üye|Bir topluluğa katılmış kişi
+1|isim|düş|Uykuda görülen hayaller
+1|isim|cüce|Boyu çok kısa olan kişi
+1|isim|tel|Metalden yapılmış ince iplik
+1|isim|kap|İçine bir şey konan oyuk eşya
+1|isim|çare|Sıkıntıdan kurtulma yolu
+1|isim|yen|Japonya'nın para birimi
+1|isim|gök|Dünyanın üstünde görünen mavi boşluk
+1|isim|erik|Yeşilken ekşi, olgunken tatlı, tek çekirdekli meyve
+1|isim|ürün|Emek sonucu elde edilen şey
+1|isim|füze|Kendi motoruyla giden uzun menzilli silah ya da uzay aracı
+1|isim|boğa|Damızlık erkek sığır
+1|isim|yurt|Bir ulusun üzerinde yaşadığı toprak
+1|isim|leke|Kumaşta kirlenmeyle oluşan iz
+1|isim|gezi|Görmek ve eğlenmek için yapılan yolculuk
+1|isim|zil|Kapıda ya da okulda çalan uyarı aracı
+1|isim|pay|Bölüşülen bir şeyden kişiye düşen parça
+1|isim|aşçı|Yemek yapmayı meslek edinen kişi
+1|isim|asit|Aşındırıcı ve ekşi kimyasal madde
+1|isim|sos|Yemeğin üzerine dökülen lezzet verici karışım
+1|isim|sis|Görüşü azaltan, yere yakın bulut tabakası
+1|isim|odun|Yakmak için kesilmiş ağaç parçası
+1|isim|eser|Emekle ortaya konan sanat ya da bilim ürünü
+1|isim|ter|Sıcakta deriden çıkan tuzlu sıvı
+1|isim|kaz|Ördekten büyük, uzun boyunlu kümes hayvanı
+1|isim|köşe|İki duvarın ya da kenarın birleştiği yer
+1|isim|jet|Çok hızlı uçan tepkili uçak
+1|isim|çene|Yüzün ağız altında kalan kemikli ucu
+1|isim|soda|İçinde gaz bulunan maden suyu
+1|isim|kıl|Deride çıkan ince tüy
+1|isim|doku|Aynı görevi yapan hücreler topluluğu
+1|isim|blöf|Karşısındakini korkutmak için yapılan kandırmaca
+1|isim|sopa|Kalın ve uzun değnek
+1|sifat|ayık|Sarhoş ya da baygın olmayan
+1|isim|kaos|Her şeyin birbirine girdiği düzensizlik
+1|isim|gıda|Yaşamak için yenen besin
+1|isim|kin|Öç almaya iten gizli düşmanlık
+1|isim|amir|Emir verme yetkisi olan üst görevli
+1|isim|yapı|Kurularak ortaya çıkarılmış bina ya da kuruluş
+1|isim|üzüm|Salkım halinde yetişen, kuru da yenen meyve
+1|isim|vaat|Bir şeyi yapacağına dair verilen söz
+1|isim|koşu|Hızlı gitme yarışı
+1|isim|bez|Pamuktan dokunmuş düz kumaş
+1|isim|büro|Yazı işlerinin görüldüğü çalışma odası
+1|isim|dal|Ağacın gövdesinden ayrılan kol
+1|isim|leş|Hayvan ölüsü
+1|isim|taç|Hükümdarların başına taktığı değerli süs
+1|isim|kare|Dört kenarı ve dört açısı birbirine eşit şekil
+1|isim|neşe|İçten gelen sevinç ve keyif
+1|isim|kuzu|Koyunun yavrusu
+1|isim|grip|Ateş ve öksürükle geçen kış hastalığı
+1|isim|okur|Kitap ya da gazete takip eden kişi
+1|isim|tost|Arasına peynir konup kızartılan ekmek
+1|isim|sirk|Cambaz ve palyaçoların gösteri yaptığı büyük çadır
+1|isim|ısı|Cisimlerin sıcaklığını artıran enerji
+1|isim|hoca|Bilgi öğreten kişi
+1|isim|nam|Yaygın ün
+1|isim|tat|Dilin algıladığı lezzet
+1|isim|inci|İstiridyeden çıkan değerli süs tanesi
+1|isim|ikiz|Aynı doğumda dünyaya gelen iki kardeşten biri
+1|isim|tank|Zırhlı ve paletli savaş aracı
+1|isim|tüy|Kuşların bedenini kaplayan hafif örtü
+1|isim|dadı|Evde çocuğa bakan kadın
+1|isim|şair|Dizeler yazan sanatçı
+1|isim|şah|İran hükümdarı ya da satrançta en önemli taş
+1|isim|caz|Doğaçlamaya dayanan Amerika kökenli müzik
+1|isim|bit|Saçta yaşayan kan emici küçük böcek
+1|isim|kova|Su taşımaya yarayan kulplu kap
+1|isim|tepe|Dağdan alçak, yuvarlakça yükselti
+1|isim|burs|Başarılı öğrenciye verilen para yardımı
+1|isim|zam|Fiyata yapılan artış
+1|isim|fren|Taşıtı yavaşlatan ya da durduran düzen
+1|isim|krem|Deriye sürülen yumuşatıcı madde
+1|isim|çivi|Tahtaya çakılan sivri uçlu metal
+1|isim|omuz|Kolun gövdeye bağlandığı bölüm
+1|isim|çan|Tokmağı vurdukça çınlayan metal araç
+1|isim|ruj|Dudağa sürülen boya
+1|isim|asma|Üzüm veren tırmanıcı bitki
+1|isim|ödev|Öğretmenin evde yapılmak üzere verdiği çalışma
+1|isim|grev|İşçilerin hak istemek için iş bırakması
+1|isim|kazı|Toprak altındakini bulmak için yapılan çalışma
+1|isim|reis|Topluluğun ya da geminin başı
+1|isim|ırk|Kalıtsal özellikleri ortak olan canlı topluluğu
+1|isim|etek|Belden aşağı giyilen giysi
+1|isim|deve|Hörgüçlü, çöle dayanıklı yük hayvanı
+1|isim|disk|Yuvarlak ve yassı nesne
+1|isim|çim|Bahçeleri kaplayan kısa yeşil ot
+1|isim|izci|Doğada yaşamayı öğrenen gençlik örgütü üyesi
+1|isim|zaman|Olayların geçtiği sürekli akan süre
+1|sifat|güzel|Göze ya da kulağa hoş gelen
+1|sifat|büyük|Boyutları benzerlerinden çok olan
+1|isim|yardım|Birinin işini kolaylaştırmak için verilen destek
+1|isim|sorun|Çözülmesi gereken güçlük
+1|sifat|küçük|Boyutları benzerlerinden az olan
+1|isim|selam|Karşılaşınca söylenen esenlik sözü
+1|isim|çocuk|Henüz ergenliğe girmemiş insan
+1|sifat|hazır|Yapılacak işe başlayabilecek durumda olan
+1|isim|kadın|Yetişkin dişi insan
+1|isim|insan|Düşünen ve konuşan canlı
+1|sifat|yanlış|Gerçeğe ya da kurala uymayan
+1|isim|doktor|Hastaları iyileştiren meslek insanı
+1|sifat|mutlu|İçi sevinçle dolu
+1|isim|yalan|Aldatmak için bilerek söylenen gerçek dışı söz
+1|isim|polis|Kentte düzeni ve güvenliği sağlayan görevli
+1|isim|haber|Yeni olan olay hakkında bilgi
+1|isim|akşam|Güneşin batmasıyla gecenin başlaması arasındaki süre
+1|isim|karar|Düşünüp varılan kesin sonuç
+1|isim|nefret|Birine duyulan aşırı düşmanlık
+1|isim|dünya|Üzerinde yaşadığımız gezegen
+1|sifat|kolay|Yorulmadan yapılabilen
+1|isim|sahip|Bir malı elinde bulunduran kişi
+1|isim|cevap|Soruya verilen karşılık
+1|isim|takip|Birinin ardından gitme, izleme
+1|sifat|ciddi|Şakaya gelmeyen, ağırbaşlı
+1|sifat|hızlı|Kısa sürede çok yol alan
+1|sifat|yakın|Az uzaklıkta bulunan
+1|sifat|garip|Alışılmışın dışında, şaşırtıcı
+1|isim|hayal|Zihinde canlandırılan şey
+1|isim|araba|Tekerlekli kara taşıtı
+1|isim|çeviri|Bir metni başka dile aktarma
+1|isim|savaş|Devletlerin silahla çarpışması
+1|isim|hayat|Doğumdan ölüme kadar geçen süre
+1|sifat|komik|İnsanı güldüren
+1|isim|zarar|Bir şeyin uğradığı kayıp
+1|sifat|gizli|Başkalarından saklanan
+1|sifat|uygun|Yerine ya da amacına yakışan
+1|sifat|memnun|Durumundan hoşnut olan
+1|sifat|yüksek|Tabanı ile tepesi arasında çok mesafe olan
+1|isim|gelin|Düğünü yapılan kadın
+1|sifat|beyaz|Karın ve sütün rengi
+1|sifat|yaşlı|Uzun yıllar geçirmiş, ihtiyar
+1|isim|tahmin|Kesin bilmeden yaklaşık söyleme
+1|isim|başkan|Bir topluluğu yöneten kişi
+1|sifat|tatlı|Şeker gibi hoş lezzeti olan
+1|isim|yemin|Söylediğinin doğruluğuna kutsal bir şeyi tanık tutma
+1|isim|millet|Dil, tarih ve ülkü birliği olan topluluk
+1|isim|kahve|Çekirdekleri kavrulup öğütülerek içilen bitki
+1|sifat|yavaş|Hızı az olan
+1|sifat|sıcak|Isısı yüksek olan
+1|isim|bilgi|Öğrenerek edinilen gerçek
+1|isim|mesaj|Birine iletilen kısa yazı ya da söz
+1|isim|nefes|Ciğerlere alınıp verilen hava
+1|sifat|basit|Karışık olmayan
+1|isim|köpek|Sadakatiyle bilinen, havlayan ev hayvanı
+1|isim|vakit|Bir işe ayrılan zaman
+1|isim|parti|Siyasi örgüt ya da arkadaşlarla eğlence
+1|isim|sebep|Bir olayın ortaya çıkmasına yol açan şey
+1|sifat|temiz|Kiri ve lekesi bulunmayan
+1|isim|müzik|Seslerle duygu anlatma sanatı
+1|isim|tercih|Birkaç şey içinden birini üstün tutma
+1|isim|patron|İş yerinin sahibi
+1|isim|teklif|İncelenmek ya da kabul edilmek üzere sunulan öneri
+1|isim|numara|Sırayı ya da kimliği gösteren rakam
+1|sifat|canlı|Yaşayan ya da hareketli
+1|sifat|saçma|Akla ve mantığa uymayan
+1|sifat|soğuk|Isısı düşük olan
+1|isim|davet|Birini bir yere çağırma
+1|isim|kavga|Bağırıp çağırarak ya da vurarak yapılan çekişme
+1|isim|şehir|Pek çok insanın yaşadığı büyük yerleşim yeri
+1|isim|takım|Birlikte yarışan oyuncular
+1|isim|güneş|Dünyayı ısıtan ve aydınlatan yıldız
+1|sifat|yarım|Bütünün ikide biri olan
+1|isim|bölüm|Bir bütünün ayrılmış parçası
+1|sifat|siyah|Kömürün rengi
+1|sifat|kalın|Eni ya da çapı çok olan
+1|sifat|zengin|Parası ve malı çok olan
+1|isim|tehdit|Korkutmak için söylenen gözdağı
+1|sifat|ilginç|Merak uyandıran
+1|isim|altın|Takı yapılan parlak sarı değerli maden
+1|isim|değer|Bir şeyin önemini ya da fiyatını belirten ölçü
+1|isim|yaşam|Canlının var olduğu süre
+1|isim|görev|Yapılması gereken iş
+1|isim|hediye|Sevindirmek için birine verilen şey
+1|isim|ortak|Aynı işte payı olan kişi
+1|isim|güven|Birine kuşku duymadan bağlanma duygusu
+1|sifat|sahte|Gerçeğine benzetilerek yapılmış
+1|isim|parça|Bütünden kopmuş küçük bölüm
+1|isim|saygı|Değer verilen birine karşı gösterilen özen
+1|isim|kulak|İşitmeyi sağlayan organ
+1|isim|balık|Solungaçla soluyan, suda yaşayan pullu hayvan
+1|isim|destek|Yıkılmasın diye dayanan şey ya da yardım
+1|sifat|kutsal|Tapılacak kadar saygı duyulan
+1|isim|hayvan|Bitki ve insan dışında kalan canlı
+1|sifat|kapalı|Açık olmayan
+1|sifat|doğal|Doğada kendiliğinden bulunan
+1|isim|parmak|Elin ve ayağın uzantılarından her biri
+1|sifat|üzgün|İçi kederli
+1|isim|yargıç|Mahkemede kararı veren kişi
+1|sifat|akıllı|Doğru düşünüp doğru davranan
+1|isim|kanıt|Bir şeyin doğruluğunu gösteren belge ya da olgu
+1|isim|yatak|Uyumak için uzanılan yumuşak eşya
+1|isim|şeker|Pancar ya da kamıştan elde edilen tatlı madde
+1|isim|asker|Orduda görev yapan kişi
+1|sifat|sağlam|Kolay kırılmayan ya da bozulmayan
+1|isim|itiraf|Sakladığı bir şeyi açıkça söyleme
+1|isim|bilim|Deney ve gözlemle elde edilen düzenli bilgi
+1|sifat|masum|Suçu olmayan
+1|sifat|özgür|Kimseye bağlı olmadan davranabilen
+1|isim|kuzey|Pusula iğnesinin gösterdiği yön
+1|sifat|zayıf|Gücü ya da kilosu az olan
+1|sifat|yeşil|Çimenin ve yaprağın rengi
+1|isim|memur|Devlet dairesinde maaşla çalışan görevli
+1|isim|mektup|Zarf içinde gönderilen yazılı haber
+1|isim|güney|Yüzümüzü doğuya dönünce sağımızda kalan yön

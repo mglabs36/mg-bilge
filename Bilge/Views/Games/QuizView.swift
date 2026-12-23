@@ -7,13 +7,15 @@ struct QuizView: View {
 
     @EnvironmentObject private var app: AppModel
 
-    init(app: AppModel, topicID: String? = nil) { _model = StateObject(wrappedValue: QuizViewModel(app: app, topicID: topicID)) }
+    init(app: AppModel, topicID: String? = nil, isReview: Bool = false) {
+        _model = StateObject(wrappedValue: QuizViewModel(app: app, topicID: topicID, isReview: isReview))
+    }
 
     var body: some View {
         GameScaffold(mode: .quiz, title: model.game.map { "\(min($0.index + 1, $0.questions.count)) / \($0.questions.count)" } ?? GameMode.quiz.title,
                      hasProgress: model.hasProgress,
                      hint: model.game?.canUseHint == true ? .init(cost: HintCost.fiftyFifty, title: "İki yanlış şıkkı ele", action: model.hint) : nil,
-                     reward: model.reward, resultNote: model.topicTitle, replayTitle: "Yeni tur", replay: model.start) {
+                     reward: model.reward, resultNote: model.isReview ? "Defter tekrarı" : model.topicTitle, replayTitle: "Yeni tur", replay: model.start) {
             if let game = model.game, let question = game.current { board(game, question) } else {
                 StartPanel(mode: .quiz, start: model.start) {
                     TopicPicker(topics: app.installed, selection: $model.topicID)
@@ -45,8 +47,8 @@ struct QuizView: View {
             ScrollView {
                 VStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(question.kind.rawValue).font(.karo(.subheadline)).foregroundColor(.soluk)
-                        Text(question.prompt)
+                        Text(question.kind.title).font(.karo(.subheadline)).foregroundColor(.soluk)
+                        Text(Spelling.display(question.prompt))
                             .font(.sozluk(.title2).weight(.semibold))
                             .foregroundColor(.murekkep)
                             .fixedSize(horizontal: false, vertical: true)
@@ -87,7 +89,7 @@ struct QuizView: View {
         let isRemoved = game.removed.contains(text)
         return Button { model.answer(text) } label: {
             HStack(spacing: 12) {
-                Text(text).font(.body.weight(.bold)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
+                Text(Spelling.display(text)).font(.body.weight(.bold)).multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 if isAnswer { Image(systemName: "checkmark.circle.fill").transition(.scale) }
                 if isMistake { Image(systemName: "xmark.circle.fill").transition(.scale) }
@@ -106,7 +108,7 @@ struct QuizView: View {
     private func feedback(_ game: QuizGame, _ question: QuizQuestion) -> some View {
         let isRight = game.chosen == question.answer
         return HStack(alignment: .top, spacing: 14) {
-            MagicBookView(mood: isRight ? .happy : .sad, size: 62)
+            MascotView(mood: isRight ? .happy : .sad, size: 62)
             VStack(alignment: .leading, spacing: 4) {
                 Text(isRight ? "Doğru!" : game.chosen == nil ? "Süre doldu" : "Olmadı")
                     .font(.karo(.headline)).foregroundColor(isRight ? .dogru : .mercan)
@@ -118,8 +120,8 @@ struct QuizView: View {
     }
 }
 
-/// Bilgi Turu'nda konu seçimi: karışık ya da indirilen paketlerden biri.
-private struct TopicPicker: View {
+/// Konu seçimi: karışık ya da indirilen paketlerden biri.
+struct TopicPicker: View {
     let topics: [InstalledPack]
     @Binding var selection: String?
 

@@ -8,7 +8,7 @@ struct WheelView: View {
 
     var body: some View {
         GameScaffold(mode: .wheel, title: model.game.map { "Bölüm \($0.puzzle.level)" } ?? GameMode.wheel.title,
-                     hasProgress: model.hasProgress,
+                     hasProgress: false,
                      hint: model.game == nil ? nil : .init(cost: HintCost.revealLetter, title: "Harf aç", action: model.hint),
                      reward: model.reward, resultDelay: 1.0, learned: model.game?.puzzle.targets ?? [],
                      replayTitle: "Sonraki bölüm", replay: model.start) {

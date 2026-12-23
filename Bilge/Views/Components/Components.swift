@@ -153,7 +153,7 @@ struct StartPanel<Options: View>: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                MagicBookView(size: 150).padding(.bottom, -14).zIndex(1).entrance(0)
+                MascotView(size: 150).padding(.bottom, -14).zIndex(1).entrance(0)
                 VStack(alignment: .leading, spacing: 22) {
                     RulesList(mode: mode)
                     options
@@ -226,7 +226,7 @@ struct EmptyState: View {
 
     var body: some View {
         VStack(spacing: 16) {
-            MagicBookView(mood: .sad, size: 130)
+            MascotView(mood: .sad, size: 130)
             Text(text).font(.body.weight(.semibold)).foregroundColor(.white).multilineTextAlignment(.center)
         }
         .padding(32)

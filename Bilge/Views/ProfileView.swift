@@ -5,6 +5,8 @@ struct ProfileView: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.dynamicTypeSize) private var typeSize
 
+    @State private var showsNotebook = false
+
     private var stats: Statistics { app.progress.stats }
 
     var body: some View {
@@ -20,8 +22,19 @@ struct ProfileView: View {
             }
             .foregroundColor(.white)
             .padding(20)
-            .background(GameMode.wheel.palette.gradient, in: Layout.shape(28))
+            .background(GameMode.wheel.palette.gradient, in: Layout.shape(28)).ink(28)
             .entrance(0)
+
+            Button { showsNotebook = true } label: {
+                HStack {
+                    Label("Defterim", systemImage: "book.closed.fill")
+                    Spacer()
+                    Text("\(app.progress.notebook.learned) öğrenildi").font(.subheadline.weight(.bold))
+                    Image(systemName: "chevron.right")
+                }
+            }
+            .buttonStyle(SecondaryButtonStyle())
+            .sheet(isPresented: $showsNotebook) { NotebookView().preferredColorScheme(app.settings.theme.colorScheme) }
 
             let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: typeSize.isAccessibilitySize ? 1 : 2)
             LazyVGrid(columns: columns, spacing: 12) {
@@ -49,7 +62,7 @@ struct ProfileView: View {
                     let best = stats.bestScore(of: mode)
                     HStack(spacing: 12) {
                         Image(systemName: mode.symbol).font(.body.weight(.bold)).foregroundColor(.white)
-                            .frame(width: 38, height: 38).background(mode.palette.gradient, in: Layout.shape(12))
+                            .frame(width: 38, height: 38).background(mode.palette.gradient, in: Layout.shape(12)).ink(12)
                         VStack(alignment: .leading, spacing: 6) {
                             HStack {
                                 Text(mode.title).font(.subheadline.weight(.bold)).foregroundColor(.murekkep)

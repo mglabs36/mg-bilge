@@ -44,6 +44,7 @@ final class AppModel: ObservableObject {
     let releases: ReleaseService
 
     private let progressStore: ProgressPersisting
+    private let vault: ProgressVault?
     private let contentStore: ContentStore
     private let now: () -> Date
     private let checksReleases: Bool
@@ -53,6 +54,7 @@ final class AppModel: ObservableObject {
 
     init(environment: AppEnvironment, now: @escaping () -> Date = Date.init) {
         progressStore = environment.progressStore
+        vault = environment.vault
         contentStore = environment.contentStore
         updates = environment.updates
         releases = environment.releases
@@ -60,7 +62,8 @@ final class AppModel: ObservableObject {
         feedback = environment.feedback
         settings = SettingsStore(defaults: environment.defaults, feedback: environment.feedback)
         self.now = now
-        progress = environment.progressStore.load()
+        // Uygulama silinip yeniden kurulduysa anahtarlıktaki kopyadan sürer.
+        progress = environment.progressStore.loadIfPresent() ?? environment.vault?.load() ?? PlayerProgress()
         refreshDay()
     }
 
@@ -91,6 +94,11 @@ final class AppModel: ObservableObject {
     /// Tek konuyla oynamak için indirilen paketin içeriği.
     func topic(_ id: String?) -> ContentPack? { id.flatMap { topics[$0] } }
 
+    /// Önce seçili konunun, sonra bütün sözlüğün tanımı.
+    func meaning(of word: String, topicID: String?) -> Meaning? {
+        topic(topicID)?.meanings.first { $0.word == word } ?? bank?.meaning(of: word)
+    }
+
     // MARK: Sürüm
 
     /// Açılışta ve uygulamaya dönünce sessizce bakar; en çok üç saatte bir.
@@ -114,6 +122,7 @@ final class AppModel: ObservableObject {
     func finish(_ result: GameResult) -> RewardSummary {
         var reward = RewardSummary()
         change { reward = ProgressEngine.apply(result, to: &$0, day: today) }
+        protect()
         feedback.play(reward.leveledUp ? .levelUp : result.won ? .win : .wrong)
         return reward
     }
@@ -122,7 +131,7 @@ final class AppModel: ObservableObject {
     func spend(_ cost: Int) -> Bool {
         var paid = false
         change { paid = ProgressEngine.spend(cost, from: &$0) }
-        if !paid { show("Bu ipucu \(cost) tüy. Görevleri tamamlayarak tüy kazanabilirsin.", .error) }
+        if !paid { showShortage(cost) }
         return paid
     }
 
@@ -131,9 +140,67 @@ final class AppModel: ObservableObject {
         set { change { $0.dailyHidden = newValue.map { .init(day: today, game: $0) } } }
     }
 
+    /// Yarım kalan Harf Çemberi bölümü.
+    var wheelGame: WheelGame? {
+        get { progress.wheelGame.flatMap { $0.puzzle.level == progress.wheelLevel && !$0.isComplete ? $0 : nil } }
+        set { change { $0.wheelGame = newValue } }
+    }
+
+    // MARK: Defter
+
+    var dueCards: [NoteCard] { progress.notebook.due(on: today) }
+
+    /// Bilinemeyen soru deftere girer, bilinen kart ilerler.
+    func note(_ question: QuizQuestion, isCorrect: Bool) {
+        change { ProgressEngine.note(missed: isCorrect ? [] : [question], known: isCorrect ? [question] : [], in: &$0, day: today) }
+    }
+
+    func addToNotebook(_ meaning: Meaning) { change { $0.notebook.add(meaning, day: today) } }
+    func removeCard(_ id: String) { change { $0.notebook.remove(id) } }
+
+    // MARK: Kuşam
+
+    func choose(_ hero: Hero) { change { $0.hero = hero } }
+
+    func wear(_ outfit: Outfit) {
+        let isNew = !progress.ownedOutfits.contains(outfit.id)
+        var done = false
+        change { done = ProgressEngine.wear(outfit, in: &$0) }
+        guard done else { showShortage(outfit.price); return }
+        feedback.play(isNew ? .levelUp : .tap)
+        if isNew { show("\(outfit.title) kuşamı artık senin.", .success) }
+    }
+
+    private func showShortage(_ cost: Int) { show("Bunun için \(cost) tüy gerek. Görevleri tamamlayarak tüy kazanabilirsin.", .error) }
+
+    // MARK: Yedek
+
+    /// Anahtarlıktaki kopyayı tazeler; tur bitince ve uygulama arka plana geçince çağrılır.
+    func protect() { vault?.save(progress) }
+
+    func backupFile() throws -> URL {
+        let url = FileManager.default.temporaryDirectory.appendingPathComponent("Bilge yedek \(today).json")
+        try ProgressBackup.encode(progress).write(to: url, options: .atomic)
+        return url
+    }
+
+    func restore(from url: URL) {
+        let isScoped = url.startAccessingSecurityScopedResource()
+        defer { if isScoped { url.stopAccessingSecurityScopedResource() } }
+        guard let data = try? Data(contentsOf: url), let saved = try? ProgressBackup.decode(data) else {
+            show("Bu dosya bir Bilge yedeği değil.", .error)
+            return
+        }
+        change { $0 = saved }
+        refreshDay()
+        protect()
+        show("Yedek yüklendi. Seviye \(progress.level.number).", .success)
+    }
+
     func resetProgress() {
         do {
             try progressStore.reset()
+            vault?.clear()
             progress = PlayerProgress()
             refreshDay()
             show("İlerleme sıfırlandı.", .success)

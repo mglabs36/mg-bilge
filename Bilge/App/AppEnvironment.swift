@@ -11,6 +11,8 @@ struct AppEnvironment {
     static let installSite = URL(string: "https://mglabs36.github.io/mg-bilge")!
 
     let progressStore: ProgressPersisting
+    /// Uygulama silinse de kalan ikinci kopya; testlerde yoktur.
+    var vault: ProgressVault?
     let contentStore: ContentStore
     let updates: UpdateService
     var releases: ReleaseService
@@ -23,7 +25,9 @@ struct AppEnvironment {
 
     static func live() -> AppEnvironment {
         let support = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-        return make(directory: support.appendingPathComponent("Bilge"), defaults: .standard)
+        var environment = make(directory: support.appendingPathComponent("Bilge"), defaults: .standard)
+        environment.vault = KeychainVault()
+        return environment
     }
 
     /// Arayüz testleri her açılışta boş bir kayıtla başlar.

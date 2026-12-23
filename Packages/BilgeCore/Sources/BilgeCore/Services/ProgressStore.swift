@@ -1,9 +1,23 @@
 import Foundation
 
 public protocol ProgressPersisting: Sendable {
-    func load() -> PlayerProgress
+    /// Kayıt yoksa ya da okunamıyorsa nil.
+    func loadIfPresent() -> PlayerProgress?
     func save(_ progress: PlayerProgress) throws
     func reset() throws
+}
+
+extension ProgressPersisting {
+    public func loadIfPresent() -> PlayerProgress? { loadIfPresent() ?? PlayerProgress() }
+}
+
+/// Yedek dosyasını açar ve kapatır.
+public enum ProgressBackup {
+    public static func encode(_ progress: PlayerProgress) throws -> Data { try JSONEncoder().encode(progress) }
+    public static func decode(_ data: Data) throws -> PlayerProgress {
+        guard data.count < 5_000_000, let p = try? JSONDecoder().decode(PlayerProgress.self, from: data) else { throw ContentError.unreadable }
+        return p
+    }
 }
 
 /// İlerlemeyi JSON dosyasında tutar. Dosya bozulursa bir önceki kayda döner.
@@ -17,7 +31,7 @@ public struct ProgressStore: ProgressPersisting {
         for url in [file, backup] {
             if let data = try? Data(contentsOf: url), let p = try? JSONDecoder().decode(PlayerProgress.self, from: data) { return p }
         }
-        return PlayerProgress()
+        return nil
     }
 
     public func save(_ progress: PlayerProgress) throws {

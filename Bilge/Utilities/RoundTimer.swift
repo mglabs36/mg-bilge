@@ -33,6 +33,9 @@ final class RoundTimer: ObservableObject {
         }
     }
 
+    /// Yanlış yanıtın götürdüğü süre.
+    func subtract(_ seconds: Double) { remaining = max(0, remaining - seconds) }
+
     func stop() {
         task?.cancel()
         task = nil

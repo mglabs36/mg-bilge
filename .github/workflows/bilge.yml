@@ -68,7 +68,8 @@ jobs:
 
   yayin:
     needs: test
-    if: github.ref == 'refs/heads/main'
+    # Mesajında [deneme] geçen gönderim yalnızca sınanır, yayınlanmaz.
+    if: github.ref == 'refs/heads/main' && !contains(github.event.head_commit.message || '', '[deneme]')
     runs-on: ${{ inputs.makine || 'macos-15-intel' }} # arm64 makineler sık sık dolu
     timeout-minutes: 40
     steps:
