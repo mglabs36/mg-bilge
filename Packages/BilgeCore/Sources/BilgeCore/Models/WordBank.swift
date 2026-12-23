@@ -78,7 +78,7 @@ public final class WordBank: Sendable {
     public func words(length: Int) -> [WordEntry] { byLength[length] ?? [] }
 
     /// Verilen harflerle yazılabilen, listedeki kelimeler.
-    func entries(formableFrom letters: String) -> [WordEntry] {
+    public func entries(formableFrom letters: String) -> [WordEntry] {
         guard let bag = LetterCounts(letters) else { return [] }
         return shortListed.filter { bag.canForm($0.counts) }.map(\.entry)
     }
