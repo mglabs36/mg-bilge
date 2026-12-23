@@ -20,6 +20,14 @@ extension Font {
 enum Layout {
     static let corner: CGFloat = 16
     static let maxWidth: CGFloat = 560
+
+    /// Çember üzerinde, tepeden başlayıp saat yönünde sıralanan yerin merkeze uzaklığı.
+    static func circleOffset(slot: Int, count: Int, radius: CGFloat) -> CGSize {
+        let angle: Double = Double(slot) / Double(max(1, count)) * 2 * Double.pi - Double.pi / 2
+        // Double sürümü açıkça seçilir; eski Xcode'lar CGFloat sürümüyle arasında kararsız kalıyor.
+        let x: Double = Foundation.cos(angle), y: Double = Foundation.sin(angle)
+        return CGSize(width: CGFloat(x) * radius, height: CGFloat(y) * radius)
+    }
 }
 
 /// Ana eylem düğmesi.

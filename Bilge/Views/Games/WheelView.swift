@@ -147,8 +147,8 @@ private struct LetterWheel: View {
     }
 
     private func point(_ slot: Int, center: CGPoint, radius: CGFloat) -> CGPoint {
-        let angle = Double(slot) / Double(max(1, model.order.count)) * 2 * .pi - .pi / 2
-        return CGPoint(x: center.x + cos(angle) * radius, y: center.y + sin(angle) * radius)
+        let offset = Layout.circleOffset(slot: slot, count: model.order.count, radius: radius)
+        return CGPoint(x: center.x + offset.width, y: center.y + offset.height)
     }
 
     private func path(center: CGPoint, radius: CGFloat) -> Path {

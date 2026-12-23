@@ -132,12 +132,11 @@ private struct WheelMotif: View {
         ZStack {
             Circle().fill(.white.opacity(0.14))
             ForEach(Array("BİLGE".enumerated()), id: \.offset) { i, letter in
-                let angle = Double(i) / 5 * 2 * .pi - .pi / 2
                 Text(String(letter)).font(.system(size: 20, weight: .bold, design: .rounded))
                     .foregroundColor(Color(red: 0.08, green: 0.13, blue: 0.31))
                     .frame(width: 34, height: 34)
                     .background(.white, in: Circle())
-                    .offset(x: cos(angle) * 36, y: sin(angle) * 36)
+                    .offset(Layout.circleOffset(slot: i, count: 5, radius: 36))
             }
         }
         .accessibilityHidden(true)
