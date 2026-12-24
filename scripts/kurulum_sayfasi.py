@@ -21,8 +21,8 @@ PAGE = """<!DOCTYPE html>
 <link rel="icon" href="ikon.svg">
 <link rel="apple-touch-icon" href="ikon.png">
 <style>
-:root{--zemin:#e9f4f0;--murekkep:#0b3130;--soluk:#486964;--altin:#ffb92e;--ustu:#3a2300}
-@media(prefers-color-scheme:dark){:root{--zemin:#06201f;--murekkep:#f2fbf7;--soluk:#a6c9c1;--altin:#ffb92e;--ustu:#3a2300}}
+:root{--zemin:#e4ded1;--murekkep:#14100f;--soluk:#5a5348;--altin:#c4161c;--ustu:#ffffff}
+@media(prefers-color-scheme:dark){:root{--zemin:#0b0a0a;--murekkep:#efe9dc;--soluk:#a79f92;--altin:#c4161c;--ustu:#ffffff}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--zemin);color:var(--murekkep);font:17px/1.5 ui-rounded,-apple-system,system-ui,sans-serif}
 main{width:100%;max-width:380px;padding:32px 24px;text-align:center}
