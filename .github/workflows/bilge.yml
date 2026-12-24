@@ -49,7 +49,7 @@ jobs:
       - name: Çekirdek testleri
         run: scripts/test.sh cekirdek
       - name: Birim testleri
-        if: ${{ !cancelled() && steps.derle.outcome == 'success' }}
+        if: ${{ !cancelled() && !inputs.yalniz && steps.derle.outcome == 'success' }}
         run: scripts/test.sh birim
       - name: Arayüz testleri
         if: ${{ !cancelled() && steps.derle.outcome == 'success' }}

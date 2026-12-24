@@ -69,7 +69,8 @@ final class BilgeUITests: XCTestCase {
         web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).tap()
         Thread.sleep(forTimeInterval: 7)
         shot("41-dunya-film")
-        if web.buttons["Geç"].exists { web.buttons["Geç"].tap() }
+        // "Geç" düğmesinin yeri: film o sırada biterse dokunuş boşa gider, test düşmez.
+        web.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.915)).tap()
         wait("dunya", 150)
         Thread.sleep(forTimeInterval: 3)
         shot("42-dunya-odul")
