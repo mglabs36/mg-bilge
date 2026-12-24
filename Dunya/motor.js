@@ -49,9 +49,9 @@ float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n3(p);p=p*2.03+7.;a*
 const SH = {
   main: [`layout(location=0)in vec3 p;layout(location=1)in vec3 n;layout(location=2)in vec4 c;uniform mat4 M,VP,S;uniform float t,wave;out vec3 wp,wn,op;out vec4 vc;out vec4 sp;
 void main(){vec3 q=p;if(wave>0.)q.xz+=wave*(1.-p.y)*vec2(sin(t*3.+p.y*3.),cos(t*2.3+p.y*4.)*.6);vec4 w=M*vec4(q,1);wp=w.xyz;wn=mat3(M)*n;op=p;vc=c;sp=S*w;gl_Position=VP*w;}`,
-  `in vec3 wp,wn,op;in vec4 vc,sp;out vec4 o;uniform vec3 eye,sun,sunC,sky,gnd,fogC,cloudC,rimC,tint,glowC;uniform float glow,crack,flash,alpha,off,t,add,fogD,cloudY;uniform highp sampler2DShadow sm;${NOISE}
+  `in vec3 wp,wn,op;in vec4 vc,sp;out vec4 o;uniform vec3 eye,sun,sunC,sky,gnd,fogC,cloudC,rimC,tint,glowC;uniform float glow,crack,flash,alpha,off,t,add,fogD,cloudY;uniform highp sampler2D sm;${NOISE}
 void main(){vec3 n=normalize(wn),v=normalize(eye-wp);float d=max(dot(n,sun),0.);vec3 s=sp.xyz/sp.w*.5+.5;float sh=1.;
-if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.&&s.z<1.){sh=0.;for(int i=0;i<4;i++)sh+=texture(sm,vec3(s.xy+vec2(i&1,i>>1)*.0011-.0005,s.z-.0016));sh*=.25;}
+if(s.x>0.&&s.x<1.&&s.y>0.&&s.y<1.&&s.z<1.){vec2 q=s.xy*1024.-.5,f=fract(q);ivec2 k=ivec2(floor(q));vec4 e;for(int i=0;i<4;i++)e[i]=step(s.z-.0018,texelFetch(sm,clamp(k+ivec2(i&1,i>>1),ivec2(0),ivec2(1023)),0).r);sh=mix(mix(e.x,e.y,f.x),mix(e.z,e.w,f.x),f.y);}
 vec3 a=mix(gnd,sky,n.y*.5+.5)*.55;float gr=.86+.28*n3(op*1.7+off);vec3 base=vc.rgb*tint*gr;
 vec3 col=base*(a+sunC*d*sh*1.45);float f=pow(1.-max(dot(n,v),0.),3.);col+=rimC*f*(.35+.65*max(n.y,0.));
 float g=vc.a*glow;vec3 em=vc.rgb*tint*g*1.3;
@@ -94,7 +94,7 @@ class Motor {
     g.bindVertexArray(this.pv); g.bindBuffer(g.ARRAY_BUFFER, this.pb); g.bufferData(g.ARRAY_BUFFER, this.pd, g.DYNAMIC_DRAW);
     for (let i = 0; i < 2; i++) { g.enableVertexAttribArray(i); g.vertexAttribPointer(i, 4, g.FLOAT, false, 32, i * 16); }
     this.shadow = g.createTexture(); g.bindTexture(g.TEXTURE_2D, this.shadow); g.texStorage2D(g.TEXTURE_2D, 1, g.DEPTH_COMPONENT24, 1024, 1024);
-    for (const [a, b] of [[g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR], [g.TEXTURE_COMPARE_MODE, g.COMPARE_REF_TO_TEXTURE], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, a, b);
+    for (const [a, b] of [[g.TEXTURE_MIN_FILTER, g.NEAREST], [g.TEXTURE_MAG_FILTER, g.NEAREST], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, a, b);
     this.sf = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, this.sf); g.framebufferTexture2D(g.FRAMEBUFFER, g.DEPTH_ATTACHMENT, g.TEXTURE_2D, this.shadow, 0); g.drawBuffers([g.NONE]); g.readBuffer(g.NONE);
     this.hdr = !!g.getExtension('EXT_color_buffer_float') || !!g.getExtension('EXT_color_buffer_half_float');
   }

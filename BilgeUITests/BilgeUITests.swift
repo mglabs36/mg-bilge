@@ -61,6 +61,8 @@ final class BilgeUITests: XCTestCase {
             let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", name), object: stage)
             XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: time), .completed, "Beklenen: \(name), görünen: \(stage.label)")
         }
+        // Alt menüdeki düğmelerin adına rozet sayısı da eklenir.
+        func nav(_ name: String) -> XCUIElement { web.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", name)).firstMatch }
         wait("hazir", 40)
         Thread.sleep(forTimeInterval: 2)
         shot("40-dunya-kapi")
@@ -77,11 +79,22 @@ final class BilgeUITests: XCTestCase {
         web.buttons["Sonraki"].tap()
         Thread.sleep(forTimeInterval: 4)
         shot("44-dunya-dev")
-        web.buttons["Çanta"].firstMatch.tap()
+        nav("Çanta").tap()
         Thread.sleep(forTimeInterval: 3)
         shot("45-dunya-canta")
         web.buttons["KAPAT"].firstMatch.tap()
         Thread.sleep(forTimeInterval: 2)
+        nav("Oyunlar").tap()
+        Thread.sleep(forTimeInterval: 2)
+        nav("EJDER UÇUŞU").tap()
+        Thread.sleep(forTimeInterval: 4)
+        web.buttons["UÇ"].firstMatch.tap()
+        XCTAssertTrue(web.buttons["Oyundan çık"].waitForExistence(timeout: 30))
+        Thread.sleep(forTimeInterval: 6)
+        shot("48-dunya-ucus")
+        web.buttons["Oyundan çık"].tap()
+        XCTAssertTrue(web.buttons["Ayarlar"].waitForExistence(timeout: 30))
+        Thread.sleep(forTimeInterval: 5)
         web.buttons["Ayarlar"].tap()
         XCTAssertTrue(app.buttons["klasik"].waitForExistence(timeout: 15))
         Thread.sleep(forTimeInterval: 1)
@@ -90,7 +103,7 @@ final class BilgeUITests: XCTestCase {
         XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 15))
         shot("47-klasik")
         app.buttons["dunyaya-don"].firstMatch.tap()
-        XCTAssertTrue(web.buttons["Çanta"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertTrue(nav("Çanta").waitForExistence(timeout: 15))
         XCTAssertFalse(stage.label.hasPrefix("hata"), stage.label)
     }
 
