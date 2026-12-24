@@ -5,6 +5,8 @@ import SwiftUI
 struct RootView: View {
     /// Arayüz testleri önceki oyunları doğrudan açar.
     private static let startsClassic = UserDefaults.standard.bool(forKey: "klasik")
+    /// Birim testleri yalnızca modelleri sınar; oyun boşuna çizilmesin.
+    private static let isUnitTest = NSClassFromString("XCTestCase") != nil
 
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: SettingsStore
@@ -12,7 +14,7 @@ struct RootView: View {
 
     var body: some View {
         Group {
-            if Self.startsClassic { classic } else { WorldView() }
+            if Self.startsClassic { classic } else if Self.isUnitTest { Color.zemin } else { WorldView() }
         }
         .tint(.ana)
         .preferredColorScheme(settings.theme.colorScheme)
