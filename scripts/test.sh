@@ -39,5 +39,5 @@ run() { # günlük adı, test hedefi
 }
 CODE=0
 if [[ "$WHAT" =~ ^(hepsi|birim)$ ]]; then run birim BilgeTests || CODE=1; fi
-if [[ "$WHAT" =~ ^(hepsi|arayuz)$ ]]; then run arayuz BilgeUITests || CODE=1; fi
+if [[ "$WHAT" =~ ^(hepsi|arayuz)$ ]]; then run arayuz "BilgeUITests${YALNIZ:+/BilgeUITests/$YALNIZ}" || CODE=1; fi
 exit $CODE

@@ -55,6 +55,8 @@ public struct PlayerProgress: Codable, Equatable, Sendable {
     public var hero = Hero.ata
     public var outfit = Outfit.all[0].id
     public var ownedOutfits: Set<String> = [Outfit.all[0].id]
+    /// Üç boyutlu dünyanın kaydı (JSON metni). Çekirdek içeriğine bakmaz, yalnızca saklar.
+    public var world: String?
 
     public init() {}
 
@@ -69,6 +71,7 @@ public struct PlayerProgress: Codable, Equatable, Sendable {
         wheelGame = c.value(.wheelGame, or: nil); campaign = c.value(.campaign, or: 0); notebook = c.value(.notebook, or: Notebook())
         hero = c.value(.hero, or: .ata); outfit = c.value(.outfit, or: Outfit.all[0].id)
         ownedOutfits = c.value(.ownedOutfits, or: [Outfit.all[0].id])
+        world = c.value(.world, or: nil)
     }
 
     public struct DailyHidden: Codable, Equatable, Sendable {

@@ -3,6 +3,8 @@ import SwiftUI
 import UniformTypeIdentifiers
 
 struct SettingsView: View {
+    /// Üç boyutlu dünyadan açılınca önceki oyunlara geçişi gösterir.
+    var openClassic: (() -> Void)?
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: SettingsStore
     @State private var isAskingToReset = false
@@ -14,6 +16,25 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             TabPage(title: "Ayarlar") {
+                if let openClassic {
+                    Button(action: openClassic) {
+                        HStack(spacing: 14) {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text("Klasik oyunlar").font(.karo(.title3))
+                                Text("Önceki sekiz oyun, seviyen ve defterin").font(.subheadline.weight(.semibold)).opacity(0.92)
+                            }
+                            Spacer(minLength: 0)
+                            Image(systemName: "square.grid.2x2.fill").font(.system(size: 34, weight: .bold))
+                        }
+                        .foregroundColor(.white)
+                        .padding(20)
+                        .background(Palette.coal.gradient, in: Layout.shape(24)).ink(24)
+                    }
+                    .buttonStyle(CardButtonStyle())
+                    .accessibilityElement(children: .combine)
+                    .accessibilityIdentifier("klasik")
+                }
+
                 NavigationLink { UpdateView(app: app) } label: {
                     HStack(spacing: 14) {
                         VStack(alignment: .leading, spacing: 3) {
@@ -55,16 +76,16 @@ struct SettingsView: View {
                 ChoiceRow(title: "Tema", choices: ThemeChoice.allCases.map { ($0, $0.title) }, selection: $settings.theme).panel()
 
                 VStack(spacing: 14) {
-                    toggle("Ses efektleri", "speaker.wave.2.fill", Color(hex: 0x2B2625), $settings.sound)
-                    toggle("Titreşim", "iphone.radiowaves.left.and.right", Color(hex: 0x2B2625), $settings.haptics)
-                    toggle("Süre sınırı", "timer", Color(hex: 0xC4161C), $settings.timed)
-                    Text("Süre sınırı kapalıyken Bilgi Turu, Şimşek Turu ve Kelime Zinciri süresiz oynanır.")
+                    toggle(openClassic == nil ? "Ses efektleri" : "Klasik oyun sesleri", "speaker.wave.2.fill", Color(hex: 0x3A3448), $settings.sound)
+                    toggle("Titreşim", "iphone.radiowaves.left.and.right", Color(hex: 0x3A3448), $settings.haptics)
+                    toggle("Süre sınırı", "timer", Color(hex: 0xB0620A), $settings.timed)
+                    Text("Süre sınırı klasik oyunlar içindir. Kapalıyken Bilgi Turu, Şimşek Turu ve Kelime Zinciri süresiz oynanır.")
                         .font(.footnote).foregroundColor(.soluk).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .panel()
 
                 VStack(spacing: 14) {
-                    Toggle(isOn: Binding(get: { settings.reminder }, set: setReminder)) { row("Günlük hatırlatma", "bell.fill", Color(hex: 0xC4161C)) }.tint(.ana)
+                    Toggle(isOn: Binding(get: { settings.reminder }, set: setReminder)) { row("Günlük hatırlatma", "bell.fill", Color(hex: 0xB0620A)) }.tint(.ana)
                         .accessibilityIdentifier("hatirlatma")
                     if settings.reminder {
                         DatePicker("Saat", selection: reminderTime, displayedComponents: .hourAndMinute).font(.body.weight(.semibold)).foregroundColor(.murekkep)
@@ -74,10 +95,10 @@ struct SettingsView: View {
 
                 VStack(spacing: 14) {
                     if let backup {
-                        ShareLink(item: backup) { row("Yedek al", "square.and.arrow.up.fill", Color(hex: 0x2B2625)) }.buttonStyle(CardButtonStyle()).accessibilityIdentifier("yedek-al")
+                        ShareLink(item: backup) { row("Yedek al", "square.and.arrow.up.fill", Color(hex: 0x3A3448)) }.buttonStyle(CardButtonStyle()).accessibilityIdentifier("yedek-al")
                     }
                     Divider()
-                    Button { isImporting = true } label: { row("Yedekten yükle", "square.and.arrow.down.fill", Color(hex: 0x2B2625)) }.buttonStyle(CardButtonStyle())
+                    Button { isImporting = true } label: { row("Yedekten yükle", "square.and.arrow.down.fill", Color(hex: 0x3A3448)) }.buttonStyle(CardButtonStyle())
                     Text("Yedek dosyasını Dosyalar'a ya da kendine gönderebilirsin. Yükleyince şu anki ilerlemenin yerine geçer.")
                         .font(.footnote).foregroundColor(.soluk).frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -88,12 +109,14 @@ struct SettingsView: View {
                 }
 
                 VStack(spacing: 14) {
-                    Button { withAnimation { settings.tutorialDone = false } } label: { row("Nasıl oynanır?", "graduationcap.fill", Color(hex: 0x2B2625)) }
-                        .buttonStyle(CardButtonStyle())
-                        .accessibilityIdentifier("egitim-ac")
-                    Divider()
+                    if openClassic == nil {
+                        Button { withAnimation { settings.tutorialDone = false } } label: { row("Nasıl oynanır?", "graduationcap.fill", Color(hex: 0x3A3448)) }
+                            .buttonStyle(CardButtonStyle())
+                            .accessibilityIdentifier("egitim-ac")
+                        Divider()
+                    }
                     NavigationLink { AboutView() } label: {
-                        HStack { row("Hakkında", "info", Color(hex: 0x2B2625)); Image(systemName: "chevron.right").foregroundColor(.soluk) }
+                        HStack { row("Hakkında", "info", Color(hex: 0x3A3448)); Image(systemName: "chevron.right").foregroundColor(.soluk) }
                     }
                     .buttonStyle(CardButtonStyle())
                     Divider()
@@ -107,7 +130,7 @@ struct SettingsView: View {
             .alert("Bütün ilerleme silinsin mi?", isPresented: $isAskingToReset) {
                 Button("Sil", role: .destructive, action: app.resetProgress)
                 Button("Vazgeç", role: .cancel) {}
-            } message: { Text("Seviye, tüyler, seri ve başarımlar silinir. Bu geri alınamaz.") }
+            } message: { Text("Büyük Sefer, eşyalar, seviye, tüyler ve başarımlar silinir. Bu geri alınamaz.") }
         }
     }
 
@@ -169,7 +192,8 @@ struct AboutView: View {
                     Text("Kelime kaynakları").font(.karo(.headline))
                     Text("Kelime listesi ve türleri: Zemberek NLP, Ahmet A. Akın ve Mehmet D. Akın (Apache 2.0).")
                     Text("Zorluk seviyeleri: FrequencyWords, Hermit Dave; OpenSubtitles 2018 verisi (CC BY-SA 4.0). Bilge için süzülüp üç seviyeye ayrıldı.")
-                    Text("Başlık yazısı: Anton, Vernon Adams (SIL Open Font License 1.1).")
+                    Text("Yazı tipleri: Archivo Black, Omnibus-Type; Fira Sans, Mozilla ve Carrois; Anton, Vernon Adams (SIL Open Font License 1.1).")
+                    Text("Üç boyutlu dünya, bütün modelleri ve sesleriyle Bilge için kodla üretildi.")
                     Text("Tanımlar, deyim ve atasözü açıklamaları Bilge için yazıldı.")
                 }
                 .font(.subheadline)

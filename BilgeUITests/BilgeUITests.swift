@@ -16,7 +16,7 @@ final class BilgeUITests: XCTestCase {
 
     private func launch(theme: String = "dark", extra: [String] = []) {
         app = XCUIApplication()
-        app.launchArguments = ["-uitest", "-egitimBitti", "YES", "-tema", theme, "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"] + extra
+        app.launchArguments = ["-uitest", "-klasik", "YES", "-egitimBitti", "YES", "-tema", theme, "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"] + extra
         app.launch()
         XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 30))
     }
@@ -49,6 +49,49 @@ final class BilgeUITests: XCTestCase {
         shot(name)
         app.buttons["sonuc-kapat"].tap()
         XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 5))
+    }
+
+    /// Üç boyutlu dünya: açılış, ana ekran, bir oyun, ayarlar ve klasik oyunlara geçiş.
+    func testWorld() {
+        app = XCUIApplication()
+        app.launchArguments = ["-uitest", "-egitimBitti", "YES", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
+        app.launch()
+        let stage = app.staticTexts["dunya-durum"], web = app.webViews.firstMatch
+        func wait(_ name: String, _ time: TimeInterval) {
+            let expectation = XCTNSPredicateExpectation(predicate: NSPredicate(format: "label == %@", name), object: stage)
+            XCTAssertEqual(XCTWaiter().wait(for: [expectation], timeout: time), .completed, "Beklenen: \(name), görünen: \(stage.label)")
+        }
+        wait("hazir", 40)
+        Thread.sleep(forTimeInterval: 2)
+        shot("40-dunya-kapi")
+        web.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6)).tap()
+        Thread.sleep(forTimeInterval: 7)
+        shot("41-dunya-film")
+        if web.buttons["Geç"].exists { web.buttons["Geç"].tap() }
+        wait("dunya", 150)
+        Thread.sleep(forTimeInterval: 3)
+        shot("42-dunya-odul")
+        if web.buttons["ÖDÜLÜ AL"].exists { web.buttons["ÖDÜLÜ AL"].tap() }
+        Thread.sleep(forTimeInterval: 3)
+        shot("43-dunya")
+        web.buttons["Sonraki"].tap()
+        Thread.sleep(forTimeInterval: 4)
+        shot("44-dunya-dev")
+        web.buttons["Çanta"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 3)
+        shot("45-dunya-canta")
+        web.buttons["KAPAT"].firstMatch.tap()
+        Thread.sleep(forTimeInterval: 2)
+        web.buttons["Ayarlar"].tap()
+        XCTAssertTrue(app.buttons["klasik"].waitForExistence(timeout: 15))
+        Thread.sleep(forTimeInterval: 1)
+        shot("46-dunya-ayarlar")
+        app.buttons["klasik"].tap()
+        XCTAssertTrue(app.buttons["mod-battle"].waitForExistence(timeout: 15))
+        shot("47-klasik")
+        app.buttons["dunyaya-don"].firstMatch.tap()
+        XCTAssertTrue(web.buttons["Çanta"].firstMatch.waitForExistence(timeout: 15))
+        XCTAssertFalse(stage.label.hasPrefix("hata"), stage.label)
     }
 
     func testWheel() throws {

@@ -15,6 +15,10 @@ on:
         description: "Testler geçince yayınla"
         type: boolean
         default: true
+      yalniz:
+        description: "Tek arayüz testi (boşsa hepsi)"
+        type: string
+        default: ""
       testsiz:
         description: "Bu kod zaten sınandı, doğrudan yayınla"
         type: boolean
@@ -49,6 +53,8 @@ jobs:
         run: scripts/test.sh birim
       - name: Arayüz testleri
         if: ${{ !cancelled() && steps.derle.outcome == 'success' }}
+        env:
+          YALNIZ: ${{ inputs.yalniz }}
         run: scripts/test.sh arayuz
       - name: Ekran görüntülerini çıkar
         if: ${{ !cancelled() && steps.derle.outcome == 'success' }}

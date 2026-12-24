@@ -20,7 +20,12 @@ targets:
   Bilge:
     type: application
     platform: iOS
-    sources: [Bilge]
+    sources:
+      - path: Bilge
+      # Üç boyutlu oyun: klasör olduğu gibi pakete girer.
+      - path: Dunya
+        type: folder
+        buildPhase: resources
     dependencies:
       - package: BilgeCore
     info:
@@ -35,6 +40,7 @@ targets:
           UIColorName: Zemin
         ITSAppUsesNonExemptEncryption: false
         LSApplicationCategoryType: public.app-category.word-games
+        UIStatusBarStyle: UIStatusBarStyleLightContent
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UISupportedInterfaceOrientations~ipad:
           - UIInterfaceOrientationPortrait

@@ -1,34 +1,39 @@
-<p align="center"><img src="design/bilge-ikon.svg" width="120" alt="Bilge ikonu"></p>
+<p align="center"><img src="design/bilge-ikon.png" width="120" alt="Bilge ikonu"></p>
 
 # Bilge
 
-Türkçe kelime oyunu. iPhone ve iPad, iOS 16 ve üstü. Swift, SwiftUI, MVVM. Reklam, hesap ve ücretli hizmet yoktur; oyun internetsiz çalışır.
+Üç boyutlu Türkçe kelime macerası. iPhone ve iPad, iOS 16 ve üstü. Reklam, hesap ve ücretli hizmet yoktur; oyun internetsiz çalışır.
 
 <p align="center">
-<img src="docs/ekran/ana-ekran.jpg" width="180"> <img src="docs/ekran/soz-savasi.jpg" width="180">
-<img src="docs/ekran/gizli-kelime.jpg" width="180"> <img src="docs/ekran/kelime-avi.jpg" width="180">
+<img src="docs/ekran/dunya.jpg" width="180"> <img src="docs/ekran/dev-avi.jpg" width="180">
+<img src="docs/ekran/ejder.jpg" width="180"> <img src="docs/ekran/sandik.jpg" width="180">
 </p>
 
 ## Oyun
 
-| Mod | Nasıl oynanır |
+Hiçlik uyandı ve sözleri yuttu. Bilge, asası ve kelimeleriyle onları geri alıyor.
+
+| Oyun | Nasıl oynanır |
 |---|---|
-| Söz Savaşı | Harflerden kelime kur, düşmana vur. Beş bölge, yirmi durak; her düşmanın kendi oyunu var. |
-| Kelime Avı | Harf tablosunda gizlenen kelimeleri kaydırarak bul, anlamlarını öğren. |
-| Şimşek Turu | 60 saniye: söylenen doğru mu, yanlış mı? |
-| Harf Çemberi | Harfleri birleştirip bütün kelimeleri bul. Bölümler sınırsızdır ve giderek zorlaşır. |
-| Gizli Kelime | Beş harfli kelimeyi altı denemede çöz. Her gün yeni kelime, ayrıca alıştırma. |
-| Bilgi Turu | Tanım, deyim, eş ve zıt anlam soruları. Üç zorluk; karışık ya da tek konu. |
-| Kelime Zinciri | Bilge ile sırayla, son harften yeni kelime türet. |
-| Eşleştirme | Eş ya da zıt anlamlıları buluştur. |
+| Büyük Sefer | Kırk durak, sekiz dev. Her durakta başka bir oyun ve hedef. |
+| Dev Avı | Harfleri birleştir, kelimeler dev taş harflere dönüşüp devlere çarpsın. |
+| Dev Akını | Devler ardı ardına gelir; her zaferde bir nimet seç. |
+| Ejder Uçuşu | Ejderin sırtında doğru sözün kapısından geç. |
+| Söz Kulesi | Kelimelerden taş yap, dengeyi bozmadan göğe tırman. |
+| Mühürlü Kapı | Beş harfli sırrı çöz. |
+| Göktaşı Yağmuru | Doğru sözü taşıyan göktaşını vur. |
+| Yıkılan Köprü | Harfleri sırayla diz, köprü çökmeden koş. |
+| Söz Kılıcı | Kurala uyan sözleri havada kes. |
+| Hafıza Tapınağı | Eş ve zıt anlamlıları taşların ardında bul. |
+| Söz Zinciri | Son harfle devam et, devi yere çek. |
 
-Her tur puan ve seviye kazandırır. Günlük üç görev, 20 başarım ve seriler **tüy** verir; tüyler ipucunda ve kuşamda harcanır.
+Dört zorluk, altı beceri, sandıklar, takılan eşyalar, günlük ödül ve görevler, 24 başarım var. Öğrenilen sözler anlamlarıyla
+**Defter**'de birikir. İlerleme cihazda saklanır ve dosya olarak yedeklenebilir.
 
-Yanlış yanıtlar **Defterim**'e yazılır ve giderek açılan aralıklarla yeniden sorulur. İlerleme cihazda saklanır, dosya olarak yedeklenebilir.
+Önceki sekiz oyun (Söz Savaşı, Kelime Avı, Harf Çemberi, Bilgi Turu...) kayıtlarıyla birlikte Ayarlar → **Klasik oyunlar**'dadır.
 
-Sözlükte 7.884 kelime (isim, fiil, sıfat, zarf; kolay, orta, zor), 809 tanım, 104 deyim, 201 eş ve zıt anlam çifti var.
-Uygulamanın içinden indirilen 31 konu paketi buna 950 yeni içerik ekler: atasözleri, tarih, mutfak, bilim, müzik, hukuk...
-Ayrıca 6.961 kelime oyuncu yazdığında geçerli sayılır. Kaynaklar: [VERI-LISANSI.md](VERI-LISANSI.md).
+Sözlükte 7.884 kelime, 809 tanım, 104 deyim, 201 eş ve zıt anlam çifti var. Klasik oyunlar için indirilen 31 konu paketi buna
+950 yeni içerik ekler. Ayrıca 6.961 kelime oyuncu yazdığında geçerli sayılır. Kaynaklar: [VERI-LISANSI.md](VERI-LISANSI.md).
 
 ## Çalıştırma
 
@@ -75,6 +80,7 @@ Depo gizli yapılırsa uygulama güncellemelere ulaşamaz.
 ## Yapı
 
 ```
+Dunya/                 Üç boyutlu oyun: kendi WebGL2 motoru, modeller, sesler, oyunlar (dış kütüphane yok)
 Bilge/                 Uygulama: App, ViewModels, Views, Services, Utilities, Resources
 Packages/BilgeCore/    Arayüzden bağımsız çekirdek (Swift paketi): Models, Games, Services, Utilities ve testleri
 BilgeTests/            ViewModel testleri
@@ -86,7 +92,10 @@ tools/                 Kelime veritabanı, paket, karakter, ikon ve ses üretici
 project.yml            Xcode projesinin tanımı (XcodeGen)
 ```
 
-Oyun kuralları saf değer türleridir (`WheelGame`, `HiddenGame`…); ViewModel'ler onları ekrana bağlar. Bağımlılıklar
+Üç boyutlu oyun `WorldView` içindeki WKWebView'da çalışır; kaydını uygulamaya yazar, böylece yedeklere girer. `Dunya/index.html`
+herhangi bir tarayıcıda da açılır. Kelime verisini `tools/dunya_verisi.py` üretir.
+
+Klasik oyunların kuralları saf değer türleridir (`WheelGame`, `HiddenGame`…); ViewModel'ler onları ekrana bağlar. Bağımlılıklar
 `AppEnvironment` içinde kurulur, testlerde sahteleriyle değiştirilir. Dış paket kullanılmaz.
 
 Geliştirici: MGLabs by Mahsun

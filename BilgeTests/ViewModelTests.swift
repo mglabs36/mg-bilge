@@ -9,6 +9,7 @@ private final class SilentFeedback: FeedbackPlaying {
     var hapticsEnabled = true
     private(set) var events: [FeedbackEvent] = []
     func play(_ event: FeedbackEvent) { events.append(event) }
+    func thump(_ strength: Double) {}
 }
 
 /// Bellekteki dosyaları veren ağ; indirme akışını gerçek sunucu olmadan sınar.
@@ -390,7 +391,7 @@ final class ViewModelTests: XCTestCase {
             XCTAssertNotNil(Bundle.main.url(forResource: event.rawValue, withExtension: "wav"), event.rawValue)
         }
         XCTAssertNotNil(UIImage(named: "BilgeIkon"))
-        XCTAssertNotNil(Bundle.main.url(forResource: "bilge-ikon", withExtension: "svg"))
+        XCTAssertNotNil(WorldView.page, "Üç boyutlu dünya pakette olmalı")
         for name in ["Zemin", "Yuzey", "Cizgi", "Murekkep", "Soluk", "Ana", "AnaUstu", "Dogru", "Kehribar", "KehribarUstu", "KehribarAlt", "Mercan"] {
             XCTAssertNotNil(UIColor(named: name), name)
         }

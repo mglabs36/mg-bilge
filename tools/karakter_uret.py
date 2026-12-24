@@ -191,7 +191,6 @@ def main():
     OUT.mkdir(parents=True)
     (OUT / "Contents.json").write_text(json.dumps({"info": {"author": "xcode", "version": 1}}))
     DESIGN.mkdir(parents=True, exist_ok=True)
-    (ROOT / "design/bilge-ikon.svg").write_text(icon(), encoding="utf-8")
     for hero, build in HEROES.items():
         for skin, color in SKINS.items():
             h = build(color)

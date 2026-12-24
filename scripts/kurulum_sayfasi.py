@@ -18,11 +18,11 @@ PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Bilge'yi yükle</title>
-<link rel="icon" href="ikon.svg">
+<link rel="icon" href="ikon.png">
 <link rel="apple-touch-icon" href="ikon.png">
 <style>
-:root{--zemin:#e4ded1;--murekkep:#14100f;--soluk:#5a5348;--altin:#c4161c;--ustu:#ffffff}
-@media(prefers-color-scheme:dark){:root{--zemin:#0b0a0a;--murekkep:#efe9dc;--soluk:#a79f92;--altin:#c4161c;--ustu:#ffffff}}
+:root{--zemin:#eee8e0;--murekkep:#1e1830;--soluk:#5c5470;--altin:#f2a62a;--ustu:#241300}
+@media(prefers-color-scheme:dark){:root{--zemin:#14101f;--murekkep:#f6efe2;--soluk:#b4abc6;--altin:#f2a62a;--ustu:#241300}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;background:var(--zemin);color:var(--murekkep);font:17px/1.5 ui-rounded,-apple-system,system-ui,sans-serif}
 main{width:100%;max-width:380px;padding:32px 24px;text-align:center}
@@ -38,9 +38,9 @@ li{margin:6px 0}
 </head>
 <body>
 <main>
-<img src="ikon.svg" alt="">
+<img src="ikon.png" alt="">
 <h1>Bilge</h1>
-<p>Türkçe kelime oyunu, sürüm @SURUM@</p>
+<p>Üç boyutlu Türkçe kelime macerası, sürüm @SURUM@</p>
 <a href="@BAGLANTI@">Yükle</a>
 <ol>
 <li>Bu sayfayı iPhone'da Safari ile aç.</li>
@@ -68,7 +68,6 @@ def main():
     notes = [line.strip() for line in (ROOT / "YENILIKLER.txt").read_text(encoding="utf-8").splitlines() if line.strip()]
     (out / "surum.json").write_text(json.dumps({"version": version, "notes": notes}, ensure_ascii=False), encoding="utf-8")
     (out / ".nojekyll").write_text("")
-    shutil.copy(ROOT / "design/bilge-ikon.svg", out / "ikon.svg")
     shutil.copy(ROOT / "Bilge/Resources/Assets.xcassets/AppIcon.appiconset/ikon-180.png", out / "ikon.png")
 
 

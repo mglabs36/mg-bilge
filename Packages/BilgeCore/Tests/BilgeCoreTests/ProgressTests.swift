@@ -14,6 +14,13 @@ final class ProgressTests: XCTestCase {
         XCTAssertEqual(LevelInfo(xp: 1_000_000).title, "Bilge")
     }
 
+    func testWorldSaveSurvivesAndOldBackupsStillOpen() throws {
+        var p = PlayerProgress()
+        p.world = #"{"tas":42,"soz":["akıl"]}"#
+        XCTAssertEqual(try JSONDecoder().decode(PlayerProgress.self, from: JSONEncoder().encode(p)), p)
+        XCTAssertNil(try JSONDecoder().decode(PlayerProgress.self, from: Data(#"{"xp":10}"#.utf8)).world)
+    }
+
     func testStreakContinuesAcrossYearAndBreaks() {
         var p = PlayerProgress()
         _ = ProgressEngine.apply(win, to: &p, day: day1)

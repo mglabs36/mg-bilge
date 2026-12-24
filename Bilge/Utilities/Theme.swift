@@ -1,7 +1,7 @@
 import BilgeCore
 import SwiftUI
 
-/// Kızıl Gölge: siyah, kemik rengi ve tek bir kızıl.
+/// Alacakaranlık: mor taş, kemik rengi ve altın ışık. Üç boyutlu dünyanın renkleri.
 /// Açık ve koyu karşılıklar Assets.xcassets içindedir.
 extension Color {
     static let zemin = Color("Zemin"), yuzey = Color("Yuzey"), cizgi = Color("Cizgi")
@@ -40,7 +40,7 @@ extension Font {
     static func sozluk(_ style: Font.TextStyle) -> Font { .system(style, design: .serif) }
 }
 
-/// Kartların ve simge karelerinin rengi: kömür ya da kızıl. Beyaz yazı ikisinde de okunur (en az 4,5:1).
+/// Kartların ve simge karelerinin rengi: mor taş ya da bakır. Beyaz yazı ikisinde de okunur (en az 4,5:1).
 struct Palette {
     let top: Color
     let bottom: Color
@@ -48,8 +48,8 @@ struct Palette {
     var surfaceEdge: Color { Color(hex: 0x8E8678) }
     var gradient: LinearGradient { LinearGradient(colors: [top, bottom], startPoint: .top, endPoint: .bottom) }
 
-    static let coal = Palette(top: Color(hex: 0x332D2B), bottom: Color(hex: 0x1C1918))
-    static let blood = Palette(top: Color(hex: 0xC4161C), bottom: Color(hex: 0x8E0F14))
+    static let coal = Palette(top: Color(hex: 0x4A4260), bottom: Color(hex: 0x2A2440))
+    static let blood = Palette(top: Color(hex: 0xB0620A), bottom: Color(hex: 0x7A3E06))
 
     /// Konu paketlerine kimliğinden hep aynı rengi verir.
     static func forID(_ id: String) -> Palette {

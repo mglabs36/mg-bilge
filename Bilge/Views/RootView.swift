@@ -1,21 +1,18 @@
 import BilgeCore
 import SwiftUI
 
+/// Açılışta üç boyutlu dünya gelir; önceki oyunlar onun ayarlarından açılır.
 struct RootView: View {
+    /// Arayüz testleri önceki oyunları doğrudan açar.
+    private static let startsClassic = UserDefaults.standard.bool(forKey: "klasik")
+
     @EnvironmentObject private var app: AppModel
     @EnvironmentObject private var settings: SettingsStore
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
-        ZStack {
-            switch app.phase {
-            case .loading: splash.transition(.opacity)
-            case .ready:
-                if settings.tutorialDone { tabs.transition(.opacity) } else {
-                    TutorialView { withAnimation(.easeInOut(duration: 0.4)) { settings.tutorialDone = true } }.transition(.opacity)
-                }
-            case .failed(let message): failure(message)
-            }
+        Group {
+            if Self.startsClassic { classic } else { WorldView() }
         }
         .tint(.ana)
         .preferredColorScheme(settings.theme.colorScheme)
@@ -31,14 +28,14 @@ struct RootView: View {
         }
     }
 
-    private var tabs: some View {
-        TabView {
-            HomeView().tabItem { Label("Oyna", systemImage: "gamecontroller.fill") }.toolbarBackground(Color.zemin, for: .tabBar)
-            QuestsView().tabItem { Label("Görevler", systemImage: "checklist") }.toolbarBackground(Color.zemin, for: .tabBar)
-            ProfileView().tabItem { Label("Gelişim", systemImage: "chart.bar.fill") }.toolbarBackground(Color.zemin, for: .tabBar)
-            SettingsView().tabItem { Label("Ayarlar", systemImage: "gearshape.fill") }.toolbarBackground(Color.zemin, for: .tabBar)
+    private var classic: some View {
+        ZStack {
+            switch app.phase {
+            case .loading: splash.transition(.opacity)
+            case .ready: ClassicView().transition(.opacity)
+            case .failed(let message): failure(message)
+            }
         }
-        .toasts()
     }
 
     private var splash: some View {

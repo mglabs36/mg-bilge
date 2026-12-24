@@ -10,6 +10,8 @@ protocol FeedbackPlaying: AnyObject {
     var soundEnabled: Bool { get set }
     var hapticsEnabled: Bool { get set }
     func play(_ event: FeedbackEvent)
+    /// Üç boyutlu dünyadaki çarpmalar; 0 ile 1 arası.
+    func thump(_ strength: Double)
 }
 
 /// Ses efektleri ve titreşim. Sessiz tuşuna uyar, çalan müziği kesmez.
@@ -20,11 +22,17 @@ final class FeedbackPlayer: FeedbackPlaying {
 
     private var players: [FeedbackEvent: AVAudioPlayer] = [:]
     private let impact = UIImpactFeedbackGenerator(style: .light)
+    private let heavy = UIImpactFeedbackGenerator(style: .heavy)
     private let notification = UINotificationFeedbackGenerator()
 
     func play(_ event: FeedbackEvent) {
         if soundEnabled { sound(event) }
         if hapticsEnabled { haptic(event) }
+    }
+
+    func thump(_ strength: Double) {
+        guard hapticsEnabled else { return }
+        if strength > 0.7 { heavy.impactOccurred() } else { impact.impactOccurred(intensity: strength) }
     }
 
     private func sound(_ event: FeedbackEvent) {

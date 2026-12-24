@@ -158,6 +158,26 @@ final class AppModel: ObservableObject {
     func addToNotebook(_ meaning: Meaning) { change { $0.notebook.add(meaning, day: today) } }
     func removeCard(_ id: String) { change { $0.notebook.remove(id) } }
 
+    // MARK: Üç boyutlu dünya
+
+    /// Kayıt dışarıdan değişince (yedek, sıfırlama) artar; dünya baştan yüklenir.
+    @Published private(set) var worldVersion = 0
+
+    /// Dünyanın açılışta okuyacağı kayıt. İlk açılışta defterdeki kelimeler ve seviyenin armağanı taşınır.
+    var worldSave: String {
+        if let saved = progress.world { return saved }
+        guard progress.stats.rounds > 0 else { return "{}" }
+        let words = Set(progress.notebook.cards.values.map(\.answer))
+        let gift: [String: Any] = ["surum": 2, "soz": words.sorted(), "tas": 40 + progress.level.number * 20]
+        return (try? JSONSerialization.data(withJSONObject: gift)).flatMap { String(data: $0, encoding: .utf8) } ?? "{}"
+    }
+
+    func saveWorld(_ json: String) {
+        change { $0.world = json }
+        // Son kayıt uygulama arka plana geçerken gelir; anahtarlıktaki kopya geride kalmasın.
+        if UIApplication.shared.applicationState != .active { protect() }
+    }
+
     // MARK: Kuşam
 
     func choose(_ hero: Hero) { change { $0.hero = hero } }
@@ -191,7 +211,13 @@ final class AppModel: ObservableObject {
             show("Bu dosya bir Bilge yedeği değil.", .error)
             return
         }
-        change { $0 = saved }
+        let world = progress.world
+        change {
+            $0 = saved
+            // Dünya'dan önce alınmış yedek, bugünkü dünyayı silmesin.
+            if saved.world == nil { $0.world = world }
+        }
+        worldVersion += 1
         refreshDay()
         protect()
         show("Yedek yüklendi. Seviye \(progress.level.number).", .success)
@@ -203,6 +229,7 @@ final class AppModel: ObservableObject {
             vault?.clear()
             progress = PlayerProgress()
             refreshDay()
+            worldVersion += 1
             show("İlerleme sıfırlandı.", .success)
         } catch { show("İlerleme silinemedi. Yeniden dene.", .error) }
     }

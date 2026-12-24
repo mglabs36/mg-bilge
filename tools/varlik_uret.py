@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""design/bilge-ikon.svg dosyasından App Icon setini, renkleri ve ses efektlerini üretir.
+"""design/bilge-ikon.png dosyasından (oyunun kendi motoruyla çizildi) App Icon setini, renkleri ve ses efektlerini üretir.
 
-Gerekenler: rsvg-convert (macOS: brew install librsvg). Sesler hiçbir kayıt kullanılmadan hesaplanır:
+Gerekenler: ImageMagick (macOS: brew install imagemagick). Sesler hiçbir kayıt kullanılmadan hesaplanır:
 bağlamayı andıran telli çalgı sesi (Karplus-Strong yöntemi).
 """
 import array, json, math, pathlib, random, shutil, subprocess, wave
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SVG = ROOT / "design/bilge-ikon.svg"
+ICON = ROOT / "design/bilge-ikon.png"
 ASSETS = ROOT / "Bilge/Resources/Assets.xcassets"
 SOUNDS = ROOT / "Bilge/Resources/Sounds"
 INFO = {"info": {"author": "xcode", "version": 1}}
@@ -30,29 +30,25 @@ def icons():
         px = int(size * scale)
         name = f"ikon-{px}.png"
         if not (folder / name).exists():
-            subprocess.run(["rsvg-convert", "-w", str(px), "-h", str(px), str(SVG), "-o", str(folder / name)], check=True)
             # App Store kuralı: ikonda saydamlık kanalı olmamalı
-            if shutil.which("convert"):
-                subprocess.run(["convert", str(folder / name), "-alpha", "off", f"PNG24:{folder / name}"], check=True)
+            subprocess.run(["convert", str(ICON), "-resize", f"{px}x{px}", "-alpha", "off", f"PNG24:{folder / name}"], check=True)
         images.append(dict(idiom=idiom, size=f"{size:g}x{size:g}", scale=f"{scale}x", filename=name))
     write_json(folder / "Contents.json", {"images": images, **INFO})
 
-    # Uygulama içinde: SVG'nin bulanık gölgeleri Xcode'da çizilmediği için PNG kullanılır, SVG kaynak olarak pakete girer.
     logo = ASSETS / "BilgeIkon.imageset"
     shutil.rmtree(logo, ignore_errors=True)
     logo.mkdir(parents=True)
-    subprocess.run(["rsvg-convert", "-w", "360", str(SVG), "-o", str(logo / "bilge-ikon.png")], check=True)
+    subprocess.run(["convert", str(ICON), "-resize", "360x360", str(logo / "bilge-ikon.png")], check=True)
     write_json(logo / "Contents.json", {"images": [{"idiom": "universal", "filename": "bilge-ikon.png"}], **INFO})
-    shutil.copy(SVG, ROOT / "Bilge/Resources/bilge-ikon.svg")
 
 
 COLORS = {  # ad: (açık, koyu)
-    "Zemin": ("E4DED1", "0F0D0D"), "ZeminUstu": ("14100F", "EFE9DC"), "ZeminSoluk": ("5A5348", "A79F92"),
-    "Yuzey": ("F4F0E6", "D9D2C3"), "Cizgi": ("C9C0AE", "B5AC9B"),
-    "Murekkep": ("14100F", "14100F"), "Soluk": ("5A5348", "4F493F"),
-    "Ana": ("B01218", "E8383E"), "AnaUstu": ("FFFFFF", "FFFFFF"),
-    "Dogru": ("1F6B3A", "1F6B3A"), "Kehribar": ("C4161C", "C4161C"), "KehribarUstu": ("FFFFFF", "FFFFFF"),
-    "KehribarAlt": ("7D0C10", "7D0C10"), "Mercan": ("B01218", "B01218"),
+    "Zemin": ("EEE8E0", "14101F"), "ZeminUstu": ("1E1830", "F6EFE2"), "ZeminSoluk": ("5C5470", "B4ABC6"),
+    "Yuzey": ("FBF7F0", "E9E2D6"), "Cizgi": ("D6CCC0", "C4B9AE"),
+    "Murekkep": ("1E1830", "1E1830"), "Soluk": ("5C5470", "565068"),
+    "Ana": ("9A5200", "F2A62A"), "AnaUstu": ("FFFFFF", "241300"),
+    "Dogru": ("1F6B3A", "1F6B3A"), "Kehribar": ("B0620A", "B0620A"), "KehribarUstu": ("FFFFFF", "FFFFFF"),
+    "KehribarAlt": ("7A3E06", "7A3E06"), "Mercan": ("B01218", "B01218"),
 }
 
 
