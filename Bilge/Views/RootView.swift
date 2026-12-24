@@ -33,10 +33,10 @@ struct RootView: View {
 
     private var tabs: some View {
         TabView {
-            HomeView().tabItem { Label("Oyna", systemImage: "gamecontroller.fill") }
-            QuestsView().tabItem { Label("Görevler", systemImage: "checklist") }
-            ProfileView().tabItem { Label("Gelişim", systemImage: "chart.bar.fill") }
-            SettingsView().tabItem { Label("Ayarlar", systemImage: "gearshape.fill") }
+            HomeView().tabItem { Label("Oyna", systemImage: "gamecontroller.fill") }.toolbarBackground(Color.zemin, for: .tabBar)
+            QuestsView().tabItem { Label("Görevler", systemImage: "checklist") }.toolbarBackground(Color.zemin, for: .tabBar)
+            ProfileView().tabItem { Label("Gelişim", systemImage: "chart.bar.fill") }.toolbarBackground(Color.zemin, for: .tabBar)
+            SettingsView().tabItem { Label("Ayarlar", systemImage: "gearshape.fill") }.toolbarBackground(Color.zemin, for: .tabBar)
         }
         .toasts()
     }

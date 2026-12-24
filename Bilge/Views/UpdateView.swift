@@ -65,7 +65,7 @@ struct UpdateView: View {
             }
         }
         .padding(18)
-        .background(GameMode.match.palette.gradient, in: Layout.shape(26)).ink(26)
+        .background(Palette.coal.gradient, in: Layout.shape(26)).ink(26)
     }
 
     private var mood: HeroView.Mood {

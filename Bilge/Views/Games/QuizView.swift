@@ -35,7 +35,7 @@ struct QuizView: View {
                     Text("\(game.score) puan").monospacedDigit()
                     Spacer()
                     if game.multiplier > 1 {
-                        Label("×\(game.multiplier)", systemImage: "flame.fill").foregroundColor(.kehribar)
+                        Label("×\(game.multiplier)", systemImage: "flame.fill").foregroundColor(Color(hex: 0xFFD9A0))
                             .transition(.scale.combined(with: .opacity))
                     }
                 }

@@ -82,6 +82,7 @@ struct ChainView: View {
                     .padding(.horizontal, 16)
                     .frame(minHeight: 52)
                     .foregroundColor(.murekkep)
+                    .environment(\.colorScheme, .light)
                     .background(GameMode.chain.palette.surface, in: Layout.shape(16))
                     .shake(on: model.shakes)
                     .accessibilityIdentifier("kelime-alani")

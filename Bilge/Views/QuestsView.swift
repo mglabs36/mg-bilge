@@ -66,7 +66,7 @@ struct QuestsView: View {
             }
             VStack(spacing: 0) {
                 Text("\(quest.progress)/\(quest.target)").font(.karo(.subheadline)).monospacedDigit()
-                Label("\(quest.reward)", systemImage: "leaf.fill").font(.caption.weight(.bold)).foregroundColor(.kehribar)
+                Label("\(quest.reward)", systemImage: "leaf.fill").font(.caption.weight(.bold)).foregroundColor(.white.opacity(0.85))
                     .accessibilityLabel("Ödül \(quest.reward) tüy")
             }
             .foregroundColor(.white)

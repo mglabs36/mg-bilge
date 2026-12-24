@@ -221,6 +221,7 @@ final class BilgeUITests: XCTestCase {
         Thread.sleep(forTimeInterval: 1)
         shot("36-savas")
         for turn in 0..<14 {
+            guard app.buttons["savas-harf-0"].exists else { break } // savaş bitti
             // Ekrandaki harflerle yazılabilen en uzun kelimeyi kur.
             let tiles = (0..<12).map { app.buttons["savas-harf-\($0)"] }
             var open: [(Int, Character)] = []
@@ -233,8 +234,7 @@ final class BilgeUITests: XCTestCase {
             if turn == 0 { shot("37-savas-kelime") }
             app.buttons["vur"].tap()
             if turn == 0 { shot("38-savas-vurus") }
-            Thread.sleep(forTimeInterval: 2.2)
-            if element("sonuc-puan").exists { break }
+            if element("sonuc-puan").waitForExistence(timeout: 4) { break }
         }
         XCTAssertTrue(element("sonuc-puan").waitForExistence(timeout: 8))
         Thread.sleep(forTimeInterval: 1.5)

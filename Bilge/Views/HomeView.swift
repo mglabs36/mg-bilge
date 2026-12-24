@@ -4,6 +4,7 @@ import SwiftUI
 struct HomeView: View {
     @EnvironmentObject private var app: AppModel
     @Environment(\.dynamicTypeSize) private var typeSize
+    @Environment(\.colorScheme) private var scheme
     @State private var active: Launch?
     @State private var shownRelease: AppRelease?
     @State private var showsWardrobe = false
@@ -45,6 +46,8 @@ struct HomeView: View {
             .readableWidth()
         }
         .background(Color.zemin.ignoresSafeArea())
+        // Saat ve pil, temanın yazı rengiyle okunacak bir şeritte durur.
+        .overlay(alignment: .top) { (scheme == .dark ? Color.cini : Color.kemik).frame(height: 0).background(scheme == .dark ? Color.cini : Color.kemik, ignoresSafeAreaEdges: .top) }
         .sheet(item: $shownRelease) { AppUpdateSheet(release: $0) }
         .sheet(isPresented: $showsWardrobe) { WardrobeView().preferredColorScheme(app.settings.theme.colorScheme) }
         .sheet(isPresented: $showsNotebook) { NotebookView().preferredColorScheme(app.settings.theme.colorScheme) }
