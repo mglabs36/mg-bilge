@@ -99,7 +99,7 @@ body{font-family:Yazi,system-ui,sans-serif}.uc{color:#0000!important;background:
 #harita>*,#harita.gir>*{transition:opacity .3s;transform:none}
 #ustCubuk{left:14px;right:76px;top:calc(12px + var(--ust));display:flex;justify-content:space-between;align-items:center;gap:12px;height:52px;pointer-events:none!important}
 #rutbeKutu{flex:1;max-width:170px}#rutbe{font:600 18px Yazi;text-shadow:0 1px 8px #000}#rutbeYol{display:block!important;width:100%!important;height:7px!important;rotate:none!important;margin-top:6px;box-shadow:none!important;background:linear-gradient(90deg,#ffd257 calc(var(--d,0)*100%),#0007 0)!important;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)}
-#tasKutu{display:flex;align-items:center;gap:9px;font:600 23px Yazi;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}#tasKutu b{font-weight:600}#tasIkon,#kusamIkon{display:inline-block;width:36px!important;height:36px!important;rotate:none!important;background:none!important;box-shadow:none!important}
+#tasKutu{display:flex;align-items:center;gap:9px;font:600 23px Yazi;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}#tasKutu b{font-weight:600}#tasIkon,#kusamIkon{display:inline-block;width:36px!important;height:36px!important;rotate:none!important;box-shadow:none!important}
 #devBilgi{bottom:calc(268px + var(--alt))!important}#devAd{height:58px;margin:0 22px;font-size:20px}#devUnvan{font:600 18px/1.25 Yazi;margin-top:4px}#devRekor{font:600 16px Yazi;margin-top:2px}
 #noktalar{position:static;margin-bottom:10px;gap:9px}#noktalar i{width:8px;height:8px;transition:scale .25s}#noktalar .on{scale:1.7}
 .ok{touch-action:none;font-family:Yazi;top:34%;opacity:.85}
@@ -137,13 +137,14 @@ body[data-mod=savas] #becBar button,body[data-mod=kule] #becBar button{bottom:ca
 @media(prefers-reduced-motion:reduce){#uyari{animation:none!important}.tehlikede #uyari{opacity:.4!important}}
 @media(max-height:640px){#uyandir{height:70px;bottom:calc(60px + var(--alt))}#zorluk{bottom:calc(140px + var(--alt))}#devBilgi{bottom:calc(192px + var(--alt))}#kHarf button{height:50px}#siklar button{height:62px;font-size:25px}}
 </style>
+<link rel="stylesheet" href="arayuz.css">
 </head>
 <body>
-<canvas id="sahne" aria-label="Üç boyutlu savaş alanı"></canvas>
+<canvas id="sahne" aria-label="Üç boyutlu savaş alanı"></canvas><div id="golge"></div>
 <div id="harita" class="kat" data-kapi><div id="ustCubuk"><div id="sevKutu"><b id="sevSay">1</b></div><div id="rutbeKutu"><b id="rutbe"></b><i id="rutbeYol"></i></div><div id="tasKutu"><i id="tasIkon"></i><b id="tasSay">0</b></div></div>
-<div id="devBilgi"><div id="noktalar"></div><div id="devAd"></div><div id="devUnvan"></div><div id="devRekor"></div></div><button id="dunyalar" class="geri" hidden>‹ Dünya</button><button id="ayar" class="geri" hidden>Ayarlar</button><button id="yeniSurum" hidden></button><button id="onceki" class="ok" aria-label="Önceki">‹</button><button id="sonraki" class="ok" aria-label="Sonraki">›</button>
-<div id="zorluk" role="group" aria-label="Zorluk"><button id="zb0"><i id="zi0"></i>Çırak</button><button id="zb1"><i id="zi1"></i>Usta</button><button id="zb2"><i id="zi2"></i>Efsane</button><button id="zb3"><i id="zi3"></i>Kâbus</button></div>
-<button id="uyandir">UYANDIR</button>
+<button id="dunyalar" class="geri" hidden>‹ Dünya</button><button id="ayar" class="geri" hidden>Ayarlar</button><button id="yeniSurum" hidden></button><button id="onceki" class="ok" aria-label="Önceki"></button><button id="sonraki" class="ok" aria-label="Sonraki"></button>
+<div id="alt"><div id="devBilgi"><div id="noktalar"></div><div id="devAd"></div><div id="devUnvan"></div><div id="devRekor"></div></div><div id="zorluk" role="group" aria-label="Zorluk"><button id="zb0"><i id="zi0"></i>Çırak</button><button id="zb1"><i id="zi1"></i>Usta</button><button id="zb2"><i id="zi2"></i>Efsane</button><button id="zb3"><i id="zi3"></i>Kâbus</button></div>
+<button id="uyandir">UYANDIR</button></div>
 <div id="nav"><button id="navOyun"><i></i>Oyunlar</button><button id="becAc"><i></i>Beceriler<em id="becSay" hidden></em></button><button id="cantaAc"><i></i>Çanta<em id="cantaSay" hidden></em></button><button id="kusamAc"><i></i>Kuşan</button><button id="gorevAc"><i></i>Görevler<em id="gorevSay"></em></button></div></div>
 <div id="savas" class="kat"><div id="uyari"></div><div id="dUst"><div id="dAd"></div><div id="dBar"><i id="dCanGeri"></i><i id="dCan"></i></div><div id="kUst"><span id="uCan2" class="can"></span><b id="kSkor"></b></div></div><div id="kombo"></div><div id="kelime"></div><canvas id="cark" aria-label="Harf çarkı"></canvas>
 <button id="karistir" class="yan" aria-label="Harfleri karıştır"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6"><path d="M3 7h4l9 10h5M3 17h4l3-3.4M13 10.3 16 7h5M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
@@ -155,7 +156,7 @@ body[data-mod=savas] #becBar button,body[data-mod=kule] #becBar button{bottom:ca
 <div id="kes"><div class="oUst"><span id="bCan" class="can"></span><b id="bPuan">0</b></div><div id="bKural" class="oSoru"></div></div>
 <div id="esle"><div class="oUst"><b id="ePuan">0</b></div><div id="eSure" class="sureCizgi"></div><div id="eSoru" class="oSoru"></div></div>
 <div id="zincir"><div class="oUst"><span id="zCan" class="can"></span><b id="zPuan">0</b></div><div id="zOnceki"></div><div id="zAlt"><div id="zSoz"></div><div id="zSure" class="sureCizgi"></div><div id="zTuslar"></div><button id="zGir" class="buyukTus" disabled>SÖYLE</button></div></div>
-<div id="sefer" data-kapi><button id="sDon" class="geri">‹ Dünya</button><div id="sUst"><b id="sBolum" style="font-weight:400"></b><span id="sYildiz"></span></div><button id="sOnce" class="ok" style="left:2px" aria-label="Önceki bölüm">‹</button><button id="sSonra" class="ok" style="right:2px" aria-label="Sonraki bölüm">›</button><div id="sAlt"><div id="sAd"></div><div id="sHedef"></div><div id="sZor"></div><button id="sBasla" class="buyukTus"></button></div></div>
+<div id="sefer" data-kapi><button id="sDon" class="geri">‹ Dünya</button><div id="sUst"><b id="sBolum" style="font-weight:400"></b><span id="sYildiz"></span></div><button id="sOnce" class="ok" style="left:2px" aria-label="Önceki bölüm"></button><button id="sSonra" class="ok" style="right:2px" aria-label="Sonraki bölüm"></button><div id="sAlt"><div id="sAd"></div><div id="sHedef"></div><div id="sZor"></div><button id="sBasla" class="buyukTus"></button></div></div>
 <div id="hedef" hidden></div>
 <div id="gorevPanel" class="panel"><div id="gSekme"><button>Görevler</button><button>Başarımlar</button><button>Defter</button></div><p id="gAlt"></p><div id="sinav"><b id="sinavAd"></b><span id="sinavAlt"></span><button id="sinavGit">Sınava gir</button></div><div id="gorevler"></div><button id="gorevKapat" class="buyukTus">TAMAM</button></div>
 <div id="kusam" data-kapi><button id="kusamKapat" class="geri">‹ Dünya</button><div id="kusamUst"><i id="kusamIkon"></i> <span id="kusamTas"></span></div><div id="kusamAlt"><div id="sekmeler"><button data-s="guc">Güçler</button><button data-s="pelerin">Pelerin</button><button data-s="asa">Asa</button><button data-s="ejder">Ejder</button></div><div id="esyalar"></div><div id="esyaAd"></div><button id="esyaAl" class="buyukTus"></button></div></div>
