@@ -16,7 +16,7 @@ on:
         type: boolean
         default: true
       yalniz:
-        description: "Tek arayüz testi (boşsa hepsi)"
+        description: "Yalnız bu arayüz testleri, virgülle (boşsa hepsi)"
         type: string
         default: ""
       testsiz:

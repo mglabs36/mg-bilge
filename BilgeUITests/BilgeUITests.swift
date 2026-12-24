@@ -233,7 +233,7 @@ final class BilgeUITests: XCTestCase {
 
     func testTutorial() {
         app = XCUIApplication()
-        app.launchArguments = ["-uitest", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
+        app.launchArguments = ["-uitest", "-klasik", "YES", "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"]
         app.launch()
         let next = app.buttons["egitim-devam"]
         XCTAssertTrue(next.waitForExistence(timeout: 30))

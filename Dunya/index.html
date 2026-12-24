@@ -99,7 +99,7 @@ body{font-family:Yazi,system-ui,sans-serif}.uc{color:#0000!important;background:
 #harita>*,#harita.gir>*{transition:opacity .3s;transform:none}
 #ustCubuk{left:14px;right:76px;top:calc(12px + var(--ust));display:flex;justify-content:space-between;align-items:center;gap:12px;height:52px;pointer-events:none!important}
 #rutbeKutu{flex:1;max-width:170px}#rutbe{font:600 18px Yazi;text-shadow:0 1px 8px #000}#rutbeYol{display:block!important;width:100%!important;height:7px!important;rotate:none!important;margin-top:6px;box-shadow:none!important;background:linear-gradient(90deg,#ffd257 calc(var(--d,0)*100%),#0007 0)!important;clip-path:polygon(3px 0,100% 0,calc(100% - 3px) 100%,0 100%)}
-#tasKutu{display:flex;align-items:center;gap:4px;font:600 23px Yazi;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}#tasKutu b{font-weight:600}#tasIkon,#kusamIkon{display:inline-block;width:36px!important;height:36px!important;rotate:none!important;background:none!important;box-shadow:none!important}
+#tasKutu{display:flex;align-items:center;gap:9px;font:600 23px Yazi;font-variant-numeric:tabular-nums;text-shadow:0 1px 8px #000}#tasKutu b{font-weight:600}#tasIkon,#kusamIkon{display:inline-block;width:36px!important;height:36px!important;rotate:none!important;background:none!important;box-shadow:none!important}
 #devBilgi{bottom:calc(268px + var(--alt))!important}#devAd{height:58px;margin:0 22px;font-size:20px}#devUnvan{font:600 18px/1.25 Yazi;margin-top:4px}#devRekor{font:600 16px Yazi;margin-top:2px}
 #noktalar{position:static;margin-bottom:10px;gap:9px}#noktalar i{width:8px;height:8px;transition:scale .25s}#noktalar .on{scale:1.7}
 .ok{touch-action:none;font-family:Yazi;top:34%;opacity:.85}
@@ -116,6 +116,8 @@ body{font-family:Yazi,system-ui,sans-serif}.uc{color:#0000!important;background:
 #son.gir~#hedef{opacity:0}.geri{font:600 19px Yazi}#hedef{font:600 14px Yazi}#dBar{height:18px;outline:2px solid #0008}#kelime{text-shadow:0 0 24px var(--isik),0 4px 0 #0009}
 @media(max-height:700px){#devBilgi{bottom:calc(232px + var(--alt))!important}#zorluk{bottom:calc(160px + var(--alt))!important}#zorluk button{height:66px!important}#zorluk i{width:42px;height:42px}#uyandir{bottom:calc(84px + var(--alt));height:66px}#nav{height:68px}#nav i{width:42px;height:42px}#devAd{height:46px}}
 #ayar{left:4px!important;top:calc(60px + var(--ust))!important;font:600 17px Yazi!important}#yeniSurum{position:absolute;right:14px;top:calc(68px + var(--ust));padding:9px 16px;font:600 16px Yazi;color:#241300;background:linear-gradient(#ffe08a,#f2a62a);clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
+/* Görünmeyen ekranlar ekran okuyucuya ve dokunuşa da kapalıdır */
+.panel,#nimet,#sandikSon,#soru,#son,#sefer,#kusam,#kes,#esle,#zincir,#gok,#kopru,#ucus,#cikis{visibility:hidden;transition-property:opacity,transform,visibility}.panel.gir,#nimet.gir,#sandikSon.gir,#soru.gir,#son.gir,#sefer.gir,#kusam.gir,#kes.gir,#esle.gir,#zincir.gir,#gok.gir,#kopru.gir,#ucus.gir,#cikis.gir{visibility:visible}#harita:not(.gir)>*,#savas:not(.gir)>*,#kapi:not(.gir)>*,#becBar:not(.gir)>*{visibility:hidden}
 /* ---- Beceri, çanta, ödül ---- */
 #sevKutu{flex:none;width:42px;height:42px;display:grid;place-items:center;rotate:45deg;background:linear-gradient(#1a1626,#1a1626) padding-box,conic-gradient(from -45deg,#ffd257 calc(var(--d,0)*360deg),#fff3 0) border-box;border:4px solid #0000}#sevKutu b{rotate:-45deg;font:400 18px Tas}#ustCubuk{padding-left:6px}
 #nav button{font-size:13px;min-width:0;padding:0}#nav i{width:48px;height:48px}

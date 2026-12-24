@@ -31,13 +31,14 @@ print(max(found)[2])")}"
 
 xcrun simctl bootstatus "$SIM" -b > /dev/null # simülatör açılmadan test başlamasın
 
-run() { # günlük adı, test hedefi
+run() { # günlük adı, test hedefleri (virgülle)
+  local only=(); for t in ${2//,/ }; do only+=("-only-testing:$t"); done
   rm -rf "build/$1.xcresult"
   xcodebuild test -project Bilge.xcodeproj -scheme Bilge -derivedDataPath build/dd -destination "id=$SIM" \
-    -retry-tests-on-failure -test-iterations 2 -only-testing:"$2" -resultBundlePath "build/$1.xcresult" > "build/$1.log" 2>&1 || { show "build/$1.log"; return 1; }
+    -retry-tests-on-failure -test-iterations 2 "${only[@]}" -resultBundlePath "build/$1.xcresult" > "build/$1.log" 2>&1 || { show "build/$1.log"; return 1; }
   show "build/$1.log"
 }
 CODE=0
 if [[ "$WHAT" =~ ^(hepsi|birim)$ ]]; then run birim BilgeTests || CODE=1; fi
-if [[ "$WHAT" =~ ^(hepsi|arayuz)$ ]]; then run arayuz "BilgeUITests${YALNIZ:+/BilgeUITests/$YALNIZ}" || CODE=1; fi
+if [[ "$WHAT" =~ ^(hepsi|arayuz)$ ]]; then run arayuz "$([[ -n "${YALNIZ:-}" ]] && sed "s#[^,]*#BilgeUITests/BilgeUITests/&#g" <<< "$YALNIZ" || echo BilgeUITests)" || CODE=1; fi
 exit $CODE
