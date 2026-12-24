@@ -43,10 +43,10 @@ struct RootView: View {
 
     private var splash: some View {
         ZStack {
-            Backdrop(palette: GameMode.wheel.palette)
+            Backdrop()
             VStack(spacing: 8) {
                 MascotView(size: 190)
-                Text("Bilge").font(.system(size: 46, weight: .black, design: .rounded)).foregroundColor(.white)
+                Text("Bilge").font(.karo(size: 46)).foregroundColor(.white)
                 ProgressView().tint(.white).accessibilityLabel("Kelimeler yükleniyor")
             }
         }
@@ -54,7 +54,7 @@ struct RootView: View {
 
     private func failure(_ message: String) -> some View {
         ZStack {
-            Backdrop(palette: GameMode.wheel.palette)
+            Backdrop()
             VStack(spacing: 20) {
                 MascotView(mood: .sad, size: 150)
                 Text(message).font(.body.weight(.semibold)).multilineTextAlignment(.center).foregroundColor(.white)

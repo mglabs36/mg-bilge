@@ -30,6 +30,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CFBundleLocalizations: [tr]
+        UIAppFonts: [Anton-Regular.ttf]
         UILaunchScreen:
           UIColorName: Zemin
         ITSAppUsesNonExemptEncryption: false

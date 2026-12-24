@@ -29,16 +29,16 @@ struct HomeView: View {
                 if let release = app.newRelease { releaseBanner(release).padding(.horizontal, 16) }
                 notebookCard.padding(.horizontal, 16)
                 LazyVGrid(columns: columns, spacing: 14) {
-                    card(.wheel, status: app.wheelGame.map { "Bölüm \($0.puzzle.level), yarım kaldı" } ?? "Bölüm \(app.progress.wheelLevel)", order: 1) { WheelMotif() }
-                    card(.search, status: "Tabloda gizlenenleri bul", order: 2) { SearchMotif() }
-                    card(.hidden, status: hiddenStatus, order: 1) { HiddenMotif(game: app.dailyHidden) }
-                    card(.lightning, status: "60 saniye, doğru mu?", order: 2) { LightningMotif() }
-                    card(.quiz, status: "Anlamı bul", order: 2) { QuizMotif() }
-                    card(.chain, status: "Son harften devam", order: 3) { ChainMotif() }
+                    card(.wheel, status: app.wheelGame.map { "Bölüm \($0.puzzle.level), yarım kaldı" } ?? "Bölüm \(app.progress.wheelLevel)", order: 1)
+                    card(.search, status: "Tabloda gizlenenleri bul", order: 2)
+                    card(.hidden, status: hiddenStatus, order: 1)
+                    card(.lightning, status: "60 saniye, doğru mu?", order: 2)
+                    card(.quiz, status: "Anlamı bul", order: 2)
+                    card(.chain, status: "Son harften devam", order: 3)
                 }
                 .padding(.horizontal, 16)
                 // Tek kalan kart iki sütunu birden kaplar.
-                card(.match, status: "Eş ve zıt anlam", order: 4) { MatchMotif() }.padding(.horizontal, 16)
+                card(.match, status: "Eş ve zıt anlam", order: 4).padding(.horizontal, 16)
                 if !app.installed.isEmpty { topics }
             }
             .padding(.bottom, 24)
@@ -72,32 +72,34 @@ struct HomeView: View {
                     }
                 }
                 .padding(.leading, 6).padding(.trailing, 14).padding(.vertical, 5)
-                .background(Color.cini.opacity(0.75), in: Capsule())
+                .background(Color.cini, in: Layout.shape(12))
                 Spacer(minLength: 0)
                 if app.streak > 0 {
                     Label("\(app.streak)", systemImage: "flame.fill")
                         .font(.karo(.subheadline)).foregroundColor(.white)
                         .padding(.horizontal, 11).padding(.vertical, 7)
-                        .background(Color(hex: 0xC4412E), in: Capsule())
-                        .overlay(Capsule().strokeBorder(Color.cini, lineWidth: 2))
+                        .background(Color(hex: 0xC4161C), in: Layout.shape(12))
+                        .overlay(Layout.shape(12).strokeBorder(Color.cini, lineWidth: 2))
                         .accessibilityLabel("\(app.streak) günlük seri")
                 }
                 FeatherBadge(count: app.progress.feathers)
             }
             .dynamicTypeSize(...DynamicTypeSize.xxLarge)
 
-            TitleTiles().padding(.top, 14)
-            SpeechBubble(text: speech).padding(.top, 14)
-            Button(action: talk) { MascotView(size: 214, swings: swings) }
+            Text("BİLGE").font(.karo(size: 74)).tracking(14).foregroundColor(.cini).padding(.leading, 14)
+                .padding(.vertical, -10).padding(.top, 10)
+                .accessibilityLabel("Bilge").accessibilityAddTraits(.isHeader)
+            Motto(text: speech)
+            Button(action: talk) { MascotView(size: 250, swings: swings, showsSun: false) }
                 .buttonStyle(CardButtonStyle())
                 .accessibilityLabel("\(app.progress.hero.title), dokununca konuşur")
                 .accessibilityIdentifier("kahraman")
                 .frame(maxWidth: .infinity)
                 .overlay(alignment: .bottomTrailing) {
                     Button { showsWardrobe = true } label: {
-                        Image(systemName: "tshirt.fill").font(.system(size: 20, weight: .black)).foregroundColor(.kehribarUstu)
-                            .frame(width: 50, height: 50).background(Color.kehribar, in: Circle())
-                            .overlay(Circle().strokeBorder(Color.cini, lineWidth: 2.5))
+                        Image(systemName: "tshirt.fill").font(.system(size: 20, weight: .black)).foregroundColor(.white)
+                            .frame(width: 50, height: 50).background(Color.cini, in: Layout.shape(18))
+                            .overlay(Layout.shape(18).strokeBorder(Color.kemik.opacity(0.6), lineWidth: 1.5))
                     }
                     .buttonStyle(CardButtonStyle())
                     .padding(.bottom, 14)
@@ -108,7 +110,7 @@ struct HomeView: View {
             Button { active = Launch(mode: .battle) } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 1) {
-                        Text("Söz Savaşı").font(.karo(.title2))
+                        Text("SÖZ SAVAŞI").font(.karo(.title))
                         Text(battleStatus).font(.subheadline.weight(.bold)).opacity(0.85).lineLimit(1).minimumScaleFactor(0.7)
                     }
                     Spacer()
@@ -124,10 +126,7 @@ struct HomeView: View {
         .padding(.top, 8)
         .padding(.bottom, 22)
         .background {
-            SteppeScene()
-                .clipShape(Layout.shape(36))
-                .overlay(Layout.shape(36).strokeBorder(Color.cini, lineWidth: 3))
-                .padding(.horizontal, -3)
+            ShadowScene(color: Outfit.color(app.progress.outfit), sunHeight: 296, sunRadius: 142, ground: 132)
                 .padding(.top, -300) // yukarı çekince de gökyüzü sürsün
                 .ignoresSafeArea(edges: .top)
         }
@@ -140,15 +139,15 @@ struct HomeView: View {
 
     private var speech: String {
         if let line { return line }
-        return app.dueCards.isEmpty ? "Kelime kuşananın yolu açık olur!" : "Defterinde \(app.dueCards.count) kelime seni bekliyor."
+        return app.dueCards.isEmpty ? "Kelimeni kuşan." : "Defterinde \(app.dueCards.count) kelime seni bekliyor."
     }
 
     /// Kahraman kılıcını sallar ve ya bir söz söyler ya da bir kelime öğretir.
     private func talk() {
         swings += 1
         app.feedback.play(.tap)
-        let cries = ["Söz kılıçtan keskindir!", "Bir harf bile cephe tutar!", "Harf Hırsızı mı? Gelsin bakalım!", "Bugün hangi kelimeyi fethedelim?", "Sakalım beyaz ama sözüm taze!"]
-        if swings % 3 == 1 { line = (app.progress.hero == .ata ? cries : Array(cries.dropLast())).randomElement() } else if let m = app.bank?.meanings.randomElement() {
+        let cries = ["Söz kılıçtan keskindir.", "Kalkan kırılır, söz kalır.", "Harf Hırsızı bu gece uyumasın.", "Bir harf, bir cephe.", "Diz çökme. Kelimeni kuşan."]
+        if swings % 3 == 1 { line = cries.randomElement() } else if let m = app.bank?.meanings.randomElement() {
             line = "\(Turkish.upper(Spelling.display(m.word))): \(m.text)"
         }
     }
@@ -162,7 +161,7 @@ struct HomeView: View {
                     Text(app.dueCards.isEmpty ? "Bilemediklerin burada birikir" : "\(app.dueCards.count) kart tekrar istiyor").font(.footnote.weight(.semibold)).opacity(0.85)
                 }
                 Spacer(minLength: 0)
-                if !app.dueCards.isEmpty { Text("\(app.dueCards.count)").font(.karo(.headline)).foregroundColor(.white).frame(minWidth: 32, minHeight: 32).background(Color(hex: 0xC4412E), in: Circle()) }
+                if !app.dueCards.isEmpty { Text("\(app.dueCards.count)").font(.karo(.headline)).foregroundColor(.white).frame(minWidth: 32, minHeight: 32).background(Color(hex: 0xC4161C), in: Circle()) }
                 Image(systemName: "chevron.right").font(.headline.weight(.heavy))
             }
         }
@@ -190,7 +189,7 @@ struct HomeView: View {
     /// İndirilen paketler; dokununca Bilgi Turu o konuyla açılır.
     private var topics: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Konular").font(.karo(.title3)).foregroundColor(.murekkep).padding(.horizontal, 20)
+            Text("Konular").font(.karo(.title3)).foregroundColor(.zeminUstu).padding(.horizontal, 20)
             ScrollView(.horizontal, showsIndicators: false) {
                 LazyHStack(spacing: 12) {
                     ForEach(app.installed) { pack in
@@ -216,22 +215,20 @@ struct HomeView: View {
 
     // MARK: Mod kartları
 
-    private func card(_ mode: GameMode, status: String, order: Int, @ViewBuilder motif: () -> some View) -> some View {
-        let shape = Layout.shape(26)
-        return Button { active = Launch(mode: mode) } label: {
-            VStack(alignment: .leading, spacing: 10) {
-                motif().frame(maxWidth: .infinity, minHeight: 60, maxHeight: 60)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(mode.title).font(.karo(.headline)).foregroundColor(.white).lineLimit(1).minimumScaleFactor(0.7)
-                    Text(status).font(.footnote.weight(.semibold)).foregroundColor(.white.opacity(0.9)).lineLimit(2)
-                        .multilineTextAlignment(.leading)
+    private func card(_ mode: GameMode, status: String, order: Int) -> some View {
+        Button { active = Launch(mode: mode) } label: {
+            HStack(alignment: .top, spacing: 12) {
+                Rectangle().fill(Color.kehribar).frame(width: 5, height: 46)
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(Turkish.upper(mode.title)).font(.karo(.title3)).foregroundColor(.murekkep).lineLimit(1).minimumScaleFactor(0.6)
+                    Text(status).font(.footnote.weight(.semibold)).foregroundColor(.soluk).lineLimit(2).multilineTextAlignment(.leading)
                 }
+                Spacer(minLength: 0)
             }
-            .padding(14)
-            .frame(maxWidth: .infinity, minHeight: 134, alignment: .topLeading)
-            .background(mode.palette.gradient, in: shape).ink(26)
-            .background(shape.fill(Color.cini).offset(y: 6))
-            .padding(.bottom, 6)
+            .overlay(alignment: .bottomTrailing) { Image(systemName: mode.symbol).font(.system(size: 22, weight: .black)).foregroundColor(.murekkep.opacity(0.28)).offset(y: 18) }
+            .padding(.vertical, 14).padding(.trailing, 12)
+            .frame(maxWidth: .infinity, minHeight: 104, alignment: .topLeading)
+            .background(Color.yuzey, in: Layout.shape(24)).ink(24)
         }
         .buttonStyle(CardButtonStyle())
         .accessibilityElement(children: .ignore)
@@ -242,30 +239,7 @@ struct HomeView: View {
     }
 }
 
-/// B-İ-L-G-E karoları sırayla düşer, sonra hafifçe dalgalanır.
-private struct TitleTiles: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
-    var body: some View {
-        TimelineView(.animation(minimumInterval: FrameRate.interval(30), paused: reduceMotion)) { timeline in
-            let time = timeline.date.timeIntervalSinceReferenceDate
-            HStack(spacing: 7) {
-                ForEach(Array("BİLGE".enumerated()), id: \.offset) { i, letter in
-                    let wave: Double = reduceMotion ? 0 : Foundation.sin(time * 2 - Double(i) * 0.7)
-                    LetterTile(text: String(letter), size: 52)
-                        .offset(y: CGFloat(wave) * 4)
-                        .rotationEffect(.degrees(wave * 2.5))
-                        .entrance(i)
-                }
-            }
-        }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Bilge")
-        .accessibilityAddTraits(.isHeader)
-    }
-}
-
-/// Simgedeki altın karo.
+/// Keskin köşeli harf karosu.
 struct LetterTile: View {
     let text: String
     let size: CGFloat
@@ -278,7 +252,7 @@ struct LetterTile: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: size * 0.58, weight: .black, design: .rounded))
+            .font(.karo(size: size * 0.58))
             .foregroundColor(ink)
             .frame(width: size, height: size)
             .background(face, in: Layout.shape(size * 0.26))
@@ -287,99 +261,22 @@ struct LetterTile: View {
     }
 }
 
-private struct SpeechBubble: View {
+/// Kahramanın sözü: siyah şerit üstünde tek cümle.
+private struct Motto: View {
     let text: String
 
     var body: some View {
-        Text(text).font(.karo(.subheadline)).foregroundColor(.cini).multilineTextAlignment(.center).lineLimit(4).minimumScaleFactor(0.8)
-            .padding(.horizontal, 18).padding(.vertical, 11)
-            .frame(minHeight: 44)
-            .background(Color.white, in: Layout.shape(20)).ink(20)
-            .padding(.bottom, 12)
-            .overlay(alignment: .bottom) { Tail().fill(.white).overlay(Tail().stroke(Color.cini, style: StrokeStyle(lineWidth: Layout.line, lineJoin: .round))).frame(width: 24, height: 15) }
-            .id(text)
-            .transition(.scale(scale: 0.8).combined(with: .opacity))
-            .animation(.spring(response: 0.35, dampingFraction: 0.6), value: text)
-            .accessibilityIdentifier("kahraman-sozu")
-    }
-
-    /// Üstü açık olduğu için balonla birleşir.
-    private struct Tail: Shape {
-        func path(in r: CGRect) -> Path {
-            Path { p in p.move(to: CGPoint(x: r.minX, y: r.minY)); p.addLine(to: CGPoint(x: r.midX, y: r.maxY)); p.addLine(to: CGPoint(x: r.maxX, y: r.minY)) }
+        HStack(spacing: 12) {
+            Rectangle().fill(Color.kehribar).frame(width: 4)
+            Text(text).font(.subheadline.weight(.bold)).foregroundColor(.white).lineLimit(4).minimumScaleFactor(0.8).padding(.vertical, 9)
         }
-    }
-}
-
-private struct WheelMotif: View {
-    var body: some View {
-        ZStack {
-            Circle().fill(.white.opacity(0.18)).frame(width: 60, height: 60)
-            ForEach(Array("SÖZ".enumerated()), id: \.offset) { i, letter in
-                LetterTile(text: String(letter), size: 26).offset(Layout.circleOffset(slot: i, count: 3, radius: 24))
-            }
-        }
-    }
-}
-
-private struct SearchMotif: View {
-    var body: some View {
-        ZStack {
-            HStack(spacing: 3) { ForEach(Array("AVCI".enumerated()), id: \.offset) { LetterTile(text: String($1), size: 30, face: Color(hex: 0xFFF3D6), edge: Color(hex: 0xC79A55)) } }
-            Image(systemName: "magnifyingglass").font(.system(size: 46, weight: .black)).foregroundColor(.kehribar).shadow(color: .cini, radius: 0, x: 1, y: 2).offset(x: 34, y: 6)
-        }
-    }
-}
-
-private struct LightningMotif: View {
-    var body: some View {
-        HStack(spacing: 10) {
-            Image(systemName: "xmark.circle.fill").font(.system(size: 34, weight: .black)).foregroundColor(Color(hex: 0xFF8F73))
-            Image(systemName: "bolt.fill").font(.system(size: 50, weight: .black)).foregroundColor(.kehribar).shadow(color: .cini, radius: 0, x: 2, y: 2)
-            Image(systemName: "checkmark.circle.fill").font(.system(size: 34, weight: .black)).foregroundColor(Color(hex: 0x7BE0A6))
-        }
-    }
-}
-
-private struct HiddenMotif: View {
-    let game: HiddenGame?
-
-    var body: some View {
-        HStack(spacing: 4) {
-            ForEach(0..<HiddenGame.length, id: \.self) { i in
-                let last = game?.guesses.last
-                MarkTile(text: last.map { Turkish.upper(Array($0)[i]) } ?? "?", mark: last.flatMap { word in game?.marks(for: word)[i] }, size: 27)
-            }
-        }
-        .frame(maxHeight: .infinity)
-    }
-}
-
-private struct QuizMotif: View {
-    var body: some View {
-        ZStack {
-            Image(systemName: "book.fill").font(.system(size: 54, weight: .bold)).foregroundColor(.white.opacity(0.95))
-            LetterTile(text: "?", size: 32).rotationEffect(.degrees(12)).offset(x: 36, y: -18)
-        }
-    }
-}
-
-private struct ChainMotif: View {
-    var body: some View {
-        HStack(spacing: -4) {
-            LetterTile(text: "A", size: 40, face: .white, edge: Color(hex: 0xE3C9A8), ink: Color(hex: 0x6B2E06)).rotationEffect(.degrees(-8))
-            Image(systemName: "link").font(.title3.weight(.black)).foregroundColor(.white).zIndex(1)
-            LetterTile(text: "T", size: 40).rotationEffect(.degrees(8))
-        }
-    }
-}
-
-private struct MatchMotif: View {
-    var body: some View {
-        ZStack {
-            LetterTile(text: "=", size: 42, face: .white, edge: Color(hex: 0xCDB9E6), ink: Color(hex: 0x40226F)).rotationEffect(.degrees(-10)).offset(x: -20, y: -4)
-            LetterTile(text: "≠", size: 42).rotationEffect(.degrees(10)).offset(x: 22, y: 6)
-        }
+        .fixedSize(horizontal: false, vertical: true)
+        .padding(.trailing, 16)
+        .background(Color.cini, in: Rectangle())
+        .id(text)
+        .transition(.opacity)
+        .animation(.easeOut(duration: 0.2), value: text)
+        .accessibilityIdentifier("kahraman-sozu")
     }
 }
 

@@ -63,14 +63,14 @@ struct BattleView: View {
     private func arena(_ game: BattleGame) -> some View {
         VStack(spacing: 6) {
             HStack(spacing: 12) {
-                HealthBar(name: app.progress.hero.title, value: model.shownHealth, total: BattleGame.maxHealth, tint: Color(hex: 0x46C47F))
-                HealthBar(name: game.stage.foe.name, value: model.shownFoeHealth, total: game.stage.health, tint: Color(hex: 0xFF6A4D))
+                HealthBar(name: app.progress.hero.title, value: model.shownHealth, total: BattleGame.maxHealth, tint: Color(hex: 0xE9E3D6))
+                HealthBar(name: game.stage.foe.name, value: model.shownFoeHealth, total: game.stage.health, tint: Color(hex: 0xC4161C))
             }
             GeometryReader { geo in
                 let size = min(geo.size.width * 0.6, geo.size.height * 0.9)
                 let isLost = model.shownHealth <= 0
                 HStack(alignment: .bottom, spacing: 0) {
-                    MascotView(mood: isLost ? .sad : model.shownFoeHealth <= 0 ? .happy : .calm, size: size * 0.9, swings: model.heroSwings)
+                    MascotView(mood: isLost ? .sad : model.shownFoeHealth <= 0 ? .happy : .calm, size: size * 0.9, swings: model.heroSwings, showsSun: false)
                         .overlay(alignment: .top) { BlowText(blow: model.blow?.onFoe == false ? model.blow : nil) }
                         .frame(maxWidth: .infinity)
                         .zIndex(1)
@@ -80,12 +80,10 @@ struct BattleView: View {
                 }
                 .frame(width: geo.size.width)
                 .frame(maxHeight: .infinity, alignment: .bottom)
-                .background(alignment: .bottom) {
-                    // Üstünde durdukları toprak
-                    Ellipse().fill(GameMode.battle.palette.depth.opacity(0.7)).overlay(Ellipse().strokeBorder(Color.cini, lineWidth: 2.5))
-                        .frame(width: geo.size.width, height: 46).offset(y: 14)
-                }
             }
+            .padding(.horizontal, 6)
+            .background(ShadowScene(color: Outfit.color(app.progress.outfit), sunHeight: 122, sunRadius: 92, ground: 34))
+            .clipShape(Layout.shape(24))
             .shake(on: model.foeStrikes)
         }
     }
@@ -132,12 +130,12 @@ private struct BattleTile: View {
     let isSelected: Bool
     let action: () -> Void
 
-    private var face: Color { tile.locked > 0 ? Color(hex: 0x9A938F) : tile.burning > 0 ? Color(hex: 0xFF7A3D) : tile.fogged > 0 ? Color(hex: 0xBFD3E6) : Color(hex: 0xFFF3D6) }
-    private var edge: Color { tile.locked > 0 ? Color(hex: 0x5F5955) : tile.burning > 0 ? Color(hex: 0xA8330F) : tile.fogged > 0 ? Color(hex: 0x7F9BB5) : Color(hex: 0xC79A55) }
+    private var face: Color { tile.locked > 0 ? Color(hex: 0x4A4441) : tile.burning > 0 ? Color(hex: 0xE0661F) : tile.fogged > 0 ? Color(hex: 0xB5AC9B) : Color(hex: 0xE9E3D6) }
+    private var edge: Color { tile.locked > 0 ? Color(hex: 0x2B2625) : tile.burning > 0 ? Color(hex: 0x7D0C10) : tile.fogged > 0 ? Color(hex: 0x6E675B) : Color(hex: 0x8E8678) }
 
     var body: some View {
         Button(action: action) {
-            LetterTile(text: tile.fogged > 0 ? "?" : Turkish.upper(tile.letter), size: size, face: face, edge: edge, ink: .cini)
+            LetterTile(text: tile.fogged > 0 ? "?" : Turkish.upper(tile.letter), size: size, face: face, edge: edge, ink: tile.locked > 0 ? Color(hex: 0x9A928A) : .cini)
                 .overlay(alignment: .topTrailing) { badge }
                 .opacity(isSelected ? 0.35 : 1)
                 .scaleEffect(isSelected ? 0.88 : 1)
@@ -152,7 +150,7 @@ private struct BattleTile: View {
     }
 
     @ViewBuilder private var badge: some View {
-        if tile.locked > 0 { icon("lock.fill", .cini) } else if tile.burning > 0 { icon("flame.fill", Color(hex: 0xB3240C)) } else if tile.fogged > 0 { icon("cloud.fog.fill", Color(hex: 0x36506A)) }
+        if tile.locked > 0 { icon("lock.fill", .cini) } else if tile.burning > 0 { icon("flame.fill", Color(hex: 0x7D0C10)) } else if tile.fogged > 0 { icon("cloud.fog.fill", Color(hex: 0x2B2625)) }
     }
 
     private func icon(_ name: String, _ color: Color) -> some View {
@@ -176,7 +174,7 @@ private struct HealthBar: View {
             }
             .font(.karo(.footnote)).foregroundColor(.white)
             Bar(fraction: Double(value) / Double(max(1, total)), tint: tint, track: .black.opacity(0.4), height: 14)
-                .overlay(Capsule().strokeBorder(Color.cini, lineWidth: 2))
+                .overlay(Layout.shape(12).strokeBorder(Color.cini, lineWidth: 2))
         }
         .dynamicTypeSize(...DynamicTypeSize.xxLarge)
         .accessibilityElement(children: .ignore)
@@ -198,9 +196,10 @@ private struct BlowText: View {
 
         var body: some View {
             Text("-\(blow.text)")
-                .font(.system(size: blow.isBig ? 58 : 42, weight: .black, design: .rounded))
-                .foregroundColor(blow.onFoe ? .kehribar : Color(hex: 0xFF8F73))
-                .shadow(color: .cini, radius: 0, x: 2, y: 3)
+                .font(.karo(size: blow.isBig ? 58 : 42))
+                .foregroundColor(blow.onFoe ? .white : Color(hex: 0xFF6B6F))
+                .padding(.horizontal, 12)
+                .background(Color.cini, in: Layout.shape(14))
                 .scaleEffect(isUp ? 1 : 0.4)
                 .offset(y: isUp ? -14 : 40)
                 .opacity(isUp ? 0 : 1)
@@ -227,8 +226,8 @@ private struct WisdomMeter: View {
             }
             .padding(.horizontal, 14)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .background(value >= BattleGame.wisdomGoal ? Color(hex: 0x6A2FA0) : .black.opacity(0.28), in: Capsule())
-            .overlay(Capsule().strokeBorder(value >= BattleGame.wisdomGoal ? Color.kehribar : .cini, lineWidth: 2.5))
+            .background(value >= BattleGame.wisdomGoal ? Color(hex: 0x7D0C10) : .white.opacity(0.12), in: Layout.shape(12))
+            .overlay(Layout.shape(12).strokeBorder(value >= BattleGame.wisdomGoal ? Color.kehribar : .cini, lineWidth: 2.5))
         }
         .buttonStyle(CardButtonStyle())
         .allowsHitTesting(isReady)
@@ -251,7 +250,7 @@ private struct WisdomQuestion: View {
             Color.black.opacity(0.6).ignoresSafeArea()
             ScrollView {
                 VStack(spacing: 14) {
-                    Label("Bilgelik Vuruşu", systemImage: "sparkles").font(.karo(.title2)).foregroundColor(.kehribar)
+                    Label("Bilgelik Vuruşu", systemImage: "sparkles").font(.karo(.title2)).foregroundColor(.white)
                     VStack(alignment: .leading, spacing: 6) {
                         Text(question.kind.title).font(.karo(.subheadline)).foregroundColor(.soluk)
                         Text(Spelling.display(question.prompt)).font(.sozluk(.title3).weight(.semibold)).foregroundColor(.murekkep).fixedSize(horizontal: false, vertical: true)
@@ -260,8 +259,8 @@ private struct WisdomQuestion: View {
                     ForEach(Array(question.options.enumerated()), id: \.element) { i, option in
                         let isAnswer = chosen != nil && option == question.answer, isMistake = option == chosen && !isAnswer
                         Button { answer(option) } label: { Text(Spelling.display(option)).multilineTextAlignment(.leading) }
-                            .buttonStyle(DepthButtonStyle(face: isAnswer ? Color(hex: 0x16834A) : isMistake ? Color(hex: 0x7A1F2B) : GameMode.battle.palette.surface,
-                                                          edge: isAnswer ? Color(hex: 0x0C5A31) : isMistake ? Color(hex: 0x3A0A12) : GameMode.battle.palette.surfaceEdge,
+                            .buttonStyle(DepthButtonStyle(face: isAnswer ? Color(hex: 0x1F6B3A) : isMistake ? Color(hex: 0x7A1F2B) : GameMode.battle.palette.surface,
+                                                          edge: isAnswer ? Color(hex: 0x0F3F20) : isMistake ? Color(hex: 0x3A0A12) : GameMode.battle.palette.surfaceEdge,
                                                           text: isAnswer || isMistake ? .white : .murekkep, alignment: .leading))
                             .allowsHitTesting(chosen == nil)
                             .accessibilityIdentifier("bilgelik-sik-\(i)")
@@ -339,7 +338,7 @@ private struct RegionCard: View {
             .accessibilityElement(children: .combine)
             HStack(spacing: 0) {
                 ForEach(Array(stages), id: \.self) { n in
-                    if n > stages.lowerBound { Capsule().fill(n <= next ? Color.kehribar : .cizgi).frame(height: 5) }
+                    if n > stages.lowerBound { Layout.shape(12).fill(n <= next ? Color.kehribar : .cizgi).frame(height: 5) }
                     node(n)
                 }
             }
@@ -353,8 +352,8 @@ private struct RegionCard: View {
         let size: CGFloat = isBoss ? 58 : 48
         return Button { start(n) } label: {
             ZStack {
-                Circle().fill(isCurrent ? Color.kehribar : isDone ? Color(hex: 0x16834A) : Color.cizgi)
-                Circle().strokeBorder(Color.cini, lineWidth: 2.5)
+                Layout.shape(18).fill(isCurrent ? Color.kehribar : isDone ? Color(hex: 0x1F6B3A) : Color.cizgi)
+                Layout.shape(18).strokeBorder(Color.cini, lineWidth: 2.5)
                 if isDone { Image(systemName: "checkmark").font(.headline.weight(.black)).foregroundColor(.white) } else if isBoss {
                     Image(systemName: "crown.fill").font(.headline.weight(.black)).foregroundColor(isCurrent ? .kehribarUstu : .soluk)
                 } else { Text("\(n)").font(.karo(.headline)).foregroundColor(isCurrent ? .kehribarUstu : .soluk) }

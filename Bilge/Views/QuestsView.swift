@@ -9,7 +9,7 @@ struct TabPage<Content: View>: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Text(title).font(.system(.largeTitle, design: .rounded).weight(.black)).foregroundColor(.murekkep).accessibilityAddTraits(.isHeader)
+                Text(title).font(.karo(.largeTitle)).foregroundColor(.zeminUstu).accessibilityAddTraits(.isHeader)
                 content
             }
             .padding(.horizontal, 18)
@@ -45,8 +45,8 @@ struct QuestsView: View {
             .background(GameMode.wheel.palette.gradient, in: Layout.shape(28)).ink(28)
             .entrance(0)
 
-            Text("Başarımlar").font(.karo(.title2)).foregroundColor(.murekkep).padding(.top, 8)
-            Text("\(app.progress.achievements.count) / \(Achievement.all.count) kazanıldı").font(.subheadline.weight(.semibold)).foregroundColor(.soluk).padding(.top, -12)
+            Text("Başarımlar").font(.karo(.title2)).foregroundColor(.zeminUstu).padding(.top, 8)
+            Text("\(app.progress.achievements.count) / \(Achievement.all.count) kazanıldı").font(.subheadline.weight(.semibold)).foregroundColor(.zeminSoluk).padding(.top, -12)
             let columns = Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: typeSize.isAccessibilitySize ? 1 : 2)
             LazyVGrid(columns: columns, spacing: 12) {
                 ForEach(Array(Achievement.all.enumerated()), id: \.element.id) { i, a in medal(a).entrance(min(i, 6)) }
@@ -57,12 +57,12 @@ struct QuestsView: View {
     private func questRow(_ quest: Quest) -> some View {
         HStack(spacing: 12) {
             ZStack {
-                Circle().fill(quest.isDone ? Color.kehribar : .black.opacity(0.22)).frame(width: 40, height: 40)
+                Layout.shape(20).fill(quest.isDone ? Color.kehribar : .white.opacity(0.12)).frame(width: 40, height: 40)
                 Image(systemName: quest.isDone ? "checkmark" : "star.fill").font(.headline.weight(.black)).foregroundColor(quest.isDone ? .kehribarUstu : .white)
             }
             VStack(alignment: .leading, spacing: 6) {
                 Text(quest.title).font(.subheadline.weight(.bold)).foregroundColor(.white)
-                Bar(fraction: Double(quest.progress) / Double(quest.target), tint: .kehribar, track: .black.opacity(0.25))
+                Bar(fraction: Double(quest.progress) / Double(quest.target), tint: .kehribar, track: .white.opacity(0.12))
             }
             VStack(spacing: 0) {
                 Text("\(quest.progress)/\(quest.target)").font(.karo(.subheadline)).monospacedDigit()
@@ -79,8 +79,8 @@ struct QuestsView: View {
         let value = a.progress(in: app.progress)
         return VStack(spacing: 8) {
             ZStack {
-                Circle().fill(isWon ? Color.kehribarAlt : Color.cizgi).offset(y: 4)
-                Circle().fill(isWon ? Color.kehribar : Color.zemin)
+                Layout.shape(20).fill(isWon ? Color.kehribarAlt : Color.cizgi).offset(y: 4)
+                Layout.shape(20).fill(isWon ? Color.kehribar : Color(hex: 0xE9E3D6))
                 Image(systemName: a.symbol).font(.title2.weight(.heavy)).foregroundColor(isWon ? .kehribarUstu : .soluk)
             }
             .frame(width: 62, height: 62)

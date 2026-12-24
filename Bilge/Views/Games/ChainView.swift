@@ -54,7 +54,7 @@ struct ChainView: View {
     private func bubble(_ link: ChainGame.Link) -> some View {
         let next = ChainGame.nextLetter(after: link.word).flatMap { link.word.lastIndex(of: $0) } ?? link.word.startIndex
         let word = Text(Turkish.upper(String(link.word[..<next])))
-            + Text(Turkish.upper(link.word[next])).foregroundColor(link.byPlayer ? Color(hex: 0xB3230C) : .mercan)
+            + Text(Turkish.upper(link.word[next])).foregroundColor(link.byPlayer ? Color(hex: 0xFFD9A0) : .mercan)
             + Text(Turkish.upper(String(link.word[link.word.index(after: next)...])))
         return HStack(alignment: .bottom, spacing: 8) {
             if link.byPlayer { Spacer(minLength: 40) } else { MascotView(size: 40, isStill: true) }
@@ -87,7 +87,7 @@ struct ChainView: View {
                     .accessibilityIdentifier("kelime-alani")
                 Button(action: model.submit) {
                     Image(systemName: "arrow.up").font(.title3.weight(.bold)).foregroundColor(.kehribarUstu)
-                        .frame(width: 52, height: 52).background(Color.kehribar, in: Circle()).background(Circle().fill(Color.kehribarAlt).offset(y: 4))
+                        .frame(width: 52, height: 52).background(Color.kehribar, in: Layout.shape(16)).background(Layout.shape(16).fill(Color.kehribarAlt).offset(y: 4))
                 }
                 .disabled(model.typed.isEmpty || model.isBilgeThinking)
                 .accessibilityLabel("Gönder")
@@ -110,7 +110,7 @@ private struct TypingDots: View {
             HStack(spacing: 6) {
                 ForEach(0..<3, id: \.self) { i in
                     let hop: Double = max(0, Foundation.sin(time * 7 - Double(i) * 0.8))
-                    Circle().fill(Color.soluk).frame(width: 9, height: 9).offset(y: CGFloat(-7 * hop))
+                    Rectangle().fill(Color.soluk).frame(width: 9, height: 9).offset(y: CGFloat(-7 * hop))
                 }
             }
         }

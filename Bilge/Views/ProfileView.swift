@@ -38,10 +38,10 @@ struct ProfileView: View {
 
             let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count: typeSize.isAccessibilitySize ? 1 : 2)
             LazyVGrid(columns: columns, spacing: 12) {
-                tile("flame.fill", "\(app.streak) gün", "Güncel seri", Color(hex: 0xC4412E)).entrance(1)
-                tile("trophy.fill", "\(app.progress.bestStreak) gün", "En uzun seri", Color(hex: 0xB45C08)).entrance(2)
-                tile("text.magnifyingglass", "\(stats.wordsFound)", "Bulunan kelime", Color(hex: 0x0B7D6C)).entrance(3)
-                tile("checkmark.seal.fill", "\(stats.wins) / \(stats.rounds)", "Kazanılan tur", Color(hex: 0x2B67C9)).entrance(4)
+                tile("flame.fill", "\(app.streak) gün", "Güncel seri", Color(hex: 0xC4161C)).entrance(1)
+                tile("trophy.fill", "\(app.progress.bestStreak) gün", "En uzun seri", Color(hex: 0x2B2625)).entrance(2)
+                tile("text.magnifyingglass", "\(stats.wordsFound)", "Bulunan kelime", Color(hex: 0x2B2625)).entrance(3)
+                tile("checkmark.seal.fill", "\(stats.wins) / \(stats.rounds)", "Kazanılan tur", Color(hex: 0x2B2625)).entrance(4)
             }
             if !stats.longestWord.isEmpty {
                 VStack(alignment: .leading, spacing: 10) {
@@ -55,7 +55,7 @@ struct ProfileView: View {
                 .accessibilityLabel("En uzun kelimen \(stats.longestWord)")
             }
 
-            Text("En yüksek puanlar").font(.karo(.title2)).foregroundColor(.murekkep).padding(.top, 8)
+            Text("En yüksek puanlar").font(.karo(.title2)).foregroundColor(.zeminUstu).padding(.top, 8)
             VStack(spacing: 16) {
                 let top = max(1, GameMode.allCases.map { stats.bestScore(of: $0) }.max() ?? 1)
                 ForEach(GameMode.allCases) { mode in
@@ -79,12 +79,12 @@ struct ProfileView: View {
             .panel()
 
             if let bank = app.bank {
-                Text("Sözlüğün").font(.karo(.title2)).foregroundColor(.murekkep).padding(.top, 8)
+                Text("Sözlüğün").font(.karo(.title2)).foregroundColor(.zeminUstu).padding(.top, 8)
                 LazyVGrid(columns: columns, spacing: 12) {
-                    tile("character.book.closed.fill", "\(bank.entries.count)", "Kelime", Color(hex: 0x0B7D6C))
-                    tile("text.alignleft", "\(bank.meanings.count)", "Tanım", Color(hex: 0xC4412E))
-                    tile("quote.bubble.fill", "\(bank.idioms.count)", "Deyim ve atasözü", Color(hex: 0xB45C08))
-                    tile("rectangle.2.swap", "\(bank.synonyms.count + bank.antonyms.count)", "Eş ve zıt çift", Color(hex: 0x7E48BA))
+                    tile("character.book.closed.fill", "\(bank.entries.count)", "Kelime", Color(hex: 0x2B2625))
+                    tile("text.alignleft", "\(bank.meanings.count)", "Tanım", Color(hex: 0xC4161C))
+                    tile("quote.bubble.fill", "\(bank.idioms.count)", "Deyim ve atasözü", Color(hex: 0x2B2625))
+                    tile("rectangle.2.swap", "\(bank.synonyms.count + bank.antonyms.count)", "Eş ve zıt çift", Color(hex: 0xC4161C))
                 }
             }
         }

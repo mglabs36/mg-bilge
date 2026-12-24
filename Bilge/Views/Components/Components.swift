@@ -15,7 +15,7 @@ struct FeatherBadge: View {
         .foregroundColor(.kehribarUstu)
         .padding(.horizontal, 12)
         .padding(.vertical, 7)
-        .background(Color.kehribar, in: Capsule())
+        .background(Color.kehribar, in: Layout.shape(12))
         .scaleEffect(isPopping ? 1.2 : 1)
         .onChange(of: count) { _ in
             withAnimation(.spring(response: 0.2, dampingFraction: 0.4)) { isPopping = true }
@@ -36,10 +36,9 @@ struct Bar: View {
     var body: some View {
         GeometryReader { geo in
             let filled = geo.size.width * CGFloat(max(0, min(1, fraction)))
-            Capsule().fill(track)
+            Rectangle().fill(track)
                 .overlay(alignment: .leading) {
-                    Capsule().fill(tint)
-                        .overlay(alignment: .top) { Capsule().fill(.white.opacity(0.3)).frame(height: 3).padding(.horizontal, 5).padding(.top, 2) }
+                    Rectangle().fill(tint)
                         .frame(width: fraction > 0 ? max(height, filled) : 0)
                 }
         }
@@ -63,7 +62,7 @@ struct LevelRing: View {
                 .stroke(Color.kehribar, style: StrokeStyle(lineWidth: size * 0.11, lineCap: .round))
                 .rotationEffect(.degrees(-90))
                 .animation(.spring(response: 0.8, dampingFraction: 0.8), value: level.fraction)
-            Text("\(level.number)").font(.system(size: size * 0.42, weight: .heavy, design: .rounded)).foregroundColor(text)
+            Text("\(level.number)").font(.karo(size: size * 0.42)).foregroundColor(text)
         }
         .frame(width: size, height: size)
         .accessibilityElement(children: .ignore)
@@ -93,7 +92,7 @@ struct TimerBar: View {
     @ObservedObject var timer: RoundTimer
 
     var body: some View {
-        Bar(fraction: timer.fraction, tint: timer.fraction < 0.25 ? Color(hex: 0xFF8F73) : .kehribar, track: .black.opacity(0.25), height: 12)
+        Bar(fraction: timer.fraction, tint: timer.fraction < 0.25 ? Color(hex: 0xE8383E) : .kehribar, track: .white.opacity(0.12), height: 12)
             .accessibilityElement()
             .accessibilityHidden(false)
             .accessibilityLabel("Kalan süre")
@@ -115,10 +114,11 @@ struct ToastView: View {
     var body: some View {
         Label(toast.text, systemImage: symbol)
             .font(.subheadline.weight(.bold))
-            .foregroundColor(.zemin)
+            .foregroundColor(.white)
             .padding(.horizontal, 18)
             .padding(.vertical, 13)
-            .background(Color.murekkep, in: Layout.shape(16))
+            .background(Color.cini, in: Layout.shape(16))
+            .overlay(Layout.shape(16).strokeBorder(Color.kehribar, lineWidth: 2))
             .padding(.horizontal, 20)
             .accessibilityIdentifier("bildirim")
     }
@@ -153,7 +153,7 @@ struct StartPanel<Options: View>: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 0) {
-                MascotView(size: 150).padding(.bottom, -14).zIndex(1).entrance(0)
+                MascotView(size: 170).padding(.bottom, -14).zIndex(1).entrance(0)
                 VStack(alignment: .leading, spacing: 22) {
                     RulesList(mode: mode)
                     options
@@ -183,7 +183,7 @@ struct RulesList: View {
         VStack(alignment: .leading, spacing: 14) {
             ForEach(mode.rules, id: \.self) { rule in
                 HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    Image(systemName: "sparkle").font(.footnote.weight(.black)).foregroundColor(.kehribarAlt).accessibilityHidden(true)
+                    Rectangle().fill(Color.kehribar).frame(width: 5, height: 16).accessibilityHidden(true)
                     Text(rule).font(.body).foregroundColor(.murekkep).fixedSize(horizontal: false, vertical: true)
                 }
             }
@@ -191,7 +191,7 @@ struct RulesList: View {
     }
 }
 
-/// Yan yana karolardan seçim; seçilen altın olur.
+/// Yan yana karolardan seçim; seçilen kızıl olur.
 struct ChoiceRow<Value: Hashable>: View {
     let title: String
     let choices: [(value: Value, label: String)]

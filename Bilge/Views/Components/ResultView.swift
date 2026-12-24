@@ -21,7 +21,7 @@ struct ResultView: View {
     private var headline: String {
         if reward.leveledUp { return "Seviye \(reward.levelAfter)!" }
         if reward.perfect { return "Kusursuz!" }
-        return reward.won ? "Harika!" : "Bir daha dene"
+        return reward.won ? "Zafer!" : "Bu tur düştün"
     }
 
     var body: some View {
@@ -29,14 +29,14 @@ struct ResultView: View {
             VStack(spacing: 18) {
                 VStack(spacing: 2) {
                     MascotView(mood: reward.won ? .happy : .sad, size: 190).padding(.top, 20)
-                    Text(headline).font(.system(size: 38, weight: .black, design: .rounded)).foregroundColor(.white)
+                    Text(headline).font(.karo(size: 38)).foregroundColor(.white)
                         .lineLimit(1).minimumScaleFactor(0.6)
                     if let note { Text(note).font(.karo(.title3)).foregroundColor(.white.opacity(0.92)).accessibilityIdentifier("cevap") }
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        CountingText(value: shownPoints, prefix: "+").font(.system(size: 54, weight: .black, design: .rounded))
+                        CountingText(value: shownPoints, prefix: "+").font(.karo(size: 54))
                         Text(reward.isBestScore ? "puan, yeni rekor" : "puan").font(.karo(.title3))
                     }
-                    .foregroundColor(.kehribar)
+                    .foregroundColor(.white)
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel("\(reward.xp) puan kazandın")
                     .accessibilityIdentifier("sonuc-puan")

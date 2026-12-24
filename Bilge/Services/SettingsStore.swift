@@ -47,7 +47,7 @@ final class SettingsStore: ObservableObject {
         self.defaults = defaults
         self.feedback = feedback
         defaults.register(defaults: [Key.sound: true, Key.haptics: true, Key.timed: true, Key.reminderMinutes: 20 * 60])
-        theme = ThemeChoice(rawValue: defaults.string(forKey: Key.theme) ?? "") ?? .system
+        theme = ThemeChoice(rawValue: defaults.string(forKey: Key.theme) ?? "") ?? .dark
         sound = defaults.bool(forKey: Key.sound)
         haptics = defaults.bool(forKey: Key.haptics)
         timed = defaults.bool(forKey: Key.timed)

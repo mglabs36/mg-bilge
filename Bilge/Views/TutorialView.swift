@@ -20,7 +20,7 @@ struct TutorialView: View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
                 ForEach(Step.allCases, id: \.self) { s in
-                    Capsule().fill(s.rawValue <= step.rawValue ? Color.kehribar : .white.opacity(0.25)).frame(height: 7)
+                    Layout.shape(12).fill(s.rawValue <= step.rawValue ? Color.kehribar : .white.opacity(0.25)).frame(height: 7)
                 }
                 Button("Geç", action: finish).font(.karo(.subheadline)).foregroundColor(.white).frame(minWidth: 56, minHeight: 44)
                     .accessibilityIdentifier("egitim-gec")
@@ -40,12 +40,11 @@ struct TutorialView: View {
                 .readableWidth()
                 .accessibilityIdentifier("egitim-devam")
         }
-        .background(Backdrop(palette: palette))
+        .background(Backdrop())
         .animation(.spring(response: 0.45, dampingFraction: 0.82), value: step)
         .animation(.spring(response: 0.4, dampingFraction: 0.65), value: isSolved)
     }
 
-    private var palette: Palette { step == .marks ? GameMode.hidden.palette : step == .modes ? GameMode.match.palette : GameMode.wheel.palette }
     private var canContinue: Bool { isSolved || step == .welcome || step == .modes }
 
     private func next() {
@@ -74,7 +73,7 @@ struct TutorialView: View {
 
     private func title(_ text: String, _ detail: String) -> some View {
         VStack(spacing: 10) {
-            Text(text).font(.system(.largeTitle, design: .rounded).weight(.black)).accessibilityAddTraits(.isHeader)
+            Text(text).font(.karo(.largeTitle)).accessibilityAddTraits(.isHeader)
             Text(detail).font(.title3.weight(.medium)).opacity(0.95)
         }
         .foregroundColor(.white)
@@ -146,8 +145,8 @@ struct TutorialView: View {
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.black.opacity(0.22), in: Layout.shape())
-            Text(isSolved ? "Aynen öyle. Gizli kelime KİTAP'tı." : wrongAnswer ? "Tam değil. Sarı karonun anlamına bir daha bak." : "Peki A harfi kelimenin neresinde?")
+            .background(.white.opacity(0.12), in: Layout.shape())
+            Text(isSolved ? "Aynen öyle. Gizli kelime KİTAP'tı." : wrongAnswer ? "Tam değil. Turuncu karonun anlamına bir daha bak." : "Peki A harfi kelimenin neresinde?")
                 .font(.karo(.headline)).foregroundColor(.white).multilineTextAlignment(.center)
             if !isSolved {
                 VStack(spacing: 10) {
@@ -168,7 +167,7 @@ struct TutorialView: View {
     }
 
     private func choice(_ text: String, id: String, action: @escaping () -> Void) -> some View {
-        Button(text, action: action).buttonStyle(DepthButtonStyle(face: Color(hex: 0xFFFBF0), edge: Color(hex: 0xC9D6F2), text: Color(hex: 0x14224F)))
+        Button(text, action: action).buttonStyle(DepthButtonStyle(face: Color(hex: 0xE9E3D6), edge: Color(hex: 0x8E8678), text: Color(hex: 0x14100F)))
             .accessibilityIdentifier("egitim-\(id)")
     }
 
@@ -186,7 +185,7 @@ struct TutorialView: View {
             Button(action: solve) {
                 Label(isSolved ? "Harfler açıldı" : "İpucu", systemImage: "lightbulb.fill").font(.karo(.title3))
             }
-            .buttonStyle(DepthButtonStyle(face: Color(hex: 0xFFFBF0), edge: Color(hex: 0xD9C7A0), text: Color(hex: 0x0B3130)))
+            .buttonStyle(DepthButtonStyle(face: Color(hex: 0xE9E3D6), edge: Color(hex: 0x8E8678), text: Color(hex: 0x14100F)))
             .frame(maxWidth: 240)
             .accessibilityIdentifier("egitim-ipucu")
             VStack(alignment: .leading, spacing: 14) {
@@ -196,7 +195,7 @@ struct TutorialView: View {
             }
             .padding(18)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .background(.black.opacity(0.22), in: Layout.shape())
+            .background(.white.opacity(0.12), in: Layout.shape())
         }
         .padding(.top, 12)
     }
@@ -223,7 +222,7 @@ struct TutorialView: View {
                     Spacer(minLength: 0)
                 }
                 .padding(12)
-                .background(.black.opacity(0.22), in: Layout.shape())
+                .background(.white.opacity(0.12), in: Layout.shape())
                 .accessibilityElement(children: .combine)
                 .entrance(i)
             }

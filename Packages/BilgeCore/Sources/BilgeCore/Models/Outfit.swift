@@ -1,12 +1,12 @@
-/// Tüyle açılan kuşam: kahramanın renkleri.
+/// Tüyle açılan kuşam: kahramanın ve güneşin vurgu rengi.
 public struct Outfit: Identifiable, Equatable, Sendable {
     public let id: String
     public let title: String
     public let price: Int
 
     public static let all = [
-        Outfit(id: "bozkir", title: "Bozkır", price: 0), Outfit(id: "orman", title: "Orman", price: 120),
-        Outfit(id: "gece", title: "Gece", price: 180), Outfit(id: "ates", title: "Ateş", price: 260),
+        Outfit(id: "bozkir", title: "Kızıl", price: 0), Outfit(id: "orman", title: "Zümrüt", price: 120),
+        Outfit(id: "gece", title: "Gece", price: 180), Outfit(id: "ates", title: "Kor", price: 260),
         Outfit(id: "buz", title: "Buz", price: 350), Outfit(id: "altin", title: "Kağan", price: 600)
     ]
 }

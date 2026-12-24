@@ -55,16 +55,16 @@ struct SettingsView: View {
                 ChoiceRow(title: "Tema", choices: ThemeChoice.allCases.map { ($0, $0.title) }, selection: $settings.theme).panel()
 
                 VStack(spacing: 14) {
-                    toggle("Ses efektleri", "speaker.wave.2.fill", Color(hex: 0x2B67C9), $settings.sound)
-                    toggle("Titreşim", "iphone.radiowaves.left.and.right", Color(hex: 0xB45C08), $settings.haptics)
-                    toggle("Süre sınırı", "timer", Color(hex: 0xC4412E), $settings.timed)
+                    toggle("Ses efektleri", "speaker.wave.2.fill", Color(hex: 0x2B2625), $settings.sound)
+                    toggle("Titreşim", "iphone.radiowaves.left.and.right", Color(hex: 0x2B2625), $settings.haptics)
+                    toggle("Süre sınırı", "timer", Color(hex: 0xC4161C), $settings.timed)
                     Text("Süre sınırı kapalıyken Bilgi Turu, Şimşek Turu ve Kelime Zinciri süresiz oynanır.")
                         .font(.footnote).foregroundColor(.soluk).frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .panel()
 
                 VStack(spacing: 14) {
-                    Toggle(isOn: Binding(get: { settings.reminder }, set: setReminder)) { row("Günlük hatırlatma", "bell.fill", Color(hex: 0x7E48BA)) }.tint(.ana)
+                    Toggle(isOn: Binding(get: { settings.reminder }, set: setReminder)) { row("Günlük hatırlatma", "bell.fill", Color(hex: 0xC4161C)) }.tint(.ana)
                         .accessibilityIdentifier("hatirlatma")
                     if settings.reminder {
                         DatePicker("Saat", selection: reminderTime, displayedComponents: .hourAndMinute).font(.body.weight(.semibold)).foregroundColor(.murekkep)
@@ -74,10 +74,10 @@ struct SettingsView: View {
 
                 VStack(spacing: 14) {
                     if let backup {
-                        ShareLink(item: backup) { row("Yedek al", "square.and.arrow.up.fill", Color(hex: 0x0B7D6C)) }.buttonStyle(CardButtonStyle()).accessibilityIdentifier("yedek-al")
+                        ShareLink(item: backup) { row("Yedek al", "square.and.arrow.up.fill", Color(hex: 0x2B2625)) }.buttonStyle(CardButtonStyle()).accessibilityIdentifier("yedek-al")
                     }
                     Divider()
-                    Button { isImporting = true } label: { row("Yedekten yükle", "square.and.arrow.down.fill", Color(hex: 0x2B67C9)) }.buttonStyle(CardButtonStyle())
+                    Button { isImporting = true } label: { row("Yedekten yükle", "square.and.arrow.down.fill", Color(hex: 0x2B2625)) }.buttonStyle(CardButtonStyle())
                     Text("Yedek dosyasını Dosyalar'a ya da kendine gönderebilirsin. Yükleyince şu anki ilerlemenin yerine geçer.")
                         .font(.footnote).foregroundColor(.soluk).frame(maxWidth: .infinity, alignment: .leading)
                 }
@@ -88,12 +88,12 @@ struct SettingsView: View {
                 }
 
                 VStack(spacing: 14) {
-                    Button { withAnimation { settings.tutorialDone = false } } label: { row("Nasıl oynanır?", "graduationcap.fill", Color(hex: 0x2B67C9)) }
+                    Button { withAnimation { settings.tutorialDone = false } } label: { row("Nasıl oynanır?", "graduationcap.fill", Color(hex: 0x2B2625)) }
                         .buttonStyle(CardButtonStyle())
                         .accessibilityIdentifier("egitim-ac")
                     Divider()
                     NavigationLink { AboutView() } label: {
-                        HStack { row("Hakkında", "info", Color(hex: 0x0B7D6C)); Image(systemName: "chevron.right").foregroundColor(.soluk) }
+                        HStack { row("Hakkında", "info", Color(hex: 0x2B2625)); Image(systemName: "chevron.right").foregroundColor(.soluk) }
                     }
                     .buttonStyle(CardButtonStyle())
                     Divider()
@@ -161,14 +161,15 @@ struct AboutView: View {
             VStack(spacing: 18) {
                 Image("BilgeIkon").resizable().frame(width: 120, height: 120).clipShape(Layout.shape(27)).accessibilityHidden(true)
                 VStack(spacing: 2) {
-                    Text("Bilge").font(.system(.largeTitle, design: .rounded).weight(.black)).foregroundColor(.murekkep)
-                    Text("Sürüm \(AppEnvironment.appVersion)").foregroundColor(.soluk)
-                    Text("MGLabs by Mahsun").fontWeight(.semibold).foregroundColor(.soluk)
+                    Text("Bilge").font(.karo(.largeTitle)).foregroundColor(.zeminUstu)
+                    Text("Sürüm \(AppEnvironment.appVersion)").foregroundColor(.zeminSoluk)
+                    Text("MGLabs by Mahsun").fontWeight(.semibold).foregroundColor(.zeminSoluk)
                 }
                 VStack(alignment: .leading, spacing: 12) {
                     Text("Kelime kaynakları").font(.karo(.headline))
                     Text("Kelime listesi ve türleri: Zemberek NLP, Ahmet A. Akın ve Mehmet D. Akın (Apache 2.0).")
                     Text("Zorluk seviyeleri: FrequencyWords, Hermit Dave; OpenSubtitles 2018 verisi (CC BY-SA 4.0). Bilge için süzülüp üç seviyeye ayrıldı.")
+                    Text("Başlık yazısı: Anton, Vernon Adams (SIL Open Font License 1.1).")
                     Text("Tanımlar, deyim ve atasözü açıklamaları Bilge için yazıldı.")
                 }
                 .font(.subheadline)

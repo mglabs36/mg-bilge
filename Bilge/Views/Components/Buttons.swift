@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Kalınlığı olan, basınca çöken karo. Bütün düğmelerin ve harflerin ortak gövdesi.
+/// Kalınlığı olan, basınca çöken plaka. Bütün düğmelerin ve harflerin ortak gövdesi.
 struct DepthButtonStyle: ButtonStyle {
     var face: Color = .kehribar
     var edge: Color = .kehribarAlt
@@ -9,7 +9,7 @@ struct DepthButtonStyle: ButtonStyle {
     var minHeight: CGFloat = 54
     var alignment: Alignment = .center
 
-    private static let depth: CGFloat = 5
+    private static let depth: CGFloat = 4
 
     func makeBody(configuration: Configuration) -> some View {
         let shape = Layout.shape(corner)
@@ -20,7 +20,7 @@ struct DepthButtonStyle: ButtonStyle {
             .padding(.horizontal, 16)
             .padding(.vertical, 10)
             .frame(maxWidth: .infinity, minHeight: minHeight, alignment: alignment)
-            .background(DepthFace(shape: shape, color: face))
+            .background(shape.fill(face).overlay(shape.strokeBorder(Color.cini, lineWidth: Layout.line)))
             .offset(y: isDown ? Self.depth - 1 : 0)
             .background(shape.fill(edge).overlay(shape.strokeBorder(Color.cini, lineWidth: Layout.line)).offset(y: Self.depth))
             .padding(.bottom, Self.depth)
@@ -28,19 +28,7 @@ struct DepthButtonStyle: ButtonStyle {
     }
 }
 
-/// Üstünde ışık şeridi olan, mürekkep çizgili yüz.
-private struct DepthFace: View {
-    let shape: RoundedRectangle
-    let color: Color
-
-    var body: some View {
-        shape.fill(color)
-            .overlay(alignment: .top) { Capsule().fill(.white.opacity(0.35)).frame(height: 4).padding(.horizontal, 14).padding(.top, 6) }
-            .overlay(shape.strokeBorder(Color.cini, lineWidth: Layout.line))
-    }
-}
-
-/// Ana eylem: altın karo. Kapalıyken rengini yitirir.
+/// Ana eylem: kızıl plaka. Kapalıyken rengini yitirir.
 struct PrimaryButtonStyle: ButtonStyle {
     @Environment(\.isEnabled) private var isEnabled
 
@@ -50,7 +38,7 @@ struct PrimaryButtonStyle: ButtonStyle {
     }
 }
 
-/// İkincil eylem: fildişi karo.
+/// İkincil eylem: kemik rengi plaka.
 struct SecondaryButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         DepthButtonStyle(face: .yuzey, edge: .cizgi, text: .murekkep).makeBody(configuration: configuration)

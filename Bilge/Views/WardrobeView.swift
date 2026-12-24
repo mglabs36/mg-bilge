@@ -32,7 +32,7 @@ struct WardrobeView: View {
                 .readableWidth()
             }
         }
-        .background(Backdrop(palette: GameMode.match.palette))
+        .background(Backdrop())
         .toasts()
     }
 

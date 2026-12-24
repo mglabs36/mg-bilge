@@ -36,7 +36,7 @@ struct GameScaffold<Content: View>: View {
                 content.frame(maxWidth: .infinity, maxHeight: .infinity).allowsHitTesting(reward == nil)
             }
         }
-        .background(Backdrop(palette: mode.palette))
+        .background(Backdrop())
         .overlay { if shownReward?.won == true { Confetti().ignoresSafeArea() } }
         .toasts()
         .task(id: reward) {

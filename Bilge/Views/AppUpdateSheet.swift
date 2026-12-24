@@ -15,8 +15,8 @@ struct AppUpdateSheet: View {
                 VStack(spacing: 18) {
                     MascotView(mood: .happy, size: 170).padding(.top, 24)
                     VStack(spacing: 4) {
-                        Text("Yeni sürüm hazır").font(.system(.largeTitle, design: .rounded).weight(.black))
-                        Text("\(AppEnvironment.appVersion) → \(release.version)").font(.karo(.title3)).monospacedDigit().foregroundColor(.kehribar)
+                        Text("Yeni sürüm hazır").font(.karo(.largeTitle))
+                        Text("\(AppEnvironment.appVersion) → \(release.version)").font(.karo(.title3)).monospacedDigit().foregroundColor(.white.opacity(0.85))
                             .accessibilityLabel("\(AppEnvironment.appVersion) sürümünden \(release.version) sürümüne")
                     }
                     .foregroundColor(.white)
@@ -45,7 +45,7 @@ struct AppUpdateSheet: View {
             .padding(.horizontal, 20)
             .readableWidth()
         }
-        .background(Backdrop(palette: GameMode.wheel.palette))
+        .background(Backdrop())
     }
 
     private func install() {

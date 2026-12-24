@@ -29,7 +29,7 @@ struct LetterWheel: View {
                 Circle().fill(.white.opacity(0.14)).overlay(Circle().strokeBorder(.white.opacity(0.22), lineWidth: 2))
                     .frame(width: side, height: side).position(center)
                 path(center: center, radius: radius)
-                    .stroke(Color.kehribar, style: StrokeStyle(lineWidth: 11, lineCap: .round, lineJoin: .round))
+                    .stroke(Color.kehribar, style: StrokeStyle(lineWidth: 11, lineCap: .square, lineJoin: .miter))
                 ForEach(Array(order.enumerated()), id: \.element) { slot, index in
                     letter(index, size: tile).position(point(slot, center: center, radius: radius))
                 }
@@ -52,11 +52,11 @@ struct LetterWheel: View {
     private func letter(_ index: Int, size: CGFloat) -> some View {
         let isSelected = selection.contains(index)
         return Text(Turkish.upper(letters[index]))
-            .font(.system(size: size * 0.54, weight: .black, design: .rounded))
-            .foregroundColor(isSelected ? .kehribarUstu : Color(hex: 0x0B3130))
+            .font(.karo(size: size * 0.54))
+            .foregroundColor(isSelected ? .kehribarUstu : Color(hex: 0x14100F))
             .frame(width: size, height: size)
-            .background(isSelected ? Color.kehribar : Color(hex: 0xFFFBF0), in: Circle())
-            .background(Circle().fill(isSelected ? Color.kehribarAlt : Color(hex: 0xD9C7A0)).offset(y: 5))
+            .background(isSelected ? Color.kehribar : Color(hex: 0xE9E3D6), in: Layout.shape(size * 0.4))
+            .background(Layout.shape(size * 0.4).fill(isSelected ? Color.kehribarAlt : Color(hex: 0x8E8678)).offset(y: 5))
             .scaleEffect(isSelected ? 1.14 : 1)
             .animation(.spring(response: 0.25, dampingFraction: 0.5), value: isSelected)
             .accessibilityElement(children: .ignore)

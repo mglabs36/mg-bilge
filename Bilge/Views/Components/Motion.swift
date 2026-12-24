@@ -61,91 +61,41 @@ struct CountingText: View, Animatable {
     var body: some View { Text("\(prefix)\(Int(value.rounded()))").monospacedDigit() }
 }
 
-/// Sahne arka planı: renk geçişi, güneş ışınları, yükselen harfler ve ufukta mürekkep çizgili tepeler.
+/// Oyunların arkasındaki gece: sönük güneş, kara tepeler ve yükselen korlar.
 struct Backdrop: View {
-    let palette: Palette
-    var showsHills = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @Environment(\.colorScheme) private var scheme
-
-    private static let letters = Array("BİLGEÇÖŞĞÜKTRAMN").map(String.init)
 
     var body: some View {
         ZStack {
-            palette.gradient
-            RadialGradient(colors: [.white.opacity(0.2), .clear], center: UnitPoint(x: 0.5, y: 0.08), startRadius: 0, endRadius: 420)
+            LinearGradient(colors: [Color(hex: 0x1C1817), Color(hex: 0x0B0A0A)], startPoint: .top, endPoint: .bottom)
             TimelineView(.animation(minimumInterval: FrameRate.interval(20), paused: reduceMotion)) { timeline in
-                Canvas { context, size in
-                    draw(in: context, size: size, time: timeline.date.timeIntervalSinceReferenceDate)
-                }
+                Canvas { context, size in draw(in: context, size: size, time: timeline.date.timeIntervalSinceReferenceDate) }
             }
-            if scheme == .dark { Color.black.opacity(0.28) }
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)
     }
 
     private func draw(in context: GraphicsContext, size: CGSize, time: Double) {
-        rays(in: context, size: size, time: time)
-        letters(in: context, size: size, time: time)
-        if showsHills { hills(in: context, size: size) }
-    }
-
-    private func rays(in context: GraphicsContext, size: CGSize, time: Double) {
-        var layer = context
-        layer.translateBy(x: size.width / 2, y: size.height * 0.2)
-        layer.rotate(by: .degrees(time * 2))
-        let reach = max(size.width, size.height) * 1.2
-        for i in 0..<12 {
-            var ray = layer
-            ray.rotate(by: .degrees(Double(i) * 30))
-            let shape = Path { p in
-                p.move(to: .zero)
-                p.addLine(to: CGPoint(x: -reach * 0.13, y: -reach))
-                p.addLine(to: CGPoint(x: reach * 0.13, y: -reach))
+        let w = size.width, h = size.height
+        SunDisc.draw(in: context, center: CGPoint(x: w / 2, y: h * 0.4), radius: min(w * 0.62, 420), color: Color(hex: 0x3A0E10))
+        for (points, color) in [([(-0.02, 0.8), (0.16, 0.7), (0.3, 0.79), (0.5, 0.75), (0.7, 0.82), (0.88, 0.69), (1.02, 0.77)], Color(hex: 0x191514)),
+                                ([(-0.02, 0.88), (0.22, 0.84), (0.46, 0.9), (0.66, 0.83), (1.02, 0.89)], Color(hex: 0x0B0A0A))] as [([(CGFloat, CGFloat)], Color)] {
+            let ridge = Path { p in
+                p.move(to: CGPoint(x: -5, y: h + 5))
+                for (x, y) in points { p.addLine(to: CGPoint(x: x * w, y: y * h)) }
+                p.addLine(to: CGPoint(x: w + 5, y: h + 5))
                 p.closeSubpath()
             }
-            ray.fill(shape, with: .color(.white.opacity(0.055)))
+            context.fill(ridge, with: .color(color))
         }
-    }
-
-    private func hills(in context: GraphicsContext, size: CGSize) {
-        let w = size.width, h = size.height
-        let far = Path { p in
-            p.move(to: CGPoint(x: -10, y: h * 0.9))
-            p.addQuadCurve(to: CGPoint(x: w * 0.45, y: h * 0.9), control: CGPoint(x: w * 0.2, y: h * 0.8))
-            p.addQuadCurve(to: CGPoint(x: w + 10, y: h * 0.88), control: CGPoint(x: w * 0.75, y: h * 0.82))
-            p.addLine(to: CGPoint(x: w + 10, y: h + 10))
-            p.addLine(to: CGPoint(x: -10, y: h + 10))
-            p.closeSubpath()
-        }
-        let near = Path { p in
-            p.move(to: CGPoint(x: -10, y: h * 0.95))
-            p.addQuadCurve(to: CGPoint(x: w + 10, y: h * 0.96), control: CGPoint(x: w * 0.55, y: h * 0.88))
-            p.addLine(to: CGPoint(x: w + 10, y: h + 10))
-            p.addLine(to: CGPoint(x: -10, y: h + 10))
-            p.closeSubpath()
-        }
-        for (path, shade) in [(far, 0.35), (near, 0.75)] {
-            context.fill(path, with: .color(palette.depth.opacity(shade)))
-            context.stroke(path, with: .color(Color.cini.opacity(0.55)), lineWidth: 3)
-        }
-    }
-
-    private func letters(in context: GraphicsContext, size: CGSize, time: Double) {
-        for (i, letter) in Self.letters.enumerated() {
+        for i in 0..<22 {
             let seed = Double(i)
-            let speed = 0.008 + (seed * 0.37).truncatingRemainder(dividingBy: 1) * 0.012
-            let travel = (seed * 0.618 + time * speed).truncatingRemainder(dividingBy: 1)
-            let sway: Double = Foundation.sin(time * 0.4 + seed) * 12
-            let x = (seed * 0.7549 + 0.1).truncatingRemainder(dividingBy: 1) * Double(size.width) + sway
-            let y = (1.1 - travel * 1.2) * Double(size.height)
-            var layer = context
-            layer.opacity = 0.09
-            layer.translateBy(x: CGFloat(x), y: CGFloat(y))
-            layer.rotate(by: .degrees(Foundation.sin(time * 0.25 + seed * 2) * 22))
-            let fontSize = CGFloat(34 + (i * 17) % 44)
-            layer.draw(Text(letter).font(.system(size: fontSize, weight: .black, design: .rounded)).foregroundColor(.white), at: .zero)
+            let travel = (seed * 0.618 + time * (0.012 + (seed * 0.37).truncatingRemainder(dividingBy: 1) * 0.02)).truncatingRemainder(dividingBy: 1)
+            let drift: Double = Foundation.sin(time * 0.6 + seed) * 10
+            let x = (seed * 0.7549 + 0.1).truncatingRemainder(dividingBy: 1) * Double(w) + drift
+            let side = 2 + seed.truncatingRemainder(dividingBy: 3)
+            context.fill(Path(CGRect(x: x, y: (1 - travel) * Double(h), width: side, height: side)), with: .color(Color(hex: 0xE8383E).opacity(0.7 * (1 - travel))))
         }
     }
 }
@@ -156,7 +106,7 @@ struct Confetti: View {
     @State private var start = Date()
 
     private static let duration = 3.6
-    private static let colors: [Color] = [.kehribar, .white, Color(hex: 0x3AD6B7), Color(hex: 0xFF8F73), Color(hex: 0x8AB4FF)]
+    private static let colors: [Color] = [.kehribar, .white, Color(hex: 0xD9D2C3), Color(hex: 0xE8383E), Color(hex: 0x8E8678)]
     private static let letters = Array("ABCÇDEĞIİLÖŞÜ").map(String.init)
 
     var body: some View {
@@ -188,7 +138,7 @@ struct Confetti: View {
             layer.rotate(by: .degrees(time * (120 + r2 * 260) * (i % 2 == 0 ? 1 : -1)))
             let color = Self.colors[i % Self.colors.count]
             if i % 4 == 0 {
-                layer.draw(Text(Self.letters[i % Self.letters.count]).font(.system(size: 22, weight: .black, design: .rounded)).foregroundColor(color), at: .zero)
+                layer.draw(Text(Self.letters[i % Self.letters.count]).font(.karo(size: 22)).foregroundColor(color), at: .zero)
             } else {
                 let flip: Double = abs(Foundation.cos(time * 5 + seed))
                 let rect = CGRect(x: -5, y: -7 * CGFloat(flip), width: 10, height: max(2, 14 * CGFloat(flip)))

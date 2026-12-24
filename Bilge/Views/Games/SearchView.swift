@@ -52,8 +52,8 @@ struct SearchView: View {
                     .foregroundColor(color == nil ? .white : .cini)
                     .padding(.horizontal, 6)
                     .frame(maxWidth: .infinity, minHeight: 34)
-                    .background(color ?? .black.opacity(0.3), in: Capsule())
-                    .overlay(Capsule().strokeBorder(Color.cini, lineWidth: 2))
+                    .background(color ?? .white.opacity(0.12), in: Layout.shape(12))
+                    .overlay(Layout.shape(12).strokeBorder(Color.cini, lineWidth: 2))
                     .accessibilityLabel(word)
                     .accessibilityValue(color == nil ? "" : "bulundu")
                     .accessibilityIdentifier("av-\(word)")
@@ -73,7 +73,7 @@ private struct LetterGrid: View {
     /// Dokunarak seçimde bekleyen ilk harf.
     @State private var anchor: SearchGame.Cell?
 
-    private static let colors: [UInt32] = [0xFFC94D, 0x7FD8C8, 0xFF9E80, 0xB9A3F5, 0x9BD770, 0x8EC5FF]
+    private static let colors: [UInt32] = [0xE5767A, 0xD9A54A, 0xA9B58C, 0xC9A48B, 0x9FB3BD, 0xBFA6C4]
 
     static func color(of word: String, in game: SearchGame) -> Color {
         Color(hex: colors[(game.words.firstIndex(of: word) ?? 0) % colors.count])
@@ -83,16 +83,16 @@ private struct LetterGrid: View {
         GeometryReader { geo in
             let cell = geo.size.width / CGFloat(SearchGame.size)
             ZStack(alignment: .topLeading) {
-                Layout.shape(22).fill(Color(hex: 0xFFF6DF))
+                Layout.shape(22).fill(Color(hex: 0xE9E3D6))
                 ForEach(game.words.filter { game.found[$0] != nil }, id: \.self) { word in
                     if let cells = game.found[word] { stroke(cells, cell).fill(Self.color(of: word, in: game)).transition(.opacity) }
                 }
-                if let start { stroke(SearchGame.line(from: start, to: end ?? start), cell).fill(Color.kehribar.opacity(0.75)) }
+                if let start { stroke(SearchGame.line(from: start, to: end ?? start), cell).fill(Color.kehribar.opacity(0.45)) }
                 if let anchor { stroke([anchor], cell).stroke(Color.cini, lineWidth: 3) }
                 ForEach(0..<SearchGame.size, id: \.self) { row in
                     ForEach(0..<SearchGame.size, id: \.self) { column in
                         Text(Turkish.upper(game.grid[row][column]))
-                            .font(.system(size: cell * 0.56, weight: .heavy, design: .rounded)).foregroundColor(.cini)
+                            .font(.karo(size: cell * 0.56)).foregroundColor(.cini)
                             .frame(width: cell, height: cell)
                             .offset(x: CGFloat(column) * cell, y: CGFloat(row) * cell)
                             .accessibilityAddTraits(.isButton)
@@ -118,7 +118,7 @@ private struct LetterGrid: View {
         }
         .aspectRatio(1, contentMode: .fit)
         .ink(22)
-        .background(Layout.shape(22).fill(GameMode.search.palette.depth).offset(y: 6))
+        .background(Layout.shape(22).fill(Color(hex: 0x8E8678)).offset(y: 6))
         .animation(.easeOut(duration: 0.25), value: game.found.count)
     }
 
@@ -133,15 +133,15 @@ private struct LetterGrid: View {
         return SearchGame.Cell(clamp(point.y), clamp(point.x))
     }
 
-    /// Hücrelerin üstünden geçen yuvarlak uçlu bant.
+    /// Hücrelerin üstünden geçen bant.
     private func stroke(_ cells: [SearchGame.Cell], _ cell: CGFloat) -> Path {
         func center(_ c: SearchGame.Cell) -> CGPoint { CGPoint(x: (CGFloat(c.column) + 0.5) * cell, y: (CGFloat(c.row) + 0.5) * cell) }
         guard let first = cells.first, let last = cells.last else { return Path() }
         var line = Path()
         line.move(to: center(first))
         let to = center(last)
-        // Tek hücrede de yuvarlak görünsün.
+        // Tek hücrede de görünsün.
         line.addLine(to: first == last ? CGPoint(x: to.x + 0.1, y: to.y) : to)
-        return line.strokedPath(StrokeStyle(lineWidth: cell * 0.82, lineCap: .round))
+        return line.strokedPath(StrokeStyle(lineWidth: cell * 0.84, lineCap: .square))
     }
 }

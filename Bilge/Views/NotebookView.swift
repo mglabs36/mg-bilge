@@ -24,9 +24,9 @@ struct NotebookView: View {
         ScrollView {
             VStack(spacing: 14) {
                 MascotView(size: 180)
-                Text("Defterin henüz boş").font(.karo(.title2)).foregroundColor(.murekkep)
+                Text("Defterin henüz boş").font(.karo(.title2)).foregroundColor(.zeminUstu)
                 Text("Yanlış yanıtladığın sorular buraya kendiliğinden yazılır. Tur sonunda gördüğün kelimeleri de yer imine dokunup ekleyebilirsin. Bilge onları birkaç gün sonra yeniden sorar.")
-                    .foregroundColor(.soluk).multilineTextAlignment(.center)
+                    .foregroundColor(.zeminSoluk).multilineTextAlignment(.center)
             }
             .padding(28)
             .readableWidth()
@@ -58,7 +58,7 @@ struct NotebookView: View {
             Text(Spelling.display(isMeaning ? card.answer : card.prompt)).font(.sozluk(.headline)).foregroundColor(.murekkep)
             Text(isMeaning ? card.prompt : card.kind == .idiom ? card.answer : "\(card.kind.title): \(Spelling.display(card.answer))").font(.subheadline).foregroundColor(.soluk)
             HStack(spacing: 4) {
-                ForEach(0..<Notebook.intervals.count, id: \.self) { Capsule().fill($0 < card.box ? Color.dogru : .cizgi).frame(width: 22, height: 6) }
+                ForEach(0..<Notebook.intervals.count, id: \.self) { Layout.shape(12).fill($0 < card.box ? Color.dogru : .cizgi).frame(width: 22, height: 6) }
                 if card.isLearned { Text("Öğrenildi").font(.caption.weight(.bold)).foregroundColor(.dogru) }
             }
             .accessibilityElement(children: .ignore)

@@ -25,7 +25,7 @@ struct LightningView: View {
             HStack {
                 Text("\(game.score) puan").monospacedDigit()
                 Spacer()
-                if game.multiplier > 1 { Label("×\(game.multiplier)", systemImage: "bolt.fill").foregroundColor(.kehribar).transition(.scale) }
+                if game.multiplier > 1 { Label("×\(game.multiplier)", systemImage: "bolt.fill").foregroundColor(Color(hex: 0xFFD9A0)).transition(.scale) }
             }
             .font(.karo(.headline)).foregroundColor(.white)
             ScrollView {
@@ -44,8 +44,8 @@ struct LightningView: View {
                 .padding(.vertical, 6)
             }
             HStack(spacing: 14) {
-                button("Yanlış", "xmark", Color(hex: 0xC4412E), Color(hex: 0x7A1F2B), id: "yanlis") { model.answer(false) }
-                button("Doğru", "checkmark", Color(hex: 0x16834A), Color(hex: 0x0C5A31), id: "dogru") { model.answer(true) }
+                button("Yanlış", "xmark", Color(hex: 0xC4161C), Color(hex: 0x7A1F2B), id: "yanlis") { model.answer(false) }
+                button("Doğru", "checkmark", Color(hex: 0x1F6B3A), Color(hex: 0x0F3F20), id: "dogru") { model.answer(true) }
             }
         }
         .padding(.horizontal, 20)
@@ -56,7 +56,7 @@ struct LightningView: View {
 
     private func statement(_ claim: LightningGame.Claim) -> some View {
         VStack(spacing: 8) {
-            Text(Spelling.display(claim.claimed)).font(.system(.title, design: .rounded).weight(.black)).foregroundColor(.mercan)
+            Text(Spelling.display(claim.claimed)).font(.karo(.title)).foregroundColor(.mercan)
             Text(claim.question.kind == .meaning ? "demek:" : "şunun \(claim.question.kind == .synonym ? "eş" : "zıt") anlamlısı:").font(.karo(.subheadline)).foregroundColor(.soluk)
             Text(Spelling.display(claim.question.prompt)).font(.sozluk(claim.question.kind == .meaning ? .title3 : .title).weight(.semibold)).foregroundColor(.murekkep)
         }

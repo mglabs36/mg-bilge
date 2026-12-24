@@ -48,7 +48,7 @@ struct UpdateView: View {
             }
             if let progress = model.progress {
                 HStack(spacing: 10) {
-                    Bar(fraction: progress, tint: .kehribar, track: .black.opacity(0.25), height: 14)
+                    Bar(fraction: progress, tint: .kehribar, track: .white.opacity(0.12), height: 14)
                     Text("%\(Int(progress * 100))").font(.karo(.subheadline)).monospacedDigit().foregroundColor(.white)
                 }
                 Button("Vazgeç", action: model.cancel).buttonStyle(SecondaryButtonStyle())
@@ -84,9 +84,9 @@ struct UpdateView: View {
 
     private func heading(_ title: String, _ count: String) -> some View {
         HStack {
-            Text(title).font(.karo(.title3)).foregroundColor(.murekkep)
+            Text(title).font(.karo(.title3)).foregroundColor(.zeminUstu)
             Spacer()
-            Text(count).font(.karo(.subheadline)).monospacedDigit().foregroundColor(.soluk)
+            Text(count).font(.karo(.subheadline)).monospacedDigit().foregroundColor(.zeminSoluk)
         }
         .padding(.top, 8)
     }

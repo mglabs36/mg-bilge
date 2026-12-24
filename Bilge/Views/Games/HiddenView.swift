@@ -74,7 +74,7 @@ struct MarkTile: View {
 
     var body: some View {
         Text(text)
-            .font(.system(size: size * 0.54, weight: .black, design: .rounded))
+            .font(.karo(size: size * 0.54))
             .foregroundColor(shown == nil ? .white : shown.foreground)
             .opacity(isFaded ? 0.45 : 1)
             .frame(width: size, height: size)
@@ -94,7 +94,7 @@ struct MarkTile: View {
             .accessibilityLabel(text.isEmpty ? "boş" : [text, mark.spoken].compactMap { $0 }.joined(separator: ", "))
     }
 
-    private var shape: RoundedRectangle { Layout.shape(size * 0.22) }
+    private var shape: CutShape { Layout.shape(size * 0.22) }
 
     /// Karo yarıya kadar döner, görünmediği anda rengi değişir, sonra geri döner.
     private func flip() {
@@ -112,18 +112,18 @@ struct MarkTile: View {
 extension Optional where Wrapped == LetterMark {
     var background: Color {
         switch self {
-        case .none: return Color(hex: 0xFFFBF0)
-        case .correct: return Color(hex: 0x16834A)
-        case .present: return .kehribar
-        case .absent: return .black.opacity(0.42)
+        case .none: return Color(hex: 0xE9E3D6)
+        case .correct: return Color(hex: 0x1F6B3A)
+        case .present: return Color(hex: 0xE39A2D)
+        case .absent: return Color(hex: 0x3A3433)
         }
     }
 
     var foreground: Color {
         switch self {
-        case .none: return Color(hex: 0x14224F)
+        case .none: return Color(hex: 0x14100F)
         case .correct: return .white
-        case .present: return .kehribarUstu
+        case .present: return Color(hex: 0x14100F)
         case .absent: return .white
         }
     }
@@ -152,9 +152,9 @@ private struct TurkishKeyboard: View {
                     ForEach(row, id: \.self) { key($0) }
                     if i == Turkish.keyboardRows.count - 1 {
                         Button(action: delete) {
-                            Image(systemName: "delete.left").font(.body.weight(.bold)).foregroundColor(Color(hex: 0x14224F))
+                            Image(systemName: "delete.left").font(.body.weight(.bold)).foregroundColor(Color(hex: 0x14100F))
                                 .frame(maxWidth: .infinity, minHeight: 50)
-                                .background(Color(hex: 0xC9D6F2), in: Layout.shape(10))
+                                .background(Color(hex: 0x8E8678), in: Layout.shape(10))
                         }
                         .accessibilityLabel("Sil")
                     }
@@ -173,7 +173,7 @@ private struct TurkishKeyboard: View {
         let mark = marks[letter]
         return Button { type(letter) } label: {
             Text(Turkish.upper(letter))
-                .font(.system(size: 21, weight: .bold, design: .rounded))
+                .font(.karo(size: 21))
                 .foregroundColor(mark.foreground)
                 .frame(maxWidth: .infinity, minHeight: 50)
                 .background(mark.background, in: Layout.shape(10))

@@ -95,8 +95,8 @@ struct QuizView: View {
                 if isMistake { Image(systemName: "xmark.circle.fill").transition(.scale) }
             }
         }
-        .buttonStyle(DepthButtonStyle(face: isAnswer ? Color(hex: 0x16834A) : isMistake ? Color(hex: 0x3A0A12) : GameMode.quiz.palette.surface,
-                                      edge: isAnswer ? Color(hex: 0x0C5A31) : isMistake ? Color(hex: 0x1F0408) : GameMode.quiz.palette.surfaceEdge,
+        .buttonStyle(DepthButtonStyle(face: isAnswer ? Color(hex: 0x1F6B3A) : isMistake ? Color(hex: 0x3A0A12) : GameMode.quiz.palette.surface,
+                                      edge: isAnswer ? Color(hex: 0x0F3F20) : isMistake ? Color(hex: 0x1F0408) : GameMode.quiz.palette.surfaceEdge,
                                       text: isAnswer || isMistake ? .white : .murekkep, minHeight: 58, alignment: .leading))
         .opacity(isRemoved ? 0.35 : 1)
         .scaleEffect(isAnswer ? 1.03 : 1)

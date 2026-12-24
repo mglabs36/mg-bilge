@@ -1,7 +1,7 @@
 import BilgeCore
 import SwiftUI
 
-/// Çizgi film dünyası: parşömen, altın ve kalın mürekkep çizgisi.
+/// Kızıl Gölge: siyah, kemik rengi ve tek bir kızıl.
 /// Açık ve koyu karşılıklar Assets.xcassets içindedir.
 extension Color {
     static let zemin = Color("Zemin"), yuzey = Color("Yuzey"), cizgi = Color("Cizgi")
@@ -9,8 +9,10 @@ extension Color {
     static let ana = Color("Ana"), anaUstu = Color("AnaUstu"), dogru = Color("Dogru")
     static let kehribar = Color("Kehribar"), kehribarUstu = Color("KehribarUstu"), kehribarAlt = Color("KehribarAlt")
     static let mercan = Color("Mercan")
-    /// Karakterlerin ve bütün düğmelerin çevre çizgisi; iki temada da aynıdır.
-    static let cini = Color(hex: 0x2B1720)
+    /// Kartların dışında, doğrudan zemine yazılan yazı.
+    static let zeminUstu = Color("ZeminUstu"), zeminSoluk = Color("ZeminSoluk")
+    /// Siluetlerin siyahı ve arkalarındaki kemik rengi; iki temada da aynıdır.
+    static let cini = Color(hex: 0x0B0A0A), kemik = Color(hex: 0xD9D2C3)
 
     init(hex: UInt32) {
         self.init(red: Double(hex >> 16 & 0xFF) / 255, green: Double(hex >> 8 & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
@@ -18,44 +20,49 @@ extension Color {
 }
 
 extension Font {
-    /// Harf karoları ve başlıklar.
-    static func karo(_ style: Font.TextStyle) -> Font { .system(style, design: .rounded).weight(.heavy) }
+    /// Harf karoları ve başlıklar: Anton, dar ve sert. Kullanıcının yazı boyutuyla büyür.
+    static func karo(_ style: Font.TextStyle) -> Font {
+        let size: CGFloat
+        switch style {
+        case .largeTitle: size = 38
+        case .title: size = 31
+        case .title2: size = 25
+        case .title3: size = 21
+        case .subheadline: size = 16
+        case .footnote, .caption: size = 14
+        default: size = 18
+        }
+        return .custom("Anton-Regular", size: size, relativeTo: style)
+    }
+    /// Boyutu karonun kendisine bağlı harfler.
+    static func karo(size: CGFloat) -> Font { .custom("Anton-Regular", fixedSize: size) }
     /// Sözlük maddesi havası veren tanım yazısı.
     static func sozluk(_ style: Font.TextStyle) -> Font { .system(style, design: .serif) }
 }
 
-/// Her oyun modunun kendi sahnesi vardır; beyaz yazı üst renkte de okunur (en az 4,5:1).
+/// Kartların ve simge karelerinin rengi: kömür ya da kızıl. Beyaz yazı ikisinde de okunur (en az 4,5:1).
 struct Palette {
     let top: Color
     let bottom: Color
-    let depth: Color
-    /// Oyun içi kartlar: açık temada beyaz, koyu temada sahnenin kendi koyu tonu.
-    var surface: Color { Self.adaptive(light: UIColor(Color(hex: 0xFFFAEC)), dark: UIColor(depth)) }
-    var surfaceEdge: Color { Self.adaptive(light: UIColor(Color(hex: 0xDCC79B)), dark: UIColor(Color(hex: 0x000000).opacity(0.45))) }
+    var surface: Color { .yuzey }
+    var surfaceEdge: Color { Color(hex: 0x8E8678) }
     var gradient: LinearGradient { LinearGradient(colors: [top, bottom], startPoint: .top, endPoint: .bottom) }
+
+    static let coal = Palette(top: Color(hex: 0x332D2B), bottom: Color(hex: 0x1C1918))
+    static let blood = Palette(top: Color(hex: 0xC4161C), bottom: Color(hex: 0x8E0F14))
 
     /// Konu paketlerine kimliğinden hep aynı rengi verir.
     static func forID(_ id: String) -> Palette {
         let sum = id.utf8.reduce(0) { ($0 &* 31 &+ Int($1)) & 0xFFFF }
         return GameMode.allCases[sum % GameMode.allCases.count].palette
     }
-
-    private static func adaptive(light: UIColor, dark: UIColor) -> Color {
-        Color(UIColor { $0.userInterfaceStyle == .dark ? dark : light })
-    }
 }
 
 extension GameMode {
     var palette: Palette {
         switch self {
-        case .wheel: return Palette(top: Color(hex: 0x0B7D6C), bottom: Color(hex: 0x043F41), depth: Color(hex: 0x032E30))
-        case .hidden: return Palette(top: Color(hex: 0x2B67C9), bottom: Color(hex: 0x152F6E), depth: Color(hex: 0x0F2350))
-        case .quiz: return Palette(top: Color(hex: 0xC4412E), bottom: Color(hex: 0x7A1F2B), depth: Color(hex: 0x5A1420))
-        case .chain: return Palette(top: Color(hex: 0xB45C08), bottom: Color(hex: 0x6B2E06), depth: Color(hex: 0x4E2003))
-        case .battle: return Palette(top: Color(hex: 0xA3352B), bottom: Color(hex: 0x4A1730), depth: Color(hex: 0x330E22))
-        case .search: return Palette(top: Color(hex: 0x4C7A1E), bottom: Color(hex: 0x224513), depth: Color(hex: 0x18330D))
-        case .lightning: return Palette(top: Color(hex: 0x3B4FB8), bottom: Color(hex: 0x231A5E), depth: Color(hex: 0x180F45))
-        case .match: return Palette(top: Color(hex: 0x7E48BA), bottom: Color(hex: 0x40226F), depth: Color(hex: 0x2E1752))
+        case .battle, .quiz, .chain, .match: return .blood
+        case .wheel, .hidden, .search, .lightning: return .coal
         }
     }
 
@@ -73,12 +80,40 @@ extension GameMode {
     }
 }
 
+/// Sol üst ve sağ alt köşesi kılıçla kesilmiş gibi duran dörtgen.
+struct CutShape: InsettableShape {
+    var cut: CGFloat
+    private var inset: CGFloat = 0
+
+    init(cut: CGFloat) { self.cut = cut }
+
+    func path(in rect: CGRect) -> Path {
+        let r = rect.insetBy(dx: inset, dy: inset)
+        let c = max(0, min(cut, min(r.width, r.height) * 0.34) - inset * 0.4)
+        return Path { p in
+            p.move(to: CGPoint(x: r.minX + c, y: r.minY))
+            p.addLine(to: CGPoint(x: r.maxX, y: r.minY))
+            p.addLine(to: CGPoint(x: r.maxX, y: r.maxY - c))
+            p.addLine(to: CGPoint(x: r.maxX - c, y: r.maxY))
+            p.addLine(to: CGPoint(x: r.minX, y: r.maxY))
+            p.addLine(to: CGPoint(x: r.minX, y: r.minY + c))
+            p.closeSubpath()
+        }
+    }
+
+    func inset(by amount: CGFloat) -> CutShape {
+        var copy = self
+        copy.inset += amount
+        return copy
+    }
+}
+
 enum Layout {
     static let corner: CGFloat = 20
-    static let line: CGFloat = 2.5
+    static let line: CGFloat = 2
     static let maxWidth: CGFloat = 560
 
-    static func shape(_ radius: CGFloat = corner) -> RoundedRectangle { RoundedRectangle(cornerRadius: radius, style: .continuous) }
+    static func shape(_ radius: CGFloat = corner) -> CutShape { CutShape(cut: radius * 0.6) }
 
     /// Çember üzerinde, tepeden başlayıp saat yönünde sıralanan yerin merkeze uzaklığı.
     static func circleOffset(slot: Int, count: Int, radius: CGFloat) -> CGSize {
@@ -93,6 +128,7 @@ extension View {
     func panel(padding: CGFloat = 18, color: Color = .yuzey) -> some View {
         self.padding(padding)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .environment(\.colorScheme, .light) // kart iki temada da açık renklidir; sistem denetimleri de ona uysun
             .background(Layout.shape().fill(color).overlay(Layout.shape().strokeBorder(Color.cini, lineWidth: Layout.line)))
             .background(Layout.shape().fill(Color.cini).offset(y: 4))
     }
@@ -102,6 +138,6 @@ extension View {
 }
 
 extension View {
-    /// Çizgi film çevre çizgisi.
+    /// Siyah çevre çizgisi.
     func ink(_ corner: CGFloat) -> some View { overlay(Layout.shape(corner).strokeBorder(Color.cini, lineWidth: Layout.line)) }
 }
