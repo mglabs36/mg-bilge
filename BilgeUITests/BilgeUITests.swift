@@ -14,7 +14,7 @@ final class BilgeUITests: XCTestCase {
 
     override func setUp() { continueAfterFailure = false }
 
-    private func launch(theme: String = "light", extra: [String] = []) {
+    private func launch(theme: String = "dark", extra: [String] = []) {
         app = XCUIApplication()
         app.launchArguments = ["-uitest", "-egitimBitti", "YES", "-tema", theme, "-AppleLanguages", "(tr)", "-AppleLocale", "tr_TR"] + extra
         app.launch()
@@ -315,9 +315,9 @@ final class BilgeUITests: XCTestCase {
         app.buttons["surum-sonra"].tap()
     }
 
-    func testDarkThemeAndLeavingARound() {
-        launch(theme: "dark")
-        shot("20-koyu-ana-ekran")
+    func testLightThemeAndLeavingARound() {
+        launch(theme: "light")
+        shot("20-acik-ana-ekran")
         open(.wheel)
         XCTAssertTrue(element("harf-0").waitForExistence(timeout: 5))
         app.buttons["ipucu"].tap()
